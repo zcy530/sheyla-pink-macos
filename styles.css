@@ -440,6 +440,54 @@ body.theme-y2k-pearl .wallpaper {
   top: 18px !important;
 }
 
+/* 8-Direction macOS Window Resize Handles */
+.resize-handle {
+  position: absolute;
+  z-index: 30;
+  touch-action: none;
+}
+
+.resize-n { top: 0; left: 8px; right: 12px; height: 5px; cursor: ns-resize; }
+.resize-s { bottom: 0; left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.resize-e { right: 0; top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+.resize-w { left: 0; top: 8px; bottom: 12px; width: 5px; cursor: ew-resize; }
+
+.resize-nw { top: 0; left: 0; width: 8px; height: 8px; cursor: nwse-resize; z-index: 32; }
+.resize-ne { top: 0; right: 0; width: 12px; height: 12px; cursor: nesw-resize; z-index: 32; }
+.resize-sw { bottom: 0; left: 0; width: 12px; height: 12px; cursor: nesw-resize; z-index: 32; }
+.resize-se { bottom: 0; right: 0; width: 14px; height: 14px; cursor: nwse-resize; z-index: 32; }
+
+/* Subtle classic Mac Aqua corner grip in bottom-right */
+.resize-se::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 1.6px,
+    rgba(218, 114, 168, 0.52) 1.6px,
+    rgba(218, 114, 168, 0.52) 2.7px
+  );
+  border-radius: 0 0 3px 0;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.14s ease;
+}
+
+.aqua-window:hover .resize-se::after,
+.aqua-window.resizing .resize-se::after {
+  opacity: 1;
+}
+
+.aqua-window.resizing {
+  transition: none !important;
+  user-select: none;
+}
+
 /* Glossy Aqua Pink Title Bar */
 .window-titlebar {
   height: 30px;
@@ -927,6 +975,7 @@ body.theme-y2k-pearl .wallpaper {
 .cd-body {
   padding: 10px 11px 9px;
   gap: 8px;
+  justify-content: center;
   background: linear-gradient(180deg, #fff5fa 0%, #ffe6f2 100%);
 }
 
@@ -2595,6 +2644,10 @@ body.theme-y2k-pearl .wallpaper {
     width: 100% !important;
     height: auto !important;
     transform: none !important;
+  }
+
+  .resize-handle {
+    display: none;
   }
 
   .window-character {

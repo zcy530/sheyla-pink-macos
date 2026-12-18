@@ -535,6 +535,8 @@
       w.classList.remove("hidden", "minimized", "zoomed");
       w.style.left = "";
       w.style.top = "";
+      w.style.width = "";
+      w.style.height = "";
     });
     $("#win-character").style.zIndex = "60";
     $("#win-notepad").style.zIndex = "72";
@@ -558,6 +560,7 @@
 
         focusWindow(winId);
         if (win.classList.contains("zoomed")) return;
+        win.classList.remove("pop-in");
 
         const rect = win.getBoundingClientRect();
         const desktopRect = $("#desktop").getBoundingClientRect();
@@ -622,6 +625,110 @@
         toggleZoomWindow(btn.dataset.winZoom);
       })
     );
+  }
+
+  // 8-Direction Window Resizing (Top / Bottom / Left / Right & All 4 Corners)
+  function initWindowResizing() {
+    const MIN_SIZES = {
+      cdplayer: { w: 230, h: 124 },
+      notepad: { w: 160, h: 150 },
+      character: { w: 460, h: 390 },
+      blog: { w: 520, h: 340 },
+      projects: { w: 460, h: 320 },
+      inspo: { w: 440, h: 320 },
+    };
+    const DIRS = ["n", "s", "e", "w", "nw", "ne", "sw", "se"];
+
+    $$(".aqua-window").forEach((win) => {
+      const winId = win.dataset.win;
+      DIRS.forEach((dir) => {
+        const handle = document.createElement("div");
+        handle.className = `resize-handle resize-${dir}`;
+        handle.dataset.resizeDir = dir;
+        handle.setAttribute("aria-hidden", "true");
+
+        handle.addEventListener("pointerdown", (e) => {
+          if (window.innerWidth <= 960) return;
+          e.preventDefault();
+          e.stopPropagation();
+
+          focusWindow(winId);
+          win.classList.remove("pop-in");
+
+          const desktopRect = $("#desktop").getBoundingClientRect();
+          const rect = win.getBoundingClientRect();
+          const origLeft = rect.left - desktopRect.left;
+          const origTop = rect.top - desktopRect.top;
+          const origW = rect.width;
+          const origH = rect.height;
+          const origRight = origLeft + origW;
+          const origBottom = origTop + origH;
+
+          // If currently zoomed, materialize current box as inline geometry before resizing
+          if (win.classList.contains("zoomed")) {
+            win.classList.remove("zoomed");
+          }
+          win.style.left = `${origLeft}px`;
+          win.style.top = `${origTop}px`;
+          win.style.width = `${origW}px`;
+          win.style.height = `${origH}px`;
+          win.classList.add("resizing");
+
+          const min = MIN_SIZES[winId] || { w: 320, h: 240 };
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const maxBottom = desktopRect.height - 6;
+          const maxRight = desktopRect.width - 4;
+
+          handle.setPointerCapture(e.pointerId);
+
+          const onMove = (ev) => {
+            const dx = ev.clientX - startX;
+            const dy = ev.clientY - startY;
+
+            let nextLeft = origLeft;
+            let nextTop = origTop;
+            let nextW = origW;
+            let nextH = origH;
+
+            if (dir.includes("e")) {
+              nextW = Math.max(min.w, Math.min(maxRight - origLeft, origW + dx));
+            }
+            if (dir.includes("w")) {
+              const clampedLeft = Math.max(4, Math.min(origRight - min.w, origLeft + dx));
+              nextLeft = clampedLeft;
+              nextW = origRight - clampedLeft;
+            }
+            if (dir.includes("s")) {
+              nextH = Math.max(min.h, Math.min(maxBottom - origTop, origH + dy));
+            }
+            if (dir.includes("n")) {
+              const clampedTop = Math.max(4, Math.min(origBottom - min.h, origTop + dy));
+              nextTop = clampedTop;
+              nextH = origBottom - clampedTop;
+            }
+
+            win.style.left = `${Math.round(nextLeft)}px`;
+            win.style.top = `${Math.round(nextTop)}px`;
+            win.style.width = `${Math.round(nextW)}px`;
+            win.style.height = `${Math.round(nextH)}px`;
+          };
+
+          const onUp = () => {
+            win.classList.remove("resizing");
+            handle.removeEventListener("pointermove", onMove);
+            handle.removeEventListener("pointerup", onUp);
+            handle.removeEventListener("pointercancel", onUp);
+          };
+
+          handle.addEventListener("pointermove", onMove);
+          handle.addEventListener("pointerup", onUp);
+          handle.addEventListener("pointercancel", onUp);
+        });
+
+        win.appendChild(handle);
+      });
+    });
   }
 
   /* ========================================================================
@@ -1594,6 +1701,7 @@
      8. BOOTSTRAP
      ======================================================================== */
   initWindowDragging();
+  initWindowResizing();
   initCharacterPicker();
   initCDPlayer();
   initProjects();
