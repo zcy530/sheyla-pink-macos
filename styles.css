@@ -966,44 +966,58 @@ body.theme-y2k-pearl .wallpaper {
    Y2K Dress-Up Game Extensions inside #win-character
    ========================================================================== */
 .dressup-sidebar {
-  width: 112px;
-}
-
-.dressup-cat-btn {
-  flex-direction: column;
-  gap: 2px;
-  padding: 5px 4px;
-}
-
-.dressup-cat-btn.selected::after {
-  display: none;
-}
-
-.dcat-ico {
-  font-size: 18px;
-  line-height: 1;
-}
-
-.dcat-name {
-  font-size: 11px;
-  font-weight: 700;
-  color: #542341;
-  line-height: 1.15;
-}
-
-.dcat-worn {
-  font-size: 9.5px;
-  font-weight: 600;
-  color: #c24b88;
-  max-width: 94%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  width: 96px;
 }
 
 .dressup-stage {
-  padding: 36px 12px 6px;
+  padding: 30px 10px 4px;
   transition: background 0.35s ease;
+}
+
+.dressup-canvas {
+  height: 100%;
+  max-height: 332px;
+  width: auto;
+  max-width: 96%;
+  object-fit: contain;
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+.dressup-canvas.doll-pop {
+  animation: dollPop 0.24s cubic-bezier(0.22, 1, 0.36, 1), gentleFloat 3.4s ease-in-out 0.25s infinite;
+}
+
+.dressup-acc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.acc-chip {
+  border: 1px solid rgba(226, 148, 190, 0.58);
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  padding: 3px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #6b3455;
+  transition: all 0.13s ease;
+}
+
+.acc-chip:hover {
+  border-color: #ff8dc6;
+  transform: translateY(-1px);
+}
+
+.acc-chip.active {
+  background: linear-gradient(180deg, #ffaad5 0%, #ff6eb4 100%);
+  color: #ffffff;
+  border-color: #e04c98;
+  box-shadow: 0 2px 8px rgba(235, 76, 156, 0.28);
 }
 
 .bg-dots {
