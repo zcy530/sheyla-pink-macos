@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheyla OS — Pink Mac Personal Homepage ♡</title>
+  <meta name="description" content="Welcome to Sheyla's Y2K Pink Mac OS personal homepage — Vibe Coding projects, AI experiments, aesthetics, music & secrets." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='25%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23fff2f8'/%3E%3Cstop offset='45%25' stop-color='%23ff9dce'/%3E%3Cstop offset='100%25' stop-color='%23eb5ca6'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M32 56C14 44 6 33 6 22 6 13 13 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 8 0 15 6 15 15 0 11-8 22-26 34z' fill='url(%23g)' stroke='%23d94f97' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-blush-mint">
+  <!-- Shared SVG Glossy Aqua Gradients & Filters -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Glossy 3D Pink Heart Shell -->
+      <radialGradient id="heartBody" cx="35%" cy="24%" r="76%">
+        <stop offset="0%" stop-color="#fff5fa" />
+        <stop offset="28%" stop-color="#ffc3e2" />
+        <stop offset="68%" stop-color="#ff88c3" />
+        <stop offset="100%" stop-color="#e3569e" />
+      </radialGradient>
+      <linearGradient id="heartGloss" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+        <stop offset="55%" stop-color="#ffffff" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </linearGradient>
+      <!-- Glossy 3D Pink Mac Folder -->
+      <linearGradient id="folderBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffbfd9" />
+        <stop offset="100%" stop-color="#ee78b2" />
+      </linearGradient>
+      <linearGradient id="folderFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe6f3" />
+        <stop offset="24%" stop-color="#ffadd6" />
+        <stop offset="65%" stop-color="#ff8bc5" />
+        <stop offset="100%" stop-color="#f269ae" />
+      </linearGradient>
+      <linearGradient id="aquaBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d7f6ff" />
+        <stop offset="45%" stop-color="#69c8ff" />
+        <stop offset="100%" stop-color="#2c84e8" />
+      </linearGradient>
+      <linearGradient id="aquaCyan" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e4fbff" />
+        <stop offset="50%" stop-color="#7ce4ff" />
+        <stop offset="100%" stop-color="#38a6e8" />
+      </linearGradient>
+      <linearGradient id="trashGlass" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ff99cc" stop-opacity="0.88" />
+        <stop offset="30%" stop-color="#ffe5f3" stop-opacity="0.86" />
+        <stop offset="70%" stop-color="#ff9fd0" stop-opacity="0.82" />
+        <stop offset="100%" stop-color="#e364a5" stop-opacity="0.92" />
+      </linearGradient>
+      <linearGradient id="dockPink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffebf5" />
+        <stop offset="45%" stop-color="#ff9bce" />
+        <stop offset="100%" stop-color="#eb5ca5" />
+      </linearGradient>
+      <linearGradient id="diaryCover" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffdfc9" />
+        <stop offset="55%" stop-color="#f2b895" />
+        <stop offset="100%" stop-color="#cf8a63" />
+      </linearGradient>
+      <filter id="iconShadow" x="-20%" y="-15%" width="140%" height="145%">
+        <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#b54d84" flood-opacity="0.34" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Pastel Wallpaper Layer -->
+  <div class="wallpaper" aria-hidden="true">
+    <div class="wallpaper-glow glow-1"></div>
+    <div class="wallpaper-glow glow-2"></div>
+    <div class="wallpaper-grain"></div>
+  </div>
+
+  <!-- Top macOS Aqua Menu Bar -->
+  <header class="menubar" role="menubar" aria-label="System Menu Bar">
+    <div class="menubar-left">
+      <div class="menu-item-wrap">
+        <button class="menu-btn apple-btn" data-menu="apple" aria-haspopup="true" aria-expanded="false" title="About Sheyla OS">
+          <svg viewBox="0 0 20 22" width="13" height="14" aria-hidden="true">
+            <path d="M13.6 3.5c.7-.9 1.2-2.1 1-3.3-1 .1-2.3.7-3 1.6-.6.8-1.2 2-1 3.2 1.1.1 2.3-.6 3-1.5zM16.2 11.4c0-2.1 1.7-3.2 1.8-3.3-1-1.5-2.5-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4-.1 0-2.4-.9-2.4-3.3z" fill="url(#dockPink)" stroke="#cf5394" stroke-width="0.6" />
+          </svg>
+        </button>
+        <div class="menu-dropdown" id="menu-apple" role="menu">
+          <button class="dropdown-item" data-action="open:about">About Sheyla OS ♡</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="open:character">Pick Your Character...</button>
+          <button class="dropdown-item" data-action="open:blog">My Blog (31 Posts) 📖</button>
+          <button class="dropdown-item" data-action="open:projects">System Portfolio (13 Apps)</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="reset-layout">Reset Desktop Layout</button>
+          <button class="dropdown-item" data-action="wish-1111">Make a 11:11 Wish ✨</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn active-app-name" id="activeAppLabel" data-menu="finder" aria-haspopup="true" aria-expanded="false">Finder</button>
+        <div class="menu-dropdown" id="menu-finder" role="menu">
+          <button class="dropdown-item" data-action="open:about">About Sheyla</button>
+          <button class="dropdown-item" data-action="open:blog">My Blog (zcy530)</button>
+          <button class="dropdown-item" data-action="open:projects">My Projects</button>
+          <button class="dropdown-item" data-action="open:inspo">Visual Moodboard</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="open:secret">Unlock Secret Stuff 🔒</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn" data-menu="file" aria-haspopup="true" aria-expanded="false">File</button>
+        <div class="menu-dropdown" id="menu-file" role="menu">
+          <button class="dropdown-item" data-action="open:character">New Character Mode</button>
+          <button class="dropdown-item" data-action="open:mail">Compose E-mail...</button>
+          <button class="dropdown-item" data-action="open:guestbook">Sign Guestbook ♡</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="close-active">Close Active Window</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn" data-menu="edit" aria-haspopup="true" aria-expanded="false">Edit</button>
+        <div class="menu-dropdown" id="menu-edit" role="menu">
+          <button class="dropdown-item" data-action="copy-url">Copy Site Link</button>
+          <button class="dropdown-item" data-action="copy-email">Copy Sheyla's E-mail</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="open:notepad">Edit Notepad</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn" data-menu="view" aria-haspopup="true" aria-expanded="false">View</button>
+        <div class="menu-dropdown" id="menu-view" role="menu">
+          <div class="dropdown-label">Wallpaper Theme</div>
+          <button class="dropdown-item theme-opt active" data-theme="blush-mint">✓ Blush Pink → Mint (Classic)</button>
+          <button class="dropdown-item theme-opt" data-theme="strawberry-milk">Strawberry Milkshake</button>
+          <button class="dropdown-item theme-opt" data-theme="cotton-sky">Cotton Candy &amp; Haze Blue</button>
+          <button class="dropdown-item theme-opt" data-theme="y2k-pearl">Y2K Pearl Rose</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="toggle-sparkles" id="menuSparklesToggle">✓ Click Sparkles</button>
+          <button class="dropdown-item" data-action="toggle-lang" id="menuLangToggle">Switch Language: 中 / EN</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn" data-menu="go" aria-haspopup="true" aria-expanded="false">Go</button>
+        <div class="menu-dropdown" id="menu-go" role="menu">
+          <button class="dropdown-item" data-action="open:about">My Computer (About)</button>
+          <button class="dropdown-item" data-action="open:blog">My Blog (31 Posts)</button>
+          <button class="dropdown-item" data-action="open:projects">My Projects</button>
+          <button class="dropdown-item" data-action="open:internet">Internet (Links)</button>
+          <button class="dropdown-item" data-action="open:photos">Photo Booth</button>
+          <button class="dropdown-item" data-action="open:plan">Daily Plan &amp; Now</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn" data-menu="window" aria-haspopup="true" aria-expanded="false">Window</button>
+        <div class="menu-dropdown" id="menu-window" role="menu">
+          <button class="dropdown-item" data-action="reset-layout">Restore Classic Trio</button>
+          <button class="dropdown-item" data-action="minimize-all">Minimize All Windows</button>
+          <div class="dropdown-sep"></div>
+          <button class="dropdown-item" data-action="open:character">Pick your character!</button>
+          <button class="dropdown-item" data-action="open:cdplayer">CD Player</button>
+          <button class="dropdown-item" data-action="open:notepad">Notepad</button>
+        </div>
+      </div>
+
+      <div class="menu-item-wrap">
+        <button class="menu-btn" data-menu="help" aria-haspopup="true" aria-expanded="false">Help</button>
+        <div class="menu-dropdown" id="menu-help" role="menu">
+          <button class="dropdown-item" data-action="show-tips">Desktop Shortcuts &amp; Easter Eggs ✨</button>
+          <button class="dropdown-item" data-action="open:trash">Why is there a Trash can?</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menubar-right">
+      <button class="status-pill" id="langToggleBtn" title="切换中英文界面 / Switch Language">EN / 中</button>
+      <button class="status-icon-btn" id="soundToggleBtn" title="UI Sound Effects: ON" aria-label="Toggle UI Sound Effects">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h3.5L11 4.2v11.6L6.5 12H3V8z" fill="currentColor"/>
+          <path class="sound-wave" d="M14 7.2a4.2 4.2 0 0 1 0 5.6M16.3 5a7.2 7.2 0 0 1 0 10"/>
+        </svg>
+      </button>
+      <span class="status-icon" title="Pink Wi-Fi Connected" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <path d="M2.6 7.4a10.6 10.6 0 0 1 14.8 0"/>
+          <path d="M5.4 10.6a6.6 6.6 0 0 1 9.2 0"/>
+          <path d="M8.1 13.7a2.8 2.8 0 0 1 3.8 0"/>
+          <circle cx="10" cy="16.3" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <button class="menu-clock" id="menuClock" title="Click to toggle 11:11 Wish Mode ♡">Mon 11:11 AM</button>
+    </div>
+  </header>
+
+  <!-- Main Pink Desktop Workspace -->
+  <main class="desktop" id="desktop">
+    <!-- Left Desktop Icons (5 Glossy Pink Hearts & Pink Trash) -->
+    <nav class="desktop-col desktop-col-left" aria-label="System Desktop Icons">
+      <button class="desktop-icon" data-open="about" data-i18n-en="My Computer" data-i18n-zh="关于我的电脑">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 64" width="56" height="54" filter="url(#iconShadow)">
+            <path d="M34 57C16 45 7 34 7 22.5 7 13.2 14.2 6.5 22.6 6.5c5.2 0 9.4 2.7 11.4 6.8 2-4.1 6.2-6.8 11.4-6.8 8.4 0 15.6 6.7 15.6 16C61 34 52 45 34 57z" fill="url(#heartBody)" stroke="#e065a5" stroke-width="1.3"/>
+            <path d="M13 21c0-6.2 5-10.8 10.8-10.8 3.6 0 6.8 1.8 8.6 4.7-4.5 2.4-10.3 6.5-15.4 10.4-2.5-1.1-4-2.5-4-4.3z" fill="url(#heartGloss)"/>
+            <!-- Cute mini cyan retro monitor inside heart -->
+            <rect x="21.5" y="19" width="25" height="18" rx="3.5" fill="#fff7fb" stroke="#d868a2" stroke-width="1.3"/>
+            <rect x="24" y="21.5" width="20" height="12.5" rx="2" fill="url(#aquaCyan)"/>
+            <path d="M25.5 23.2h12l-5 4.8h-7z" fill="#ffffff" opacity="0.48"/>
+            <path d="M29.5 37h9l1.5 3.6h-12z" fill="#ffeaf4" stroke="#d868a2" stroke-width="1.1"/>
+            <rect x="26.5" y="40.2" width="15" height="2.4" rx="1.2" fill="#fff5fa" stroke="#d868a2" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="icon-label">My Computer</span>
+      </button>
+
+      <button class="desktop-icon" data-open="blog" data-i18n-en="My Blog" data-i18n-zh="我的博客">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 64" width="56" height="54" filter="url(#iconShadow)">
+            <path d="M34 57C16 45 7 34 7 22.5 7 13.2 14.2 6.5 22.6 6.5c5.2 0 9.4 2.7 11.4 6.8 2-4.1 6.2-6.8 11.4-6.8 8.4 0 15.6 6.7 15.6 16C61 34 52 45 34 57z" fill="url(#heartBody)" stroke="#e065a5" stroke-width="1.3"/>
+            <path d="M13 21c0-6.2 5-10.8 10.8-10.8 3.6 0 6.8 1.8 8.6 4.7-4.5 2.4-10.3 6.5-15.4 10.4-2.5-1.1-4-2.5-4-4.3z" fill="url(#heartGloss)"/>
+            <!-- Cute white folded document inside heart -->
+            <path d="M25 18h12.5L43 23.5V41a2 2 0 0 1-2 2H25a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2z" fill="#ffffff" stroke="#dd6ea7" stroke-width="1.3"/>
+            <path d="M37.5 18v5.5H43" fill="#ffd9ec" stroke="#dd6ea7" stroke-width="1.1"/>
+            <line x1="27" y1="28" x2="39" y2="28" stroke="#f29cc6" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="27" y1="32.5" x2="39" y2="32.5" stroke="#f29cc6" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="27" y1="37" x2="34.5" y2="37" stroke="#f29cc6" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="icon-label">My Blog</span>
+      </button>
+
+      <button class="desktop-icon" data-open="internet" data-i18n-en="Internet" data-i18n-zh="传送门链接">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 64" width="56" height="54" filter="url(#iconShadow)">
+            <path d="M34 57C16 45 7 34 7 22.5 7 13.2 14.2 6.5 22.6 6.5c5.2 0 9.4 2.7 11.4 6.8 2-4.1 6.2-6.8 11.4-6.8 8.4 0 15.6 6.7 15.6 16C61 34 52 45 34 57z" fill="url(#heartBody)" stroke="#e065a5" stroke-width="1.3"/>
+            <path d="M13 21c0-6.2 5-10.8 10.8-10.8 3.6 0 6.8 1.8 8.6 4.7-4.5 2.4-10.3 6.5-15.4 10.4-2.5-1.1-4-2.5-4-4.3z" fill="url(#heartGloss)"/>
+            <!-- Glossy Aqua Blue Globe -->
+            <circle cx="34" cy="30" r="12" fill="url(#aquaBlue)" stroke="#ffffff" stroke-width="1.4"/>
+            <ellipse cx="34" cy="30" rx="5.5" ry="11.6" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.82"/>
+            <line x1="22.4" y1="30" x2="45.6" y2="30" stroke="#ffffff" stroke-width="1.1" opacity="0.82"/>
+            <path d="M24.8 24.5h18.4M24.8 35.5h18.4" stroke="#ffffff" stroke-width="1" opacity="0.65"/>
+            <ellipse cx="30" cy="24" rx="5" ry="2.8" fill="#ffffff" opacity="0.58" transform="rotate(-22 30 24)"/>
+          </svg>
+        </span>
+        <span class="icon-label">Internet</span>
+      </button>
+
+      <button class="desktop-icon" data-open="mail" data-i18n-en="E-mail" data-i18n-zh="联系我">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 64" width="56" height="54" filter="url(#iconShadow)">
+            <path d="M34 57C16 45 7 34 7 22.5 7 13.2 14.2 6.5 22.6 6.5c5.2 0 9.4 2.7 11.4 6.8 2-4.1 6.2-6.8 11.4-6.8 8.4 0 15.6 6.7 15.6 16C61 34 52 45 34 57z" fill="url(#heartBody)" stroke="#e065a5" stroke-width="1.3"/>
+            <path d="M13 21c0-6.2 5-10.8 10.8-10.8 3.6 0 6.8 1.8 8.6 4.7-4.5 2.4-10.3 6.5-15.4 10.4-2.5-1.1-4-2.5-4-4.3z" fill="url(#heartGloss)"/>
+            <!-- Pearl white envelope -->
+            <rect x="21" y="21.5" width="26" height="18" rx="3" fill="#ffffff" stroke="#db6aa5" stroke-width="1.3"/>
+            <path d="M22.2 22.8L34 32l11.8-9.2" fill="none" stroke="#ea7cb5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 33.4c-1.8-1.4-3-2.5-3-3.7a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 1.2-1.2 2.3-3 3.7z" fill="#ff66b2"/>
+          </svg>
+        </span>
+        <span class="icon-label">E-mail</span>
+      </button>
+
+      <button class="desktop-icon" data-open="trash" data-i18n-en="Trash" data-i18n-zh="废稿箱">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 64" width="56" height="54" filter="url(#iconShadow)">
+            <!-- Translucent Pink Crystal Trash Bin -->
+            <ellipse cx="34" cy="14" rx="18" ry="5" fill="#ffd9ec" stroke="#e26ca9" stroke-width="1.3"/>
+            <!-- Crumpled cute notes peeking inside -->
+            <circle cx="28" cy="18" r="5" fill="#ffffff" opacity="0.9"/>
+            <circle cx="38" cy="17" r="4.5" fill="#fff2f8" opacity="0.92"/>
+            <path d="M16.5 14.5L21 51.5c.6 3.2 6.3 5.5 13 5.5s12.4-2.3 13-5.5l4.5-37C47 18.2 41 19 34 19s-13-.8-17.5-4.5z" fill="url(#trashGlass)" stroke="#de67a4" stroke-width="1.3"/>
+            <ellipse cx="34" cy="14" rx="15" ry="3.2" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.8"/>
+            <line x1="25" y1="22" x2="27" y2="50" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+            <line x1="34" y1="22.5" x2="34" y2="51.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+            <line x1="43" y1="22" x2="41" y2="50" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.58"/>
+          </svg>
+        </span>
+        <span class="icon-label">Trash</span>
+      </button>
+    </nav>
+
+    <!-- Right Desktop Icons (5 Glossy Pink Mac OS X Folders) -->
+    <nav class="desktop-col desktop-col-right" aria-label="Personal Folders">
+      <button class="desktop-icon" data-open="projects" data-i18n-en="My Projects" data-i18n-zh="我的作品集">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 60" width="58" height="52" filter="url(#iconShadow)">
+            <path d="M8 15c0-3 2.4-5.5 5.4-5.5h13.5c2 0 3.7 1.1 4.8 2.8l1.6 2.5H54.6c3 0 5.4 2.4 5.4 5.4V46c0 3.3-2.7 6-6 6H14c-3.3 0-6-2.7-6-6V15z" fill="url(#folderBack)" stroke="#dd6aa4" stroke-width="1.2"/>
+            <rect x="12" y="16" width="44" height="7" rx="2" fill="#fff9fc" opacity="0.85"/>
+            <path d="M6.5 21.5c0-2.5 2-4.5 4.5-4.5h46c2.5 0 4.5 2 4.5 4.5l-2 25.5c-.3 3.1-2.8 5.5-5.9 5.5H14.4c-3.1 0-5.6-2.4-5.9-5.5l-2-25.5z" fill="url(#folderFront)" stroke="#df65a3" stroke-width="1.2"/>
+            <path d="M10 18.8h48c1 0 1.8.8 1.8 1.8v4.5c-15 3.6-34 3.6-51.6 0v-4.5c0-1 .8-1.8 1.8-1.8z" fill="url(#heartGloss)" opacity="0.72"/>
+            <!-- Embossed Sparkle Star -->
+            <path d="M34 25.5l2.3 5.7 5.7 2.3-5.7 2.3L34 41.5l-2.3-5.7-5.7-2.3 5.7-2.3z" fill="#ffffff" opacity="0.92"/>
+          </svg>
+        </span>
+        <span class="icon-label">My Projects</span>
+      </button>
+
+      <button class="desktop-icon" data-open="inspo" data-i18n-en="Visual Inspo" data-i18n-zh="美学灵感板">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 60" width="58" height="52" filter="url(#iconShadow)">
+            <path d="M8 15c0-3 2.4-5.5 5.4-5.5h13.5c2 0 3.7 1.1 4.8 2.8l1.6 2.5H54.6c3 0 5.4 2.4 5.4 5.4V46c0 3.3-2.7 6-6 6H14c-3.3 0-6-2.7-6-6V15z" fill="url(#folderBack)" stroke="#dd6aa4" stroke-width="1.2"/>
+            <rect x="12" y="16" width="44" height="7" rx="2" fill="#fff9fc" opacity="0.85"/>
+            <path d="M6.5 21.5c0-2.5 2-4.5 4.5-4.5h46c2.5 0 4.5 2 4.5 4.5l-2 25.5c-.3 3.1-2.8 5.5-5.9 5.5H14.4c-3.1 0-5.6-2.4-5.9-5.5l-2-25.5z" fill="url(#folderFront)" stroke="#df65a3" stroke-width="1.2"/>
+            <path d="M10 18.8h48c1 0 1.8.8 1.8 1.8v4.5c-15 3.6-34 3.6-51.6 0v-4.5c0-1 .8-1.8 1.8-1.8z" fill="url(#heartGloss)" opacity="0.72"/>
+            <!-- Embossed White Heart -->
+            <path d="M34 42.5c-6.2-4.4-9.5-8.2-9.5-11.8a5.2 5.2 0 0 1 9.5-2.9 5.2 5.2 0 0 1 9.5 2.9c0 3.6-3.3 7.4-9.5 11.8z" fill="#ffffff" opacity="0.92"/>
+          </svg>
+        </span>
+        <span class="icon-label">Visual Inspo</span>
+      </button>
+
+      <button class="desktop-icon" data-open="cdplayer" data-i18n-en="Music" data-i18n-zh="音乐播放">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 60" width="58" height="52" filter="url(#iconShadow)">
+            <path d="M8 15c0-3 2.4-5.5 5.4-5.5h13.5c2 0 3.7 1.1 4.8 2.8l1.6 2.5H54.6c3 0 5.4 2.4 5.4 5.4V46c0 3.3-2.7 6-6 6H14c-3.3 0-6-2.7-6-6V15z" fill="url(#folderBack)" stroke="#dd6aa4" stroke-width="1.2"/>
+            <rect x="12" y="16" width="44" height="7" rx="2" fill="#fff9fc" opacity="0.85"/>
+            <path d="M6.5 21.5c0-2.5 2-4.5 4.5-4.5h46c2.5 0 4.5 2 4.5 4.5l-2 25.5c-.3 3.1-2.8 5.5-5.9 5.5H14.4c-3.1 0-5.6-2.4-5.9-5.5l-2-25.5z" fill="url(#folderFront)" stroke="#df65a3" stroke-width="1.2"/>
+            <path d="M10 18.8h48c1 0 1.8.8 1.8 1.8v4.5c-15 3.6-34 3.6-51.6 0v-4.5c0-1 .8-1.8 1.8-1.8z" fill="url(#heartGloss)" opacity="0.72"/>
+            <!-- Embossed Music Notes -->
+            <path d="M31 38.5V27.6l11-2.3v10.9" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.94"/>
+            <ellipse cx="28.3" cy="39" rx="3.4" ry="2.4" fill="#ffffff" opacity="0.94"/>
+            <ellipse cx="39.3" cy="36.8" rx="3.4" ry="2.4" fill="#ffffff" opacity="0.94"/>
+          </svg>
+        </span>
+        <span class="icon-label">Music</span>
+      </button>
+
+      <button class="desktop-icon" data-open="secret" data-i18n-en="Secret Stuff" data-i18n-zh="秘密基地">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 60" width="58" height="52" filter="url(#iconShadow)">
+            <path d="M8 15c0-3 2.4-5.5 5.4-5.5h13.5c2 0 3.7 1.1 4.8 2.8l1.6 2.5H54.6c3 0 5.4 2.4 5.4 5.4V46c0 3.3-2.7 6-6 6H14c-3.3 0-6-2.7-6-6V15z" fill="url(#folderBack)" stroke="#dd6aa4" stroke-width="1.2"/>
+            <rect x="12" y="16" width="44" height="7" rx="2" fill="#fff9fc" opacity="0.85"/>
+            <path d="M6.5 21.5c0-2.5 2-4.5 4.5-4.5h46c2.5 0 4.5 2 4.5 4.5l-2 25.5c-.3 3.1-2.8 5.5-5.9 5.5H14.4c-3.1 0-5.6-2.4-5.9-5.5l-2-25.5z" fill="url(#folderFront)" stroke="#df65a3" stroke-width="1.2"/>
+            <path d="M10 18.8h48c1 0 1.8.8 1.8 1.8v4.5c-15 3.6-34 3.6-51.6 0v-4.5c0-1 .8-1.8 1.8-1.8z" fill="url(#heartGloss)" opacity="0.72"/>
+            <!-- Embossed Cute Padlock -->
+            <path d="M29.8 31v-2.6a4.2 4.2 0 0 1 8.4 0V31" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity="0.94"/>
+            <rect x="26.8" y="31" width="14.4" height="11.2" rx="3" fill="#ffffff" opacity="0.94"/>
+            <circle cx="34" cy="36.2" r="1.7" fill="#f789c2"/>
+          </svg>
+        </span>
+        <span class="icon-label">Secret Stuff</span>
+      </button>
+
+      <button class="desktop-icon" data-open="plan" data-i18n-en="Daily Plan" data-i18n-zh="正在进行">
+        <span class="icon-art">
+          <svg viewBox="0 0 68 60" width="58" height="52" filter="url(#iconShadow)">
+            <path d="M8 15c0-3 2.4-5.5 5.4-5.5h13.5c2 0 3.7 1.1 4.8 2.8l1.6 2.5H54.6c3 0 5.4 2.4 5.4 5.4V46c0 3.3-2.7 6-6 6H14c-3.3 0-6-2.7-6-6V15z" fill="url(#folderBack)" stroke="#dd6aa4" stroke-width="1.2"/>
+            <rect x="12" y="16" width="44" height="7" rx="2" fill="#fff9fc" opacity="0.85"/>
+            <path d="M6.5 21.5c0-2.5 2-4.5 4.5-4.5h46c2.5 0 4.5 2 4.5 4.5l-2 25.5c-.3 3.1-2.8 5.5-5.9 5.5H14.4c-3.1 0-5.6-2.4-5.9-5.5l-2-25.5z" fill="url(#folderFront)" stroke="#df65a3" stroke-width="1.2"/>
+            <path d="M10 18.8h48c1 0 1.8.8 1.8 1.8v4.5c-15 3.6-34 3.6-51.6 0v-4.5c0-1 .8-1.8 1.8-1.8z" fill="url(#heartGloss)" opacity="0.72"/>
+            <!-- Embossed Checkmark Heart -->
+            <path d="M34 42.5c-6.2-4.4-9.5-8.2-9.5-11.8a5.2 5.2 0 0 1 9.5-2.9 5.2 5.2 0 0 1 9.5 2.9c0 3.6-3.3 7.4-9.5 11.8z" fill="#ffffff" opacity="0.92"/>
+            <path d="M30.5 33.4l2.4 2.4 4.8-5" fill="none" stroke="#f785c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="icon-label">Daily Plan</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================
+         HERO WINDOW 1: Pick your character! (Center Stage)
+         ================================================================= -->
+    <section class="aqua-window window-character active" id="win-character" data-win="character" data-app="Sheyla OS" aria-label="Pick your character!">
+      <div class="window-titlebar" data-drag="character">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="character" aria-label="Close" title="Close"></button>
+          <button class="tl tl-min" data-win-min="character" aria-label="Minimize" title="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="character" aria-label="Zoom" title="Zoom"></button>
+        </div>
+        <h1 class="window-title" data-i18n-en="Pick your character!" data-i18n-zh="选择你的 Sheyla 模式！">Pick your character!</h1>
+        <div class="titlebar-spacer"></div>
+      </div>
+
+      <div class="window-body character-body">
+        <!-- Left 6 Portrait Thumbnails -->
+        <div class="char-sidebar" id="charThumbList" role="listbox" aria-label="Character modes">
+          <!-- Populated dynamically by app.js for crisp selection state -->
+        </div>
+
+        <!-- Right Main Pink Showcase Stage -->
+        <div class="char-main-col">
+          <div class="char-stage" id="charStage">
+            <div class="stage-halo"></div>
+            <div class="stage-sparkles" aria-hidden="true">
+              <span class="sp sp-1">✦</span>
+              <span class="sp sp-2">♡</span>
+              <span class="sp sp-3">✧</span>
+              <span class="sp sp-4">✦</span>
+            </div>
+
+            <!-- Subtle Top Status Chip -->
+            <div class="stage-topbar">
+              <span class="stage-badge" id="charBadge">MODE 01 · WELCOME</span>
+              <span class="stage-online"><i class="online-dot"></i> sheyla.ai</span>
+            </div>
+
+            <!-- Animated Full-Body IP Character + Sunglasses Cat -->
+            <div class="stage-sprite-wrap" id="stageSpriteWrap">
+              <img id="charSprite" class="char-sprite" src="assets/char-wave-1.png" alt="Sheyla character sprite" />
+              <div class="sprite-shadow"></div>
+            </div>
+
+            <!-- Compact Frosted Persona Strip at Bottom of Stage -->
+            <div class="stage-caption">
+              <div class="stage-caption-head">
+                <strong id="charName">Sheyla · Say Hi!</strong>
+                <span class="stage-tag" id="charTag">AI Creator &amp; Vibe Coder</span>
+              </div>
+              <p id="charDesc">欢迎来到我的粉红苹果桌！点击左侧切换状态，点 Select 进入对应频道 ♡</p>
+            </div>
+          </div>
+
+          <!-- Classic Aqua 3-Button Footer -->
+          <div class="char-actions">
+            <button class="aqua-btn" id="btnCharBack">&lt; Back</button>
+            <button class="aqua-btn aqua-btn-primary" id="btnCharSelect">Select</button>
+            <button class="aqua-btn" id="btnCharCancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         HERO FLOATING WINDOW 2: CD Player (Bottom Left)
+         ================================================================= -->
+    <section class="aqua-window window-cdplayer" id="win-cdplayer" data-win="cdplayer" data-app="CD Player" aria-label="CD Player">
+      <div class="window-titlebar mini-titlebar" data-drag="cdplayer">
+        <div class="traffic-lights mini-lights">
+          <button class="tl tl-close" data-win-close="cdplayer" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="cdplayer" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="cdplayer" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">CD Player</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+
+      <div class="window-body cd-body">
+        <div class="cd-top-row">
+          <div class="cd-art" id="cdArt" title="Click to spin!">
+            <div class="cd-disc-shine"></div>
+            <span class="cd-art-text" id="cdArtLabel">Baby<br/>Girl</span>
+            <span class="cd-art-spark">♡</span>
+          </div>
+          <div class="cd-meta">
+            <div class="cd-track" id="cdTrackTitle">Baby Girl</div>
+            <div class="cd-artist" id="cdTrackArtist">Sheyla Y2K Mix</div>
+            <div class="cd-progress-wrap">
+              <input type="range" id="cdProgress" class="pink-slider cd-slider" min="0" max="100" value="28" aria-label="Track progress" />
+              <span class="cd-time" id="cdTime">00:42</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cd-controls-row">
+          <div class="cd-transport">
+            <button class="cd-btn" id="cdPrev" title="Previous Track" aria-label="Previous Track">⏮</button>
+            <button class="cd-btn cd-btn-play" id="cdPlay" title="Play / Pause Synth Music" aria-label="Play or Pause">▶</button>
+            <button class="cd-btn" id="cdNext" title="Next Track" aria-label="Next Track">⏭</button>
+          </div>
+          <div class="cd-vol-wrap" title="Volume">
+            <span class="cd-vol-icon">♪</span>
+            <input type="range" id="cdVolume" class="pink-slider vol-slider" min="0" max="100" value="65" aria-label="Volume" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         HERO FLOATING WINDOW 3: Notepad (Bottom Right)
+         ================================================================= -->
+    <section class="aqua-window window-notepad" id="win-notepad" data-win="notepad" data-app="Notepad" aria-label="Notepad">
+      <div class="window-titlebar mini-titlebar" data-drag="notepad">
+        <div class="traffic-lights mini-lights">
+          <button class="tl tl-close" data-win-close="notepad" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="notepad" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="notepad" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Notepad</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body notepad-body">
+        <textarea id="notepadInput" class="notepad-area" spellcheck="false" aria-label="Personal notepad">welcome to
+sheyla's world!
+
+pick your
+favorite mode
+and start the
+game! ♡
+
+tips:
+• click any pink
+  folder to open
+• hit ▶ on CD
+  Player for Y2K
+  beats ♪
+• secret code:
+  1111</textarea>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECONDARY INTERACTIVE WINDOWS (Open on Icon / Dock / Select Click)
+         ================================================================= -->
+
+    <!-- About Sheyla (My Computer) -->
+    <section class="aqua-window window-app hidden" id="win-about" data-win="about" data-app="About Sheyla" aria-label="About Sheyla">
+      <div class="window-titlebar" data-drag="about">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="about" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="about" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="about" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">My Computer — About Sheyla</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div class="about-hero">
+          <div class="about-avatar-frame">
+            <img src="assets/profile.jpg" alt="Sheyla avatar hugging white cat" />
+            <span class="avatar-heart-pin">♡</span>
+          </div>
+          <div class="about-intro">
+            <div class="kicker">SHEYLA OS v20.26 · MACINTOSH PINK EDITION</div>
+            <h2>Hi, I'm Sheyla! ✦</h2>
+            <p class="about-lead">AI 创作者 / Vibe Coder / 千禧视觉控。喜欢把灵光一闪的念头，用 AI 和代码做成能玩、能逛、有温度的小世界。</p>
+            <div class="chip-row">
+              <span class="pink-chip">Vibe Coding</span>
+              <span class="pink-chip">AI Products</span>
+              <span class="pink-chip">Three.js 3D</span>
+              <span class="pink-chip">Y2K Aesthetics</span>
+              <span class="pink-chip">Cat Mom 🕶️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-card">
+            <span class="spec-k">Processor</span>
+            <strong>Iced Oat Latte × LLM</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-k">Sidekick</span>
+            <strong>Cool Sunglasses Cat 🐱</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-k">Signature Palette</span>
+            <strong>Bubblegum Pink &amp; Haze Blue</strong>
+          </div>
+          <div class="spec-card">
+            <span class="spec-k">Current Status</span>
+            <strong>Building Cute AI Worlds ✨</strong>
+          </div>
+        </div>
+
+        <div class="aqua-panel-box">
+          <h3>✦ 创作小哲学 / Creative Philosophy</h3>
+          <p>技术不必冷冰冰。无论是把《摩尔庄园》和《老友记》公寓搬进浏览器，做一款解压打字学英语的网站，还是给自己手写一套字体、做一个冰蓝 Obsidian 插件——我希望每个作品打开的那一秒，都会让人忍不住笑出声。</p>
+          <div class="panel-btn-row">
+            <button class="aqua-btn aqua-btn-primary" data-open="blog">阅读我的博客 (31) →</button>
+            <button class="aqua-btn" data-open="projects">浏览作品集</button>
+            <button class="aqua-btn" data-open="mail">找我聊天</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Projects (Finder Portfolio) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-projects" data-win="projects" data-app="Finder — Projects" aria-label="My Projects">
+      <div class="window-titlebar" data-drag="projects">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="projects" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="projects" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="projects" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">My Projects — Sheyla's Vibe Coding Lab</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="finder-toolbar">
+        <div class="filter-pills" id="projectFilters">
+          <button class="filter-pill active" data-filter="all">All (13)</button>
+          <button class="filter-pill" data-filter="game">Mini Games</button>
+          <button class="filter-pill" data-filter="3d">3D &amp; Visual</button>
+          <button class="filter-pill" data-filter="tool">Apps &amp; Tools</button>
+        </div>
+        <span class="finder-count" id="projectCount">13 items · Sheyla Lab</span>
+      </div>
+      <div class="window-body projects-layout">
+        <div class="projects-grid" id="projectsGrid"></div>
+        <aside class="project-inspector" id="projectInspector">
+          <!-- Selected project preview rendered by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- My Blog (Synced from github.com/zcy530/Hugo-Personal-Blog-docura) -->
+    <section class="aqua-window window-app window-blog hidden" id="win-blog" data-win="blog" data-app="My Blog" aria-label="My Blog">
+      <div class="window-titlebar" data-drag="blog">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="blog" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="blog" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="blog" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">My Blog — CaiyiZhang's Tech Notes (zcy530.github.io)</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+
+      <div class="blog-toolbar">
+        <div class="blog-search-wrap">
+          <span class="blog-search-ico" aria-hidden="true">🔍</span>
+          <input id="blogSearchInput" type="search" class="blog-search" placeholder="搜索 31 篇博客（标题 / 分类 / 内容摘要）..." autocomplete="off" />
+        </div>
+        <div class="filter-pills blog-cat-pills" id="blogCatFilters"></div>
+        <span class="finder-count" id="blogCount">31 posts</span>
+      </div>
+
+      <div class="window-body blog-layout">
+        <aside class="blog-sidebar" id="blogSidebar" aria-label="Blog article list"></aside>
+        <article class="blog-reader" id="blogReader">
+          <div class="blog-loading">Select a post to read ♡</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visual Inspo (Aesthetics Moodboard) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-inspo" data-win="inspo" data-app="Visual Inspo" aria-label="Visual Inspo">
+      <div class="window-titlebar" data-drag="inspo">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="inspo" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="inspo" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="inspo" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Visual Inspo — Y2K Moodboard</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div class="inspo-top">
+          <div>
+            <h3>✦ My Pink &amp; Pastel Swatches (点击色卡复制色号)</h3>
+            <div class="swatch-row">
+              <button class="swatch-btn" data-hex="#FFC5DF" style="--sw:#FFC5DF"><span>#FFC5DF</span><small>Bubblegum</small></button>
+              <button class="swatch-btn" data-hex="#FFE4F1" style="--sw:#FFE4F1"><span>#FFE4F1</span><small>Milk Blush</small></button>
+              <button class="swatch-btn" data-hex="#CBEBE3" style="--sw:#CBEBE3"><span>#CBEBE3</span><small>Aqua Mint</small></button>
+              <button class="swatch-btn" data-hex="#D3E3FD" style="--sw:#D3E3FD"><span>#D3E3FD</span><small>Haze Blue</small></button>
+              <button class="swatch-btn" data-hex="#FF6EB4" style="--sw:#FF6EB4"><span>#FF6EB4</span><small>Aqua Gel</small></button>
+              <button class="swatch-btn" data-hex="#3C557D" style="--sw:#3C557D"><span>#3C557D</span><small>Slate Ink</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="mood-grid">
+          <div class="mood-card">
+            <img src="assets/phone-pink.png" alt="Y2K pink flip phone with ribbon charm" />
+            <div class="mood-cap"><strong>Y2K Flip Phone</strong><span>千禧复古数码容器</span></div>
+          </div>
+          <div class="mood-card">
+            <img src="assets/stickers-pack.png" alt="3D handmade pastel stickers pack" />
+            <div class="mood-cap"><strong>Handmade Charms</strong><span>像素星星 · 丝带 · 软盘贴纸</span></div>
+          </div>
+          <div class="mood-card">
+            <img src="assets/character-sheet.jpg" alt="Sheyla IP character sheet" />
+            <div class="mood-cap"><strong>Sheyla IP Sheet</strong><span>金发墨镜女孩与酷白猫</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internet / Social Links (Pink Safari) -->
+    <section class="aqua-window window-app hidden" id="win-internet" data-win="internet" data-app="Pink Safari" aria-label="Internet Links">
+      <div class="window-titlebar" data-drag="internet">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="internet" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="internet" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="internet" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Internet — Sheyla's Bookmarks</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="safari-bar">
+        <span class="safari-nav">◀ ▶ ↻</span>
+        <div class="safari-url">https://sheyla.ai/pink-desktop ♡</div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div class="bookmarks-list">
+          <div class="bookmark-card">
+            <span class="bm-ico">📕</span>
+            <div class="bm-info">
+              <strong>小红书 · @Sheyla.ai</strong>
+              <span>日常更新 Vibe Coding 小游戏、AI 教程与视觉美学实验</span>
+            </div>
+            <button class="aqua-btn aqua-btn-sm" data-copy="@Sheyla.ai">复制 ID</button>
+          </div>
+          <div class="bookmark-card">
+            <span class="bm-ico">💻</span>
+            <div class="bm-info">
+              <strong>GitHub · github.com/zcy530</strong>
+              <span>个人开源仓库、Hugo 博客源站与 Vibe Coding 项目合集</span>
+            </div>
+            <a class="aqua-btn aqua-btn-sm" href="https://github.com/zcy530" target="_blank" rel="noopener noreferrer" style="text-decoration:none">打开</a>
+          </div>
+          <div class="bookmark-card">
+            <span class="bm-ico">📖</span>
+            <div class="bm-info">
+              <strong>CaiyiZhang's Blog · zcy530.github.io</strong>
+              <span>31 篇计算机基础、音视频开发与前后端技术博客（已同步至本站）</span>
+            </div>
+            <button class="aqua-btn aqua-btn-sm" data-open="blog">站内阅读</button>
+          </div>
+          <div class="bookmark-card">
+            <span class="bm-ico">📌</span>
+            <div class="bm-info">
+              <strong>Pinterest · My Aesthetic Board</strong>
+              <span>千禧复古数码 × 杂志拼贴 × 蓝白粉像素手作灵感收藏</span>
+            </div>
+            <button class="aqua-btn aqua-btn-sm" data-copy="pinterest.com/zhangcaiyii/my-style">复制链接</button>
+          </div>
+          <div class="bookmark-card">
+            <span class="bm-ico">✨</span>
+            <div class="bm-info">
+              <strong>sheyla.english · 打字学英语</strong>
+              <span>边敲键盘边练完整场景英语句子的解压小站</span>
+            </div>
+            <button class="aqua-btn aqua-btn-sm" data-open="projects">查看介绍</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-mail (Pink Mail) -->
+    <section class="aqua-window window-app hidden" id="win-mail" data-win="mail" data-app="Pink Mail" aria-label="E-mail">
+      <div class="window-titlebar" data-drag="mail">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="mail" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="mail" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="mail" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">E-mail — Say Hi to Sheyla ♡</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <form id="mailForm" class="mail-form">
+          <div class="mail-row">
+            <label>To:</label>
+            <div class="mail-to-pill">hello@sheyla.ai <button type="button" class="mini-copy" data-copy="hello@sheyla.ai">Copy</button></div>
+          </div>
+          <div class="mail-row">
+            <label for="mailSender">From:</label>
+            <input id="mailSender" type="text" placeholder="你的名字或联系方式..." required />
+          </div>
+          <div class="mail-row">
+            <label for="mailSubject">Topic:</label>
+            <select id="mailSubject">
+              <option value="Say Hi ♡">只是路过打个招呼 ♡</option>
+              <option value="Vibe Coding Collab">AI 编程 / 小项目共创</option>
+              <option value="Content & Brand">内容交流 / 品牌合作</option>
+              <option value="Cat Pics">交换可爱猫猫照片 🐱</option>
+            </select>
+          </div>
+          <textarea id="mailBody" rows="5" placeholder="写点什么吧～ 哪怕是一句「我也喜欢粉红 macOS！」" required></textarea>
+          <div class="mail-footer">
+            <span class="mail-status" id="mailStatus">Ready to send via Pink AirMail ✈</span>
+            <button type="submit" class="aqua-btn aqua-btn-primary">Send Note ♡</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Secret Stuff (Locked Folder Easter Egg) -->
+    <section class="aqua-window window-app hidden" id="win-secret" data-win="secret" data-app="Secret Stuff" aria-label="Secret Stuff">
+      <div class="window-titlebar" data-drag="secret">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="secret" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="secret" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="secret" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Secret Stuff 🔒</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div id="secretLocked" class="secret-lock-box">
+          <div class="lock-icon-big">🔒</div>
+          <h3>This folder is password protected!</h3>
+          <p>输入 4 位幸运数字解锁 Sheyla 的秘密基地（提示：去右下角 Notepad 看看，或看右上角时间～）</p>
+          <form id="secretForm" class="secret-form">
+            <input id="secretPass" type="password" maxlength="8" placeholder="Passcode..." autocomplete="off" />
+            <button type="submit" class="aqua-btn aqua-btn-primary">Unlock</button>
+          </form>
+          <div class="secret-err" id="secretErr"></div>
+        </div>
+
+        <div id="secretUnlocked" class="secret-content hidden">
+          <div class="secret-banner">
+            <img src="assets/cat-glider.png" alt="Cool sunglasses cat doing peace sign" class="secret-cat" />
+            <div>
+              <span class="kicker">ACCESS GRANTED · 11:11 CLUB</span>
+              <h3>你找到了秘密基地！✨</h3>
+              <p>墨镜白猫是本系统的最高权限管理员（CTO: Chief Treat Officer）。</p>
+            </div>
+          </div>
+          <div class="secret-notes-grid">
+            <div class="aqua-panel-box">
+              <h4>🐾 2026 心愿清单</h4>
+              <ul class="cute-list">
+                <li>把个人主页打造成一个可无限扩展的桌面宇宙</li>
+                <li>上线更多好玩又解压的 AI 小游戏与工具</li>
+                <li>继续每天喝到完美的冰燕麦拿铁</li>
+              </ul>
+            </div>
+            <div class="aqua-panel-box">
+              <h4>🎀 隐藏彩蛋提示</h4>
+              <ul class="cute-list">
+                <li>点击右上角时钟可以切换到 11:11 许愿时刻</li>
+                <li>点击菜单栏 View 可以切换 4 套千禧渐变壁纸</li>
+                <li>试着点主窗口的 Cancel 按钮看看发生什么 👀</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Plan & Now -->
+    <section class="aqua-window window-app hidden" id="win-plan" data-win="plan" data-app="Daily Plan" aria-label="Daily Plan">
+      <div class="window-titlebar" data-drag="plan">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="plan" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="plan" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="plan" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Daily Plan — What I'm Up To ♡</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div class="plan-top">
+          <div>
+            <h3>✦ Today's Cute Checklist</h3>
+            <p class="muted">勾掉今天的任务，给自己加一杯冰拿铁！</p>
+          </div>
+          <button class="aqua-btn aqua-btn-sm" id="coffeeCounterBtn">☕ Iced Latte × <span id="coffeeCount">1</span></button>
+        </div>
+        <div class="checklist" id="dailyChecklist"></div>
+        <form id="addTaskForm" class="add-task-row">
+          <input id="newTaskInput" type="text" placeholder="添加一条新待办..." maxlength="60" />
+          <button type="submit" class="aqua-btn aqua-btn-primary">Add</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Trash (Hilarious Easter Egg) -->
+    <section class="aqua-window window-app hidden" id="win-trash" data-win="trash" data-app="Trash" aria-label="Trash">
+      <div class="window-titlebar" data-drag="trash">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="trash" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="trash" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="trash" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Trash — 3AM Bug Graveyard</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div class="trash-hero">
+          <img src="assets/char-oops-1.png" alt="Sheyla panicked glitch expression" class="trash-sprite" id="trashSprite" />
+          <div>
+            <h3>Oops! 被你翻到废稿箱了…</h3>
+            <p>这里躺着半夜三点改崩溃的 CSS、忘记保存的 prompt，和第 42 版 `final_final_v2.html`。</p>
+            <button class="aqua-btn aqua-btn-sm" id="emptyTrashBtn">Empty Trash ✨</button>
+          </div>
+        </div>
+        <ul class="trash-files" id="trashList">
+          <li><span>📄</span><code>final_final_really_final_v9.html</code><em>42 KB</em></li>
+          <li><span>💥</span><code>why_is_z_index_99999_not_working.txt</code><em>11 KB</em></li>
+          <li><span>☕</span><code>sleep_before_midnight_plan.pdf</code><em>0 KB</em></li>
+          <li><span>🎀</span><code>unused_glitter_cursor_2004.cur</code><em>18 KB</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Guestbook (Dock Messages App) -->
+    <section class="aqua-window window-app hidden" id="win-guestbook" data-win="guestbook" data-app="Messages" aria-label="Guestbook">
+      <div class="window-titlebar" data-drag="guestbook">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="guestbook" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="guestbook" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="guestbook" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Pink Messages — Guestbook ♡</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body guestbook-layout">
+        <div class="gb-feed" id="guestbookFeed"></div>
+        <form id="guestbookForm" class="gb-form">
+          <div class="gb-inputs">
+            <input id="gbName" type="text" placeholder="你的昵称" maxlength="20" required />
+            <select id="gbSticker" aria-label="Sticker">
+              <option value="🌸">🌸 樱花</option>
+              <option value="💖">💖 爱心</option>
+              <option value="🎀">🎀 蝴蝶结</option>
+              <option value="🐱">🐱 墨镜猫</option>
+              <option value="✨">✨ 闪闪</option>
+              <option value="💿">💿 千禧 CD</option>
+            </select>
+          </div>
+          <div class="gb-send-row">
+            <input id="gbMsg" type="text" placeholder="留下一条可爱的小纸条吧..." maxlength="120" required />
+            <button type="submit" class="aqua-btn aqua-btn-primary">Post</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Photo Booth / Gallery (Dock Photos & Digicam) -->
+    <section class="aqua-window window-app hidden" id="win-photos" data-win="photos" data-app="Photo Booth" aria-label="Photo Booth">
+      <div class="window-titlebar" data-drag="photos">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="photos" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="photos" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="photos" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Pink DigiCam — Photo Booth</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body app-scroll-body">
+        <div class="polaroid-booth">
+          <div class="polaroid-frame" id="polaroidFrame">
+            <div class="polaroid-photo-wrap">
+              <img id="polaroidImg" src="assets/profile.jpg" alt="Polaroid snapshot" />
+              <div class="polaroid-flash" id="polaroidFlash"></div>
+            </div>
+            <div class="polaroid-caption">
+              <span id="polaroidText">me &amp; my white cat ♡</span>
+              <small id="polaroidDate">2026.11.11</small>
+            </div>
+          </div>
+          <div class="polaroid-controls">
+            <button class="aqua-btn" id="polaroidPrev">◀ Prev</button>
+            <button class="aqua-btn aqua-btn-primary" id="polaroidSnap">📸 Snap Flash!</button>
+            <button class="aqua-btn" id="polaroidNext">Next ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification Pill -->
+    <div class="aqua-toast" id="aquaToast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Bottom Classic Mac OS X Frosted Glass Dock -->
+  <footer class="dock-wrap" aria-label="Application Dock">
+    <div class="dock" id="dock">
+      <!-- 1. Finder (Projects) -->
+      <button class="dock-item" data-open="projects" data-dock="projects" data-label="Finder · Projects">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <rect x="4" y="4" width="48" height="48" rx="12" fill="url(#aquaBlue)" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M29 4h11a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12H26c4-14 5-28 3-48z" fill="#e9f6ff" opacity="0.92"/>
+          <rect x="15" y="18" width="3.8" height="7" rx="1.9" fill="#1e497a"/>
+          <rect x="37" y="18" width="3.8" height="7" rx="1.9" fill="#1e497a"/>
+          <path d="M28 15c-2.6 8-4.5 13-4.5 15h6.5" fill="none" stroke="#1e497a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15.5 34.5c4.2 5.4 20.8 5.4 25 0" fill="none" stroke="#1e497a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M8 10c0-3 3-4.5 7-4.5h26c4 0 7 1.5 7 4.5v7C36 22 20 22 8 17v-7z" fill="url(#heartGloss)" opacity="0.65"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- 2. Pink Messages (Guestbook) -->
+      <button class="dock-item" data-open="guestbook" data-dock="guestbook" data-label="Guestbook ♡">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <path d="M28 8C14.7 8 5 16.5 5 27c0 5.3 2.5 10.1 6.7 13.5L9 49l10.2-4.1c2.8.8 5.7 1.2 8.8 1.2 13.3 0 23-8.5 23-19.1S41.3 8 28 8z" fill="url(#dockPink)" stroke="#ffffff" stroke-width="1.5"/>
+          <ellipse cx="28" cy="17" rx="16" ry="6.5" fill="url(#heartGloss)" opacity="0.78"/>
+          <circle cx="19.5" cy="27.5" r="2.7" fill="#ffffff"/>
+          <circle cx="28" cy="27.5" r="2.7" fill="#ffffff"/>
+          <circle cx="36.5" cy="27.5" r="2.7" fill="#ffffff"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- 3. Retro Journal (Notepad) -->
+      <button class="dock-item active" data-open="notepad" data-dock="notepad" data-label="Notepad">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <rect x="10" y="6" width="37" height="44" rx="6" fill="url(#diaryCover)" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="10" y="6" width="8" height="44" rx="3" fill="#a86847" opacity="0.75"/>
+          <rect x="21" y="13" width="21" height="10" rx="2.5" fill="#fff6f0" opacity="0.9"/>
+          <line x1="24" y1="18" x2="39" y2="18" stroke="#d98c6c" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M37 44v8l3.5-2.5L44 52v-8z" fill="#ff7eb8"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- 4. Pink iTunes / CD Player -->
+      <button class="dock-item active" data-open="cdplayer" data-dock="cdplayer" data-label="CD Player">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <circle cx="28" cy="28" r="23" fill="url(#dockPink)" stroke="#ffffff" stroke-width="2"/>
+          <ellipse cx="28" cy="17" rx="15" ry="7.5" fill="url(#heartGloss)" opacity="0.8"/>
+          <path d="M24 36V20.5l14-3V33" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="21" cy="36.5" rx="4.2" ry="3" fill="#ffffff"/>
+          <ellipse cx="35" cy="33.5" rx="4.2" ry="3" fill="#ffffff"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- 5. Photos Polaroid -->
+      <button class="dock-item" data-open="photos" data-dock="photos" data-label="Photo Booth">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <g transform="rotate(-5 28 28)">
+            <rect x="8" y="7" width="40" height="43" rx="4" fill="#ffffff" stroke="#e8b8d0" stroke-width="1.4"/>
+            <rect x="12" y="11" width="32" height="27" rx="2" fill="url(#aquaCyan)"/>
+            <path d="M12 31l8-8 7 6 6-5 11 9v5H12z" fill="#ff9fd0"/>
+            <circle cx="34" cy="18" r="3.5" fill="#fff6b8"/>
+            <path d="M28 45.5c-1.8-1.3-2.8-2.3-2.8-3.4a1.6 1.6 0 0 1 2.8-.9 1.6 1.6 0 0 1 2.8.9c0 1.1-1 2.1-2.8 3.4z" fill="#ff7eb8"/>
+          </g>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- 6. Pink Y2K Digicam (Visual Inspo) -->
+      <button class="dock-item" data-open="inspo" data-dock="inspo" data-label="Visual Inspo">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <rect x="6" y="14" width="44" height="31" rx="9" fill="url(#dockPink)" stroke="#ffffff" stroke-width="1.6"/>
+          <rect x="12" y="10" width="11" height="5" rx="2.5" fill="#ffd9ec" stroke="#e372ac" stroke-width="1"/>
+          <rect x="37" y="19" width="7" height="4.5" rx="1.8" fill="#fff6fb"/>
+          <circle cx="27" cy="30" r="10.5" fill="#fff5fa" stroke="#df6ca7" stroke-width="1.4"/>
+          <circle cx="27" cy="30" r="7.2" fill="url(#aquaBlue)"/>
+          <circle cx="24.5" cy="27.5" r="2.3" fill="#ffffff" opacity="0.82"/>
+          <path d="M10 16h36c2 0 3 1.4 3 3v3c-14 3.5-28 3.5-42 0v-3c0-1.6 1-3 3-3z" fill="url(#heartGloss)" opacity="0.65"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <!-- 7. Aqua Blue Internet Globe -->
+      <button class="dock-item" data-open="internet" data-dock="internet" data-label="Internet Links">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <circle cx="28" cy="28" r="21" fill="url(#aquaBlue)" stroke="#ffffff" stroke-width="1.8"/>
+          <ellipse cx="28" cy="28" rx="9.5" ry="20" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.78"/>
+          <line x1="8" y1="28" x2="48" y2="28" stroke="#ffffff" stroke-width="1.4" opacity="0.78"/>
+          <ellipse cx="28" cy="28" rx="24" ry="8" fill="none" stroke="#ffd4ec" stroke-width="2.4" transform="rotate(-24 28 28)"/>
+          <ellipse cx="23" cy="17" rx="9" ry="4.5" fill="#ffffff" opacity="0.65" transform="rotate(-22 23 17)"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
+      <div class="dock-divider" aria-hidden="true"></div>
+
+      <!-- 8. Plump Glossy Pink Heart (Pick Character Hero Window) -->
+      <button class="dock-item active" data-open="character" data-dock="character" data-label="Pick your character!">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <path d="M28 49C13 38.8 6 29.8 6 20.5 6 12.6 12 7 19 7c4.4 0 7.8 2.3 9 5.8C29.2 9.3 32.6 7 37 7c7 0 13 5.6 13 13.5C50 29.8 43 38.8 28 49z" fill="url(#heartBody)" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M11.5 19.5c0-5 4-8.8 8.8-8.8 3 0 5.6 1.5 7 3.9-3.8 2-8.5 5.4-12.6 8.5-2-1-3.2-2.1-3.2-3.6z" fill="url(#heartGloss)" opacity="0.9"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="blog/manifest.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

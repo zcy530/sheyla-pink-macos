@@ -1,0 +1,29 @@
+# Sheyla OS — Y2K Pink macOS Personal Homepage ♡
+
+千禧复古粉红 Mac OS X Aqua 风格的个人主页网站（零构建依赖，纯原生 HTML / CSS / JavaScript + Web Audio API）。
+
+## 特色功能
+
+- **粉红 Aqua 桌面体验**：粉红→薄荷青渐变壁纸（菜单栏 `View` 支持切换 4 套壁纸）、半透明果冻顶栏、自定义粉色 3D 光标、悬浮缩放玻璃 Dock 栏与完整可拖拽多窗口系统。
+- **Pick your character! 角色选择器**：内置 6 种双帧动画 IP 角色姿态，选择不同模式直达对应频道窗口。
+- **My Blog（31 篇技术博客）**：同步自 [zcy530.github.io](https://zcy530.github.io/)，支持 6 大分类筛选、关键词实时搜索、目录快速跳转、代码块一键复制与按需懒加载。
+- **My Projects（13 个开源作品集）**：收录个人趣味小游戏、Three.js 3D 场景与实用小工具，每张卡片均直达 GitHub 仓库。
+- **CD Player & 趣味小组件**：内置 Web Audio API 实时合成的 4 首千禧梦幻 Lo-Fi 旋律、本地持久化 Notepad、可解锁彩蛋的 `Secret Stuff`（密码 `1111`）、宝丽来拍立得、留言板与每日打卡。
+
+## 本地预览
+
+直接双击 `index.html`，或启动任意静态服务器：
+
+```bash
+python3 -m http.server 8765
+```
+
+浏览器访问 `http://127.0.0.1:8765/` 即可。
+
+## 同步 GitHub 博客文章
+
+当 `zcy530/Hugo-Personal-Blog-docura` 新增或更新文章后，执行：
+
+```bash
+python3 scripts/sync_github_blog.py
+```
