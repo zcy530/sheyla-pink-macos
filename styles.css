@@ -963,6 +963,189 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 /* ==========================================================================
+   Y2K Dress-Up Game Extensions inside #win-character
+   ========================================================================== */
+.dressup-sidebar {
+  width: 112px;
+}
+
+.dressup-cat-btn {
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 4px;
+}
+
+.dressup-cat-btn.selected::after {
+  display: none;
+}
+
+.dcat-ico {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.dcat-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #542341;
+  line-height: 1.15;
+}
+
+.dcat-worn {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #c24b88;
+  max-width: 94%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dressup-stage {
+  padding: 36px 12px 6px;
+  transition: background 0.35s ease;
+}
+
+.bg-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.bg-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(173, 78, 128, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bg-dot:hover {
+  transform: scale(1.18);
+}
+
+.bg-dot.active {
+  box-shadow: 0 0 0 2px #ff5cab;
+  transform: scale(1.14);
+}
+
+.dressup-doll-mount {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dressup-doll-svg {
+  height: 100%;
+  max-height: 360px;
+  width: auto;
+  max-width: 96%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 16px rgba(173, 72, 126, 0.18));
+}
+
+.dressup-doll-mount.doll-pop .dressup-doll-svg {
+  animation: dollPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dollPop {
+  0% { transform: scale(0.93) translateY(4px); }
+  65% { transform: scale(1.03) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.doll-breathe {
+  transform-origin: 180px 410px;
+  animation: dollBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes dollBreathe {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.008); }
+}
+
+.doll-eyes-blink {
+  transform-origin: 180px 162px;
+  animation: dollBlink 4.6s ease-in-out infinite;
+}
+
+@keyframes dollBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+
+.doll-cat-tail {
+  transform-origin: 26px 24px;
+  animation: catWag 2.1s ease-in-out infinite;
+}
+
+@keyframes catWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+
+.dressup-items-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.wardrobe-pill {
+  border: 1.5px solid rgba(226, 148, 190, 0.58);
+  background: linear-gradient(180deg, #ffffff 0%, #fff1f8 100%);
+  border-radius: 9px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5b2948;
+  box-shadow: 0 2px 5px rgba(188, 78, 138, 0.1);
+  transition: transform 0.13s ease, border-color 0.13s ease, background 0.13s ease;
+  min-width: 0;
+}
+
+.wardrobe-pill span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wardrobe-pill:hover {
+  transform: translateY(-1px);
+  border-color: #ff8dc6;
+}
+
+.wardrobe-pill.active {
+  border-color: #e34a97;
+  background: linear-gradient(180deg, #ffaad5 0%, #ff6eb4 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(235, 76, 156, 0.32);
+}
+
+.wp-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(90, 40, 70, 0.25);
+}
+
+/* ==========================================================================
    HERO FLOATING WINDOW 2: CD Player (Bottom-Left)
    ========================================================================== */
 .window-cdplayer {
@@ -1155,9 +1338,9 @@ body.theme-y2k-pearl .wallpaper {
    HERO FLOATING WINDOW 3: Notepad (Bottom-Right)
    ========================================================================== */
 .window-notepad {
-  width: 190px;
+  width: 186px;
   height: 236px;
-  left: min(calc(100vw - 306px), calc(50% + 356px));
+  left: min(calc(100vw - 296px), calc(50% + 368px));
   top: max(315px, calc(100vh - 344px));
   z-index: 72;
 }
@@ -2661,7 +2844,16 @@ body.theme-y2k-pearl .wallpaper {
   .char-sidebar {
     width: 100%;
     flex-direction: row;
-    height: 64px;
+    height: auto;
+    overflow-x: auto;
+  }
+
+  .dressup-cat-btn {
+    min-width: 72px;
+  }
+
+  .dressup-items-bar {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .char-stage {

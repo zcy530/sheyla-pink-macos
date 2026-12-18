@@ -86,7 +86,7 @@
         <div class="menu-dropdown" id="menu-apple" role="menu">
           <button class="dropdown-item" data-action="open:about">About Sheyla OS ♡</button>
           <div class="dropdown-sep"></div>
-          <button class="dropdown-item" data-action="open:character">Pick Your Character...</button>
+          <button class="dropdown-item" data-action="open:character">Dress up Sheyla! 👗</button>
           <button class="dropdown-item" data-action="open:blog">My Blog (31 Posts) 📖</button>
           <button class="dropdown-item" data-action="open:projects">System Portfolio (13 Apps)</button>
           <div class="dropdown-sep"></div>
@@ -110,7 +110,7 @@
       <div class="menu-item-wrap">
         <button class="menu-btn" data-menu="file" aria-haspopup="true" aria-expanded="false">File</button>
         <div class="menu-dropdown" id="menu-file" role="menu">
-          <button class="dropdown-item" data-action="open:character">New Character Mode</button>
+          <button class="dropdown-item" data-action="open:character">Open Dress-Up Closet 👗</button>
           <button class="dropdown-item" data-action="open:mail">Compose E-mail...</button>
           <button class="dropdown-item" data-action="open:guestbook">Sign Guestbook ♡</button>
           <div class="dropdown-sep"></div>
@@ -160,7 +160,7 @@
           <button class="dropdown-item" data-action="reset-layout">Restore Classic Trio</button>
           <button class="dropdown-item" data-action="minimize-all">Minimize All Windows</button>
           <div class="dropdown-sep"></div>
-          <button class="dropdown-item" data-action="open:character">Pick your character!</button>
+          <button class="dropdown-item" data-action="open:character">Dress up Sheyla! ♡</button>
           <button class="dropdown-item" data-action="open:cdplayer">CD Player</button>
           <button class="dropdown-item" data-action="open:notepad">Notepad</button>
         </div>
@@ -359,28 +359,26 @@
     </nav>
 
     <!-- =================================================================
-         HERO WINDOW 1: Pick your character! (Center Stage)
+         HERO WINDOW 1: Dress up Sheyla! (Y2K Pink Closet Mini-Game)
          ================================================================= -->
-    <section class="aqua-window window-character active" id="win-character" data-win="character" data-app="Sheyla OS" aria-label="Pick your character!">
+    <section class="aqua-window window-character active" id="win-character" data-win="character" data-app="Dress Up" aria-label="Dress up Sheyla!">
       <div class="window-titlebar" data-drag="character">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="character" aria-label="Close" title="Close"></button>
           <button class="tl tl-min" data-win-min="character" aria-label="Minimize" title="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="character" aria-label="Zoom" title="Zoom"></button>
         </div>
-        <h1 class="window-title" data-i18n-en="Pick your character!" data-i18n-zh="选择你的 Sheyla 模式！">Pick your character!</h1>
+        <h1 class="window-title" data-i18n-en="Dress up Sheyla! ♡" data-i18n-zh="Sheyla 换装小游戏 ♡">Dress up Sheyla! ♡</h1>
         <div class="titlebar-spacer"></div>
       </div>
 
       <div class="window-body character-body">
-        <!-- Left 6 Portrait Thumbnails -->
-        <div class="char-sidebar" id="charThumbList" role="listbox" aria-label="Character modes">
-          <!-- Populated dynamically by app.js for crisp selection state -->
-        </div>
+        <!-- Left 6 Wardrobe Category Slots -->
+        <div class="char-sidebar dressup-sidebar" id="dressupCatList" role="tablist" aria-label="Wardrobe categories"></div>
 
-        <!-- Right Main Pink Showcase Stage -->
+        <!-- Right Main Dress-Up Stage & Item Picker -->
         <div class="char-main-col">
-          <div class="char-stage" id="charStage">
+          <div class="char-stage dressup-stage" id="charStage">
             <div class="stage-halo"></div>
             <div class="stage-sparkles" aria-hidden="true">
               <span class="sp sp-1">✦</span>
@@ -389,33 +387,23 @@
               <span class="sp sp-4">✦</span>
             </div>
 
-            <!-- Subtle Top Status Chip -->
             <div class="stage-topbar">
-              <span class="stage-badge" id="charBadge">MODE 01 · WELCOME</span>
-              <span class="stage-online"><i class="online-dot"></i> sheyla.ai</span>
+              <span class="stage-badge" id="charBadge">4C BIKER · ICE-MINT</span>
+              <div class="bg-dots" id="dressupBgDots" aria-label="Stage backdrop themes"></div>
             </div>
 
-            <!-- Animated Full-Body IP Character + Sunglasses Cat -->
-            <div class="stage-sprite-wrap" id="stageSpriteWrap">
-              <img id="charSprite" class="char-sprite" src="assets/char-wave-1.png" alt="Sheyla character sprite" />
-              <div class="sprite-shadow"></div>
-            </div>
-
-            <!-- Compact Frosted Persona Strip at Bottom of Stage -->
-            <div class="stage-caption">
-              <div class="stage-caption-head">
-                <strong id="charName">Sheyla · Say Hi!</strong>
-                <span class="stage-tag" id="charTag">AI Creator &amp; Vibe Coder</span>
-              </div>
-              <p id="charDesc">欢迎来到我的粉红苹果桌！点击左侧切换状态，点 Select 进入对应频道 ♡</p>
-            </div>
+            <!-- Interactive Multi-Layer Paper-Doll SVG Stage -->
+            <div class="dressup-doll-mount" id="dressupDollMount"></div>
           </div>
+
+          <!-- Active Category Wardrobe Item Swatches -->
+          <div class="dressup-items-bar" id="dressupItemsBar" aria-label="Outfit items"></div>
 
           <!-- Classic Aqua 3-Button Footer -->
           <div class="char-actions">
-            <button class="aqua-btn" id="btnCharBack">&lt; Back</button>
-            <button class="aqua-btn aqua-btn-primary" id="btnCharSelect">Select</button>
-            <button class="aqua-btn" id="btnCharCancel">Cancel</button>
+            <button class="aqua-btn" id="btnDressRandom">🎲 Random</button>
+            <button class="aqua-btn aqua-btn-primary" id="btnDressSave">📸 Save Look</button>
+            <button class="aqua-btn" id="btnDressReset">↺ Reset</button>
           </div>
         </div>
       </div>
@@ -658,7 +646,7 @@ tips:
           </div>
           <div class="mood-card">
             <img src="assets/character-sheet.jpg" alt="Sheyla IP character sheet" />
-            <div class="mood-cap"><strong>Sheyla IP Sheet</strong><span>金发墨镜女孩与酷白猫</span></div>
+            <div class="mood-cap"><strong>Sheyla IP Sheet</strong><span>冰雾绿发大圆眼女孩与墨镜白猫</span></div>
           </div>
         </div>
       </div>
@@ -932,7 +920,8 @@ tips:
           </div>
           <div class="polaroid-controls">
             <button class="aqua-btn" id="polaroidPrev">◀ Prev</button>
-            <button class="aqua-btn aqua-btn-primary" id="polaroidSnap">📸 Snap Flash!</button>
+            <button class="aqua-btn aqua-btn-primary" id="polaroidSnap">📸 Snap!</button>
+            <button class="aqua-btn" id="polaroidDownload">⬇ Save PNG</button>
             <button class="aqua-btn" id="polaroidNext">Next ▶</button>
           </div>
         </div>
@@ -1038,8 +1027,8 @@ tips:
 
       <div class="dock-divider" aria-hidden="true"></div>
 
-      <!-- 8. Plump Glossy Pink Heart (Pick Character Hero Window) -->
-      <button class="dock-item active" data-open="character" data-dock="character" data-label="Pick your character!">
+      <!-- 8. Plump Glossy Pink Heart (Dress Up Hero Window) -->
+      <button class="dock-item active" data-open="character" data-dock="character" data-label="Dress up Sheyla! ♡">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <path d="M28 49C13 38.8 6 29.8 6 20.5 6 12.6 12 7 19 7c4.4 0 7.8 2.3 9 5.8C29.2 9.3 32.6 7 37 7c7 0 13 5.6 13 13.5C50 29.8 43 38.8 28 49z" fill="url(#heartBody)" stroke="#ffffff" stroke-width="1.6"/>
           <path d="M11.5 19.5c0-5 4-8.8 8.8-8.8 3 0 5.6 1.5 7 3.9-3.8 2-8.5 5.4-12.6 8.5-2-1-3.2-2.1-3.2-3.6z" fill="url(#heartGloss)" opacity="0.9"/>
@@ -1050,6 +1039,7 @@ tips:
   </footer>
 
   <script src="blog/manifest.js"></script>
+  <script src="dressup.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -2,95 +2,8 @@
   "use strict";
 
   /* ========================================================================
-     1. DATA — Sheyla's 6 Character Modes, Real Projects, Tracks & Polaroids
+     1. DATA — Real Projects, Synth Tracks & Polaroids
      ======================================================================== */
-  const CHARACTERS = [
-    {
-      id: "wave",
-      badge: "MODE 01 · WELCOME",
-      nameEn: "Sheyla · Say Hi!",
-      nameZh: "Sheyla · 欢迎来玩！",
-      tagEn: "AI Creator & Vibe Coder",
-      tagZh: "AI 创作者 · Vibe Coder",
-      descEn: "Welcome to my pink macOS world! Click portraits on the left or hit Select to meet me ♡",
-      descZh: "欢迎来到我的粉红苹果桌！点击左侧切换状态，点 Select 查看「关于我」♡",
-      thumb: "assets/thumb-wave.png",
-      f1: "assets/char-wave-1.png",
-      f2: "assets/char-wave-2.png",
-      targetWin: "about"
-    },
-    {
-      id: "typing",
-      badge: "MODE 02 · VIBE CODING",
-      nameEn: "Sheyla · Coding Mode",
-      nameZh: "Sheyla · 敲代码模式",
-      tagEn: "Shipping Cute Apps",
-      tagZh: "正在手搓小游戏",
-      descEn: "Building browser 3D rooms, typing games, nail salon mini-apps & Obsidian plugins with AI.",
-      descZh: "用 AI 做解压打字网站、NewJeans 音乐游戏、3D 房间与 Obsidian 冰蓝插件！",
-      thumb: "assets/thumb-typing.png",
-      f1: "assets/char-typing-1.png",
-      f2: "assets/char-typing-2.png",
-      targetWin: "projects"
-    },
-    {
-      id: "coffee",
-      badge: "MODE 03 · LATTE BREAK",
-      nameEn: "Sheyla · Iced Latte",
-      nameZh: "Sheyla · 冰拿铁续命",
-      tagEn: "Powered by Caffeine",
-      tagZh: "灵感补给中",
-      descEn: "Sipping iced oat latte while checking off today's creative todo list with my cool cat.",
-      descZh: "一边喝冰燕麦拿铁、一边和墨镜小猫勾掉今天的创作待办清单 ☕",
-      thumb: "assets/thumb-coffee.png",
-      f1: "assets/char-coffee-1.png",
-      f2: "assets/char-coffee-2.png",
-      targetWin: "plan"
-    },
-    {
-      id: "eureka",
-      badge: "MODE 04 · IDEA SPARK",
-      nameEn: "Sheyla · Idea Spark!",
-      nameZh: "Sheyla · 灵感闪现！",
-      tagEn: "Y2K Aesthetic Lab",
-      tagZh: "千禧美学实验室",
-      descEn: "Collecting glossy pink Aqua UI, flip phones, pixel charms & Pinterest collage inspiration.",
-      descZh: "把复古翻盖手机、像素星星与玻璃糖果质感做成看得见摸得着的网页美学 ✨",
-      thumb: "assets/thumb-eureka.png",
-      f1: "assets/char-eureka-1.png",
-      f2: "assets/char-eureka-2.png",
-      targetWin: "inspo"
-    },
-    {
-      id: "think",
-      badge: "MODE 05 · TECH BLOG",
-      nameEn: "Sheyla · Tech Blog",
-      nameZh: "Sheyla · 技术博客",
-      tagEn: "31 Notes from GitHub",
-      tagZh: "已同步 31 篇博客",
-      descEn: "31 engineering notes synced from zcy530.github.io — Video, Android, CS, Java, Python & Web!",
-      descZh: "同步自 zcy530.github.io 的 31 篇技术博客：音视频、计算机基础、编程语言与前后端 🔍",
-      thumb: "assets/thumb-think.png",
-      f1: "assets/char-think-1.png",
-      f2: "assets/char-think-2.png",
-      targetWin: "blog"
-    },
-    {
-      id: "point",
-      badge: "MODE 06 · TOUR GUIDE",
-      nameEn: "Sheyla · Connect!",
-      nameZh: "Sheyla · 来找我玩",
-      tagEn: "Links & Socials",
-      tagZh: "全平台传送门",
-      descEn: "Find me on Xiaohongshu, GitHub & Pinterest — or leave a cute sticker note in Guestbook!",
-      descZh: "小红书、GitHub、Pinterest 传送门都在这里，也欢迎去 Dock 留言板贴小纸条 💌",
-      thumb: "assets/thumb-point.png",
-      f1: "assets/char-point-1.png",
-      f2: "assets/char-point-2.png",
-      targetWin: "internet"
-    }
-  ];
-
   const PROJECTS = [
     {
       id: "pink-macos",
@@ -325,9 +238,8 @@
   let soundEnabled = true;
   let sparklesEnabled = true;
   let wish1111Mode = true; // Starts at iconic "Mon 11:11 AM" like reference; click clock for live time!
-  let selectedCharIdx = 0;
   let spriteFrame = 1;
-  let cancelGagTimer = null;
+  let dressUpCtrl = null;
   let topZ = 100;
   let activeWinId = "character";
   let openCascade = 0;
@@ -732,103 +644,34 @@
   }
 
   /* ========================================================================
-     4. HERO WINDOW — Pick your character! (6 Modes + Live 2-Frame Sprite)
+     4. HERO WINDOW — Dress up Sheyla! (Y2K Closet Mini-Game)
      ======================================================================== */
-  function renderCharSidebar() {
-    const list = $("#charThumbList");
-    if (!list) return;
-    list.innerHTML = "";
-    CHARACTERS.forEach((c, idx) => {
-      const btn = document.createElement("button");
-      btn.className = `char-thumb${idx === selectedCharIdx ? " selected" : ""}`;
-      btn.type = "button";
-      btn.role = "option";
-      btn.setAttribute("aria-selected", String(idx === selectedCharIdx));
-      btn.title = currentLang === "zh" ? c.nameZh : c.nameEn;
-      btn.innerHTML = `<img src="${c.thumb}" alt="${c.nameEn}" loading="eager" />`;
-      btn.addEventListener("click", () => selectCharacter(idx, true));
-      list.appendChild(btn);
-    });
-  }
-
-  function updateCharDisplay(animate = false) {
-    const c = CHARACTERS[selectedCharIdx];
-    const sprite = $("#charSprite");
-    $("#charBadge").textContent = c.badge;
-    $("#charName").textContent = currentLang === "zh" ? c.nameZh : c.nameEn;
-    $("#charTag").textContent = currentLang === "zh" ? c.tagZh : c.tagEn;
-    $("#charDesc").textContent = currentLang === "zh" ? c.descZh : c.descEn;
-
-    if (animate && sprite) {
-      sprite.classList.add("switching");
-      setTimeout(() => {
-        sprite.src = spriteFrame === 1 ? c.f1 : c.f2;
-        sprite.classList.remove("switching");
-      }, 110);
-    } else if (sprite) {
-      sprite.src = spriteFrame === 1 ? c.f1 : c.f2;
+  function initCharacterPicker() {
+    if (typeof window.initSheylaDressUp === "function") {
+      dressUpCtrl = window.initSheylaDressUp({
+        playTone: playUiTone,
+        spawnSparkles,
+        showToast,
+        getLang: () => currentLang,
+        onSavePolaroid: (dataUrl, caption) => {
+          const today = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
+          POLAROIDS.unshift({ src: dataUrl, caption, date: today, downloadable: true });
+          if (typeof window.__showPolaroidIndex === "function") {
+            window.__showPolaroidIndex(0, true);
+          }
+          openWindow("photos");
+        }
+      });
     }
 
-    $$(".char-thumb").forEach((el, idx) => {
-      el.classList.toggle("selected", idx === selectedCharIdx);
-      el.setAttribute("aria-selected", String(idx === selectedCharIdx));
-    });
-  }
-
-  function selectCharacter(idx, userTriggered = false) {
-    clearTimeout(cancelGagTimer);
-    cancelGagTimer = null;
-    selectedCharIdx = (idx + CHARACTERS.length) % CHARACTERS.length;
-    updateCharDisplay(userTriggered);
-    if (userTriggered) playUiTone("click");
-  }
-
-  function initCharacterPicker() {
-    renderCharSidebar();
-    updateCharDisplay(false);
-
-    // 2-frame charming sprite idle loop (waving / typing / blinking!)
+    // Keep Trash oops_glitch green-hair 2-frame animation alive
     setInterval(() => {
       spriteFrame = spriteFrame === 1 ? 2 : 1;
-      if (!cancelGagTimer) {
-        const c = CHARACTERS[selectedCharIdx];
-        const sprite = $("#charSprite");
-        if (sprite && !sprite.classList.contains("switching")) {
-          sprite.src = spriteFrame === 1 ? c.f1 : c.f2;
-        }
-      }
       const trashSprite = $("#trashSprite");
       if (trashSprite) {
         trashSprite.src = spriteFrame === 1 ? "assets/char-oops-1.png" : "assets/char-oops-2.png";
       }
     }, 540);
-
-    $("#btnCharBack").addEventListener("click", () => {
-      selectCharacter(selectedCharIdx - 1, true);
-    });
-
-    $("#btnCharSelect").addEventListener("click", (e) => {
-      const c = CHARACTERS[selectedCharIdx];
-      playUiTone("sparkle");
-      spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 12);
-      const label = currentLang === "zh" ? c.nameZh : c.nameEn;
-      showToast(`✨ ${label} selected! Opening window...`);
-      setTimeout(() => openWindow(c.targetWin), 180);
-    });
-
-    $("#btnCharCancel").addEventListener("click", () => {
-      playUiTone("oops");
-      const sprite = $("#charSprite");
-      if (sprite) {
-        sprite.src = "assets/char-oops-1.png";
-      }
-      showToast("Wait—don't cancel Sheyla! 🥺 Pick a mode instead ♡");
-      clearTimeout(cancelGagTimer);
-      cancelGagTimer = setTimeout(() => {
-        cancelGagTimer = null;
-        updateCharDisplay(true);
-      }, 1700);
-    });
   }
 
   /* ========================================================================
@@ -1218,6 +1061,10 @@
         fl.classList.add("flashing");
       }
     }
+    window.__showPolaroidIndex = (newIdx, flash = true) => {
+      idx = Math.max(0, Math.min(POLAROIDS.length - 1, newIdx));
+      showPolaroid(flash);
+    };
     showPolaroid(false);
 
     $("#polaroidPrev").addEventListener("click", () => {
@@ -1236,6 +1083,15 @@
       spawnSparkles(e.clientX, e.clientY, 10);
       showPolaroid(true);
       showToast("📸 Click! Cute Polaroid developed ♡");
+    });
+    $("#polaroidDownload")?.addEventListener("click", () => {
+      const p = POLAROIDS[idx];
+      const a = document.createElement("a");
+      a.href = p.src;
+      a.download = `sheyla-look-${p.date.replace(/\./g, "-")}.png`;
+      a.click();
+      playUiTone("sparkle");
+      showToast("⬇ Polaroid saved! ♡");
     });
   }
 
@@ -1540,8 +1396,9 @@
       label.textContent = lang === "zh" ? el.dataset.i18nZh : el.dataset.i18nEn;
     });
     $("#langToggleBtn").textContent = lang === "zh" ? "中文" : "EN / 中";
-    updateCharDisplay(false);
-    renderCharSidebar();
+    if (dressUpCtrl && typeof dressUpCtrl.refreshLang === "function") {
+      dressUpCtrl.refreshLang();
+    }
   }
 
   function updateClock() {
