@@ -502,63 +502,121 @@ tips:
          SECONDARY INTERACTIVE WINDOWS (Open on Icon / Dock / Select Click)
          ================================================================= -->
 
-    <!-- About Sheyla (My Computer) -->
-    <section class="aqua-window window-app hidden" id="win-about" data-win="about" data-app="About Sheyla" aria-label="About Sheyla">
+    <!-- My Computer — Caiyi Zhang's Resume (Synced from Blog AboutMe.md) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-about" data-win="about" data-app="My Computer" aria-label="My Computer — Resume">
       <div class="window-titlebar" data-drag="about">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="about" aria-label="Close"></button>
           <button class="tl tl-min" data-win-min="about" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="about" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">My Computer — About Sheyla</span>
+        <span class="window-title">My Computer — Caiyi Zhang · Resume ♡</span>
         <div class="titlebar-spacer"></div>
       </div>
-      <div class="window-body app-scroll-body">
-        <div class="about-hero">
-          <div class="about-avatar-frame">
-            <img src="assets/profile.jpg" alt="Sheyla avatar hugging white cat" />
+      <div class="window-body app-scroll-body resume-body">
+        <!-- 1. Personal Information -->
+        <div class="about-hero resume-hero">
+          <div class="about-avatar-frame resume-avatar">
+            <img src="assets/blog-img/avatar.JPG" alt="Caiyi Zhang portrait" />
             <span class="avatar-heart-pin">♡</span>
           </div>
           <div class="about-intro">
-            <div class="kicker">SHEYLA OS v20.26 · MACINTOSH PINK EDITION</div>
-            <h2>Hi, I'm Sheyla! ✦</h2>
-            <p class="about-lead">AI 创作者 / Vibe Coder / 千禧视觉控。喜欢把灵光一闪的念头，用 AI 和代码做成能玩、能逛、有温度的小世界。</p>
-            <div class="chip-row">
-              <span class="pink-chip">Vibe Coding</span>
-              <span class="pink-chip">AI Products</span>
-              <span class="pink-chip">Three.js 3D</span>
-              <span class="pink-chip">Y2K Aesthetics</span>
-              <span class="pink-chip">Cat Mom 🕶️</span>
+            <div class="kicker">PERSONAL INFORMATION · CAIYI ZHANG</div>
+            <h2>Hi, it's Caiyi Zhang ✦</h2>
+            <ul class="resume-bio-list">
+              <li>Born in <strong>Chongqing</strong> in 2000 · Enjoy traveling, photography, watching movies, and dancing.</li>
+              <li>B.S. in Software Engineering, <strong>East China Normal University</strong>, Shanghai.</li>
+              <li>Work as a <strong>Video Engineer at Microsoft</strong>, responsible for the video processing pipeline (camera capture, encoding, decoding &amp; rendering) for Teams app.</li>
+            </ul>
+            <div class="resume-links-row">
+              <a class="pink-chip resume-link-chip" href="https://github.com/zcy530" target="_blank" rel="noopener noreferrer">💻 github.com/zcy530 ↗</a>
+              <button type="button" class="pink-chip resume-link-chip" data-copy="zhangcaiyii@163.com">💌 zhangcaiyii@163.com</button>
+              <button type="button" class="pink-chip resume-link-chip" data-open="projects">✨ 13 Projects</button>
+              <button type="button" class="pink-chip resume-link-chip" data-open="blog">📖 31 Blog Posts</button>
             </div>
           </div>
         </div>
 
-        <div class="specs-grid">
-          <div class="spec-card">
-            <span class="spec-k">Processor</span>
-            <strong>Iced Oat Latte × LLM</strong>
+        <!-- 2. Education Experience -->
+        <div class="aqua-panel-box resume-section">
+          <div class="resume-sec-head">
+            <h3>🎓 Education Experience</h3>
           </div>
-          <div class="spec-card">
-            <span class="spec-k">Sidekick</span>
-            <strong>Cool Sunglasses Cat 🐱</strong>
+          <div class="resume-edu-card">
+            <img class="resume-school-logo" src="assets/blog-img/ECNU.png" alt="East China Normal University" />
+            <div class="resume-entry-body">
+              <div class="resume-entry-top">
+                <strong>East China Normal University — Bachelor</strong>
+                <span class="tl-date">Sep 2019 – Jun 2023</span>
+              </div>
+              <div class="resume-sub">Major: Software Engineering (Subject Assessment A+) · GPA: <strong>3.5 / 4.0</strong></div>
+              <p class="resume-desc"><strong>Main courses:</strong> Operating System (94/4.0), Computer Network (90/3.9), Algorithm (93/4.0), Data Structure (95/4.0), C++ Programming (95/4.0), Python (85/3.8), Android Development (98/4.0), Advanced Mathematics (90/3.9), Physics (88/3.9).</p>
+            </div>
           </div>
-          <div class="spec-card">
-            <span class="spec-k">Signature Palette</span>
-            <strong>Bubblegum Pink &amp; Haze Blue</strong>
-          </div>
-          <div class="spec-card">
-            <span class="spec-k">Current Status</span>
-            <strong>Building Cute AI Worlds ✨</strong>
+
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>National University of Singapore — Exchange</strong>
+              <span class="tl-date">Feb 2022 – Jun 2022</span>
+            </div>
+            <div class="resume-sub">College of Computer Science</div>
+            <p class="resume-desc"><strong>Main courses:</strong> Fintech, Computer Vision, Embedded Systems, Machine Learning.</p>
           </div>
         </div>
 
-        <div class="aqua-panel-box">
-          <h3>✦ 创作小哲学 / Creative Philosophy</h3>
-          <p>技术不必冷冰冰。无论是把《摩尔庄园》和《老友记》公寓搬进浏览器，做一款解压打字学英语的网站，还是给自己手写一套字体、做一个冰蓝 Obsidian 插件——我希望每个作品打开的那一秒，都会让人忍不住笑出声。</p>
-          <div class="panel-btn-row">
-            <button class="aqua-btn aqua-btn-primary" data-open="blog">阅读我的博客 (31) →</button>
-            <button class="aqua-btn" data-open="projects">浏览作品集</button>
-            <button class="aqua-btn" data-open="mail">找我聊天</button>
+        <!-- 3. Work Experience -->
+        <div class="aqua-panel-box resume-section">
+          <div class="resume-sec-head">
+            <h3>💼 Work Experience</h3>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Microsoft (China) Co., Ltd.</strong>
+              <span class="tl-date">Jul 2023 – Present</span>
+            </div>
+            <div class="resume-sub">Video Development Engineer · Microsoft Teams on Android / iOS</div>
+            <p class="resume-desc">Responsible for video quality in Teams Android/iOS applications across mobile phones and conference room devices. The video pipeline consists of five modules: camera capture, effects processing, encoding, decoding, and rendering. Focused on camera capture and preview rendering in the sender path, working with Android Camera2, AVFoundation, and MediaCodec SDKs to encapsulate APIs for higher-level software UI calls.</p>
+          </div>
+        </div>
+
+        <!-- 4. Internship -->
+        <div class="aqua-panel-box resume-section">
+          <div class="resume-sec-head">
+            <h3>🌱 Internship Experience</h3>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Microsoft (China) Co., Ltd.</strong>
+              <span class="tl-date">Jul 2022 – Oct 2022</span>
+            </div>
+            <div class="resume-sub">Full Stack Development · SharePoint Online</div>
+            <p class="resume-desc">Developed and maintained the SharePoint App Catalog, enabling users to publish custom plugins to SharePoint Store and sync them with Microsoft Teams Plugin Center.</p>
+            <ul class="resume-bullets">
+              <li><strong>Frontend &amp; Accessibility:</strong> Built responsive UI using React.js + TypeScript + Fluent UI (pre-publish confirmations, interactive modals, result feedback &amp; error handling) with Narrator accessibility compliance.</li>
+              <li><strong>Backend &amp; Monitoring:</strong> Built RESTful APIs with C# and .NET for cross-platform deployment &amp; Teams integration; implemented real-time SharePoint Store plugin install monitoring to speed up troubleshooting.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>SAP (China) Co., Ltd. Shanghai</strong>
+              <span class="tl-date">Mar 2022 – Jun 2022</span>
+            </div>
+            <div class="resume-sub">Backend Development · Employment Center Website</div>
+            <ul class="resume-bullets">
+              <li><strong>Backend &amp; API Design:</strong> Developed the onboarding goals module for the internal employee portal using Java Spring (Spring MVC), HANA database, and OData API; optimized database queries and API logic for performance &amp; stability.</li>
+              <li><strong>Testing &amp; Reliability:</strong> Designed high-coverage Cucumber test cases and validated data workflows with ADFv2.</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <div class="resume-entry-top">
+              <strong>Google Summer of Code (GSoC)</strong>
+              <span class="tl-date">Jul 2021 – Sep 2021</span>
+            </div>
+            <div class="resume-sub">Open Source Software Contributor · Casdoor</div>
+            <p class="resume-desc">Casdoor is a centralized SSO authentication platform based on OAuth 2.0 and OIDC. Integrated it across multiple applications, including a WeChat Mini Program demo using <code>casdoor-vue-sdk</code> and <code>casdoor-nodejs-sdk</code> for Nodeclub authentication, gaining hands-on experience with Git, Docker, and Vue.</p>
           </div>
         </div>
       </div>

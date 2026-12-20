@@ -1694,6 +1694,152 @@ body.theme-y2k-pearl .wallpaper {
   margin-top: 11px;
 }
 
+/* My Computer — Resume Layout */
+.resume-body {
+  gap: 12px;
+  user-select: text;
+}
+
+.resume-hero {
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(232, 156, 196, 0.55);
+}
+
+.resume-avatar {
+  width: 118px;
+  height: 118px;
+}
+
+.resume-bio-list {
+  margin: 0 0 10px;
+  padding-left: 16px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-mid);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.resume-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-link-chip {
+  text-decoration: none;
+  cursor: var(--cursor-pointer);
+  transition: transform 0.13s ease, background 0.13s ease, color 0.13s ease;
+}
+
+.resume-link-chip:hover {
+  background: linear-gradient(180deg, #ffaad5 0%, #ff6eb4 100%);
+  color: #ffffff;
+  border-color: #df4e97;
+  transform: translateY(-1px);
+}
+
+.resume-section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.resume-sec-head {
+  border-bottom: 1.5px dashed #f5c3dc;
+  padding-bottom: 5px;
+}
+
+.resume-sec-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #5b2245;
+}
+
+.resume-edu-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #fce6f1;
+}
+
+.resume-school-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(232, 160, 198, 0.5);
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.resume-entry-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resume-entry + .resume-entry {
+  padding-top: 10px;
+  border-top: 1px solid #fce6f1;
+}
+
+.resume-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.resume-entry-top strong {
+  font-size: 13.5px;
+  color: #4a1e3a;
+}
+
+.resume-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a83a73;
+}
+
+.resume-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+
+.resume-desc code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: #fff0f7;
+  color: #b52d74;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.resume-bullets {
+  margin: 2px 0 0;
+  padding-left: 17px;
+  font-size: 12px;
+  line-height: 1.58;
+  color: var(--ink-mid);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 /* My Projects Finder Window */
 .finder-toolbar {
   padding: 8px 14px;
