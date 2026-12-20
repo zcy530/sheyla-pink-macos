@@ -151,7 +151,7 @@
           <button class="dropdown-item" data-action="open:internet">Internet (Links)</button>
           <button class="dropdown-item" data-action="open:photos">Travel Album ✈️</button>
           <button class="dropdown-item" data-action="open:camera">Life4Cuts Camera 📸</button>
-          <button class="dropdown-item" data-action="open:plan">Daily Plan &amp; Now</button>
+          <button class="dropdown-item" data-action="open:calendar">Calendar 📅</button>
         </div>
       </div>
 
@@ -343,19 +343,26 @@
         <span class="icon-label">Secret Stuff</span>
       </button>
 
-      <button class="desktop-icon" data-open="plan" data-i18n-en="Daily Plan" data-i18n-zh="正在进行">
+      <button class="desktop-icon" data-open="calendar" data-i18n-en="Calendar" data-i18n-zh="日历待办">
         <span class="icon-art">
           <svg viewBox="0 0 68 60" width="58" height="52" filter="url(#iconShadow)">
             <path d="M8 15c0-3 2.4-5.5 5.4-5.5h13.5c2 0 3.7 1.1 4.8 2.8l1.6 2.5H54.6c3 0 5.4 2.4 5.4 5.4V46c0 3.3-2.7 6-6 6H14c-3.3 0-6-2.7-6-6V15z" fill="url(#folderBack)" stroke="#dd6aa4" stroke-width="1.2"/>
             <rect x="12" y="16" width="44" height="7" rx="2" fill="#fff9fc" opacity="0.85"/>
             <path d="M6.5 21.5c0-2.5 2-4.5 4.5-4.5h46c2.5 0 4.5 2 4.5 4.5l-2 25.5c-.3 3.1-2.8 5.5-5.9 5.5H14.4c-3.1 0-5.6-2.4-5.9-5.5l-2-25.5z" fill="url(#folderFront)" stroke="#df65a3" stroke-width="1.2"/>
             <path d="M10 18.8h48c1 0 1.8.8 1.8 1.8v4.5c-15 3.6-34 3.6-51.6 0v-4.5c0-1 .8-1.8 1.8-1.8z" fill="url(#heartGloss)" opacity="0.72"/>
-            <!-- Embossed Checkmark Heart -->
-            <path d="M34 42.5c-6.2-4.4-9.5-8.2-9.5-11.8a5.2 5.2 0 0 1 9.5-2.9 5.2 5.2 0 0 1 9.5 2.9c0 3.6-3.3 7.4-9.5 11.8z" fill="#ffffff" opacity="0.92"/>
-            <path d="M30.5 33.4l2.4 2.4 4.8-5" fill="none" stroke="#f785c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Embossed Cute Calendar Badge -->
+            <rect x="24" y="26.5" width="20" height="17" rx="3.2" fill="#ffffff" opacity="0.95"/>
+            <path d="M24 31.5h20" stroke="#f785c0" stroke-width="2"/>
+            <line x1="29" y1="24.5" x2="29" y2="28" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="39" y1="24.5" x2="39" y2="28" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="29.5" cy="36" r="1.4" fill="#f785c0"/>
+            <circle cx="34" cy="36" r="1.4" fill="#f785c0"/>
+            <circle cx="38.5" cy="36" r="1.4" fill="#f785c0"/>
+            <circle cx="29.5" cy="40" r="1.4" fill="#f785c0"/>
+            <circle cx="34" cy="40" r="1.4" fill="#ff5cab"/>
           </svg>
         </span>
-        <span class="icon-label">Daily Plan</span>
+        <span class="icon-label">Calendar</span>
       </button>
     </nav>
 
@@ -669,20 +676,54 @@ tips:
       </div>
       <form class="safari-bar edge-bar" id="edgeUrlForm">
         <span class="edge-status-badge" id="edgeStatusBadge">● 检测 Edge 中…</span>
-        <input id="edgeUrlInput" class="safari-url edge-url-input" type="text" value="https://github.com/zcy530" placeholder="输入网址（如 bilibili.com）或直接输入搜索词，回车在 Edge 打开…" />
+        <input id="edgeUrlInput" class="safari-url edge-url-input" type="text" value="https://github.com/zcy530" placeholder="输入网址（如 github.com）或搜索词，回车在 Edge 打开…" />
         <button type="submit" class="aqua-btn aqua-btn-primary aqua-btn-sm">↗ Edge 打开</button>
         <button type="button" class="aqua-btn aqua-btn-sm" id="edgeEmbedBtn" title="在窗口内尝试预览支持嵌入的网页">站内预览</button>
       </form>
+      <div class="browser-tabs-bar" id="edgeTabBar">
+        <button type="button" class="browser-tab active" data-btab="github">🐙 GitHub 首页 · zcy530</button>
+        <button type="button" class="browser-tab" data-btab="bookmarks">⭐ 常用书签</button>
+      </div>
       <div class="window-body app-scroll-body">
         <div class="edge-embed-wrap hidden" id="edgeEmbedWrap">
           <div class="edge-embed-bar">
             <span id="edgeEmbedUrl"></span>
-            <button type="button" class="aqua-btn aqua-btn-sm" id="edgeEmbedClose">← 返回书签页</button>
+            <button type="button" class="aqua-btn aqua-btn-sm" id="edgeEmbedClose">← 返回 GitHub 首页</button>
           </div>
           <iframe id="edgeEmbedFrame" class="edge-embed-frame" title="Web Preview"></iframe>
         </div>
 
-        <div id="edgeBookmarksView">
+        <!-- Default Start Page: Real Live GitHub Homepage (github.com/zcy530) -->
+        <div id="edgeGithubHome" class="gh-home-view">
+          <div class="gh-topbar">
+            <div class="gh-brand">
+              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              <strong>GitHub</strong>
+              <span class="gh-crumb">/ zcy530</span>
+            </div>
+            <div class="gh-top-actions">
+              <button type="button" class="aqua-btn aqua-btn-primary aqua-btn-sm" data-edge-url="https://github.com/zcy530">↗ 在 Edge 打开主页</button>
+              <button type="button" class="aqua-btn aqua-btn-sm" data-edge-url="https://github.com/">GitHub.com</button>
+            </div>
+          </div>
+
+          <div class="gh-profile-layout">
+            <aside class="gh-profile-col">
+              <img class="gh-avatar" id="ghAvatar" src="assets/profile.jpg" alt="zcy530 GitHub avatar" />
+              <h3 id="ghName">Caiyi Zhang</h3>
+              <div class="gh-handle">@zcy530</div>
+              <p class="gh-bio" id="ghBio">AI Creator &amp; Vibe Coder · Building cute interactive worlds, 3D spaces &amp; tools ♡</p>
+              <div class="gh-stats" id="ghStats"><span>📦 Loading repos…</span></div>
+              <button type="button" class="aqua-btn aqua-btn-sm" data-edge-url="https://github.com/zcy530?tab=repositories" style="width:100%">查看全部仓库 ↗</button>
+            </aside>
+            <div class="gh-repos-col">
+              <div class="gh-sec-title"><span>✦ Popular &amp; Recent Repositories</span><small>点击直达 Microsoft Edge</small></div>
+              <div class="gh-repo-grid" id="ghRepoGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="edgeBookmarksView" class="hidden">
           <div class="edge-tip-banner">
             <strong>🌐 真实连接本机 Microsoft Edge：</strong>在上方输入任意网址或关键词回车，或点击下方卡片「↗ Edge 打开」，将直接唤起你电脑上的 <strong>Microsoft Edge</strong> 打开该网页。
           </div>
@@ -834,30 +875,51 @@ tips:
       </div>
     </section>
 
-    <!-- Daily Plan & Now -->
-    <section class="aqua-window window-app hidden" id="win-plan" data-win="plan" data-app="Daily Plan" aria-label="Daily Plan">
-      <div class="window-titlebar" data-drag="plan">
+    <!-- Interactive Pink Calendar + Per-Day To-Do List (Replaces Daily Plan) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-calendar" data-win="calendar" data-app="Calendar" aria-label="Calendar & To-Do List">
+      <div class="window-titlebar" data-drag="calendar">
         <div class="traffic-lights">
-          <button class="tl tl-close" data-win-close="plan" aria-label="Close"></button>
-          <button class="tl tl-min" data-win-min="plan" aria-label="Minimize"></button>
-          <button class="tl tl-zoom" data-win-zoom="plan" aria-label="Zoom"></button>
+          <button class="tl tl-close" data-win-close="calendar" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="calendar" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="calendar" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">Daily Plan — What I'm Up To ♡</span>
+        <span class="window-title">Calendar — 粉红日历 &amp; 每日 To-Do List ♡</span>
         <div class="titlebar-spacer"></div>
       </div>
-      <div class="window-body app-scroll-body">
-        <div class="plan-top">
-          <div>
-            <h3>✦ Today's Cute Checklist</h3>
-            <p class="muted">勾掉今天的任务，给自己加一杯冰拿铁！</p>
+      <div class="window-body calendar-layout">
+        <div class="cal-month-pane">
+          <div class="cal-nav-bar">
+            <button type="button" class="aqua-btn aqua-btn-sm" id="calPrevMonth" aria-label="Previous month">◀</button>
+            <strong class="cal-month-title" id="calMonthLabel">2026年 12月</strong>
+            <div class="cal-nav-right">
+              <button type="button" class="aqua-btn aqua-btn-sm" id="calTodayBtn">今天</button>
+              <button type="button" class="aqua-btn aqua-btn-sm" id="calNextMonth" aria-label="Next month">▶</button>
+            </div>
           </div>
-          <button class="aqua-btn aqua-btn-sm" id="coffeeCounterBtn">☕ Iced Latte × <span id="coffeeCount">1</span></button>
+          <div class="cal-weekdays">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div class="cal-grid" id="calDaysGrid"></div>
+          <div class="cal-legend">
+            <span><i class="cal-dot todo"></i> 有待办</span>
+            <span><i class="cal-dot done"></i> 当日全部完成</span>
+          </div>
         </div>
-        <div class="checklist" id="dailyChecklist"></div>
-        <form id="addTaskForm" class="add-task-row">
-          <input id="newTaskInput" type="text" placeholder="添加一条新待办..." maxlength="60" />
-          <button type="submit" class="aqua-btn aqua-btn-primary">Add</button>
-        </form>
+
+        <aside class="cal-todo-pane">
+          <div class="cal-todo-head">
+            <div>
+              <span class="kicker">SELECTED DAY</span>
+              <h3 id="calSelectedTitle">2026-12-21 · 周一</h3>
+            </div>
+            <span class="pink-chip" id="calDayProgress">0 / 0</span>
+          </div>
+          <div class="cal-todo-list" id="calTodoList"></div>
+          <form id="calAddTodoForm" class="add-task-row">
+            <input id="calNewTodoInput" type="text" placeholder="给这一天写一条待办…" maxlength="80" autocomplete="off" />
+            <button type="submit" class="aqua-btn aqua-btn-primary aqua-btn-sm">添加</button>
+          </form>
+        </aside>
       </div>
     </section>
 

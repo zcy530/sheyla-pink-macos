@@ -3222,6 +3222,427 @@ body.theme-y2k-pearl .wallpaper {
   background: #ffffff;
 }
 
+/* Browser Tabs & Live GitHub Homepage Start Page */
+.browser-tabs-bar {
+  display: flex;
+  gap: 6px;
+  padding: 5px 12px 0;
+  background: #ffeef7;
+  border-bottom: 1px solid rgba(226, 148, 190, 0.48);
+  flex-shrink: 0;
+}
+
+.browser-tab {
+  border: 1px solid rgba(226, 148, 190, 0.5);
+  border-bottom: none;
+  border-radius: 9px 9px 0 0;
+  background: rgba(255, 255, 255, 0.58);
+  color: #7c3b62;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 13px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.browser-tab.active {
+  background: #fff8fc;
+  color: #b82f78;
+  font-weight: 700;
+  margin-bottom: -1px;
+  padding-bottom: 6px;
+}
+
+.gh-home-view.hidden,
+#edgeBookmarksView.hidden {
+  display: none;
+}
+
+.gh-home-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gh-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2d2038 0%, #44284e 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(96, 38, 86, 0.2);
+}
+
+.gh-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+}
+
+.gh-crumb {
+  opacity: 0.78;
+  font-weight: 500;
+}
+
+.gh-top-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.gh-profile-layout {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.gh-profile-col {
+  width: 190px;
+  flex-shrink: 0;
+  padding: 13px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(232, 160, 198, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.gh-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffd4ea;
+  box-shadow: 0 4px 12px rgba(188, 78, 138, 0.22);
+}
+
+.gh-profile-col h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: #4f203d;
+}
+
+.gh-handle {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.gh-bio {
+  margin: 2px 0 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-mid);
+}
+
+.gh-stats {
+  width: 100%;
+  font-size: 11px;
+  color: #9e396e;
+  background: #fff3f9;
+  padding: 5px 8px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+.gh-repos-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gh-sec-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b2951;
+}
+
+.gh-sec-title small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.gh-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.gh-repo-card {
+  border: 1px solid rgba(232, 160, 198, 0.55);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px 11px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gh-repo-card:hover {
+  transform: translateY(-2px);
+  border-color: #ff7ec0;
+  box-shadow: 0 6px 14px rgba(214, 78, 146, 0.16);
+}
+
+.gh-repo-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c2337d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh-repo-desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-mid);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gh-repo-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-top: auto;
+}
+
+/* Interactive Pink Calendar & Per-Day To-Do List */
+.calendar-layout {
+  flex-direction: row;
+  padding: 14px;
+  gap: 14px;
+  background: linear-gradient(180deg, #fff8fc 0%, #fdecf5 100%);
+}
+
+.cal-month-pane {
+  flex: 1.15;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid rgba(232, 160, 198, 0.55);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cal-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-month-title {
+  font-size: 15px;
+  color: #542241;
+}
+
+.cal-nav-right {
+  display: flex;
+  gap: 5px;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b45689;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #f5c8df;
+}
+
+.cal-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-day-btn {
+  border: 1.5px solid transparent;
+  background: #fff9fc;
+  border-radius: 9px;
+  padding: 4px 2px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #542241;
+  transition: all 0.13s ease;
+}
+
+.cal-day-btn:hover {
+  background: #ffe8f4;
+  border-color: #ff9fd0;
+}
+
+.cal-day-btn.other-month {
+  opacity: 0.36;
+}
+
+.cal-day-btn.is-today {
+  background: #ffe3f1;
+  color: #c72e7c;
+  font-weight: 800;
+}
+
+.cal-day-btn.selected {
+  background: linear-gradient(180deg, #ffaad5 0%, #ff6eb4 100%);
+  color: #ffffff;
+  border-color: #df4d97;
+  box-shadow: 0 3px 9px rgba(235, 76, 156, 0.32);
+}
+
+.cal-day-dots {
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  align-items: center;
+}
+
+.cal-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.cal-dot.todo {
+  background: #ff5cab;
+}
+
+.cal-dot.done {
+  background: #42c98d;
+}
+
+.cal-day-btn.selected .cal-dot.todo {
+  background: #ffffff;
+}
+
+.cal-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  justify-content: flex-end;
+}
+
+.cal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cal-todo-pane {
+  flex: 1;
+  min-width: 240px;
+  background: #ffffff;
+  border: 1px solid rgba(232, 160, 198, 0.55);
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cal-todo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px dashed #f5c8df;
+  padding-bottom: 8px;
+}
+
+.cal-todo-head h3 {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  color: #542241;
+}
+
+.cal-todo-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+}
+
+.cal-todo-empty {
+  margin: auto;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.cal-todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #fff8fc;
+  border: 1px solid rgba(232, 160, 198, 0.45);
+  font-size: 12px;
+}
+
+.cal-todo-item input[type="checkbox"] {
+  accent-color: #ff6eb4;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.cal-todo-item span {
+  flex: 1;
+  word-break: break-word;
+}
+
+.cal-todo-item.done span {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.cal-todo-del {
+  border: none;
+  background: transparent;
+  color: #c280a2;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 3px;
+}
+
+.cal-todo-del:hover {
+  color: #e03d8b;
+}
+
 /* ==========================================================================
    Bottom Classic Mac OS X Frosted Glass Dock
    ========================================================================== */
@@ -3449,8 +3870,18 @@ body.theme-y2k-pearl .wallpaper {
 
   .projects-layout,
   .blog-layout,
-  .camera-layout {
+  .camera-layout,
+  .calendar-layout,
+  .gh-profile-layout {
     flex-direction: column;
+  }
+
+  .gh-profile-col {
+    width: 100%;
+  }
+
+  .gh-repo-grid {
+    grid-template-columns: 1fr;
   }
 
   .camera-right {

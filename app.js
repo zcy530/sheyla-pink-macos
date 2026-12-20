@@ -595,6 +595,7 @@
       inspo: { w: 440, h: 320 },
       camera: { w: 560, h: 420 },
       photos: { w: 480, h: 340 },
+      calendar: { w: 520, h: 380 },
     };
     const DIRS = ["n", "s", "e", "w", "nw", "ne", "sw", "se"];
 
@@ -1038,64 +1039,182 @@
     });
   }
 
-  function initDailyPlan() {
-    const defaults = [
-      { text: "打磨粉红 macOS 个人主页的光泽质感 🎀", done: true },
-      { text: "喝一杯完美的冰燕麦拿铁 ☕", done: true },
-      { text: "和墨镜小白猫拍一张新的宝丽来", done: false },
-      { text: "构思下一期 Vibe Coding 创意小游戏", done: false }
-    ];
-    let tasks = defaults;
+  /* ========================================================================
+     INTERACTIVE CALENDAR + PER-DAY TO-DO LIST (Replaces Daily Plan)
+     ======================================================================== */
+  function initCalendarTodo() {
+    const gridEl = $("#calDaysGrid");
+    const monthLabel = $("#calMonthLabel");
+    const titleEl = $("#calSelectedTitle");
+    const progEl = $("#calDayProgress");
+    const listEl = $("#calTodoList");
+    const formEl = $("#calAddTodoForm");
+    const inputEl = $("#calNewTodoInput");
+    if (!gridEl || !listEl || !formEl) return;
+
+    const STORE_KEY = "sheyla_pink_calendar_todos_v1";
+    const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
+    function toKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    const today = new Date();
+    const todayKey = toKey(today);
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
+    let selectedKey = todayKey;
+
+    let store = {};
     try {
-      const raw = localStorage.getItem("sheyla_pink_tasks");
-      if (raw) tasks = JSON.parse(raw);
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) store = JSON.parse(raw);
     } catch (_) {}
 
-    let coffees = Number(localStorage.getItem("sheyla_pink_coffees") || 1);
-    $("#coffeeCount").textContent = String(coffees);
+    if (!store[todayKey] || !store[todayKey].length) {
+      store[todayKey] = [
+        { text: "试玩粉红 macOS 换装小游戏 🎀", done: true },
+        { text: "用粉色小相机拍一张人生四宫格 📸", done: false },
+        { text: "听一首 NewJeans 的 Hype Boy ♪", done: false }
+      ];
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+    }
 
-    function saveAndRender() {
-      localStorage.setItem("sheyla_pink_tasks", JSON.stringify(tasks));
-      const box = $("#dailyChecklist");
-      box.innerHTML = "";
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+    }
+
+    function renderMonth() {
+      monthLabel.textContent = `${viewYear}年 ${viewMonth + 1}月`;
+      gridEl.innerHTML = "";
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const startDate = new Date(viewYear, viewMonth, 1 - startOffset);
+
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+        const key = toKey(d);
+        const tasks = store[key] || [];
+        const hasTasks = tasks.length > 0;
+        const allDone = hasTasks && tasks.every((t) => t.done);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cal-day-btn";
+        if (d.getMonth() !== viewMonth) btn.classList.add("other-month");
+        if (key === todayKey) btn.classList.add("is-today");
+        if (key === selectedKey) btn.classList.add("selected");
+        btn.dataset.date = key;
+
+        const dotHtml = hasTasks
+          ? `<span class="cal-day-dots"><i class="cal-dot ${allDone ? "done" : "todo"}"></i></span>`
+          : `<span class="cal-day-dots"></span>`;
+        btn.innerHTML = `<span>${d.getDate()}</span>${dotHtml}`;
+        btn.addEventListener("click", () => {
+          selectedKey = key;
+          if (d.getMonth() !== viewMonth) {
+            viewYear = d.getFullYear();
+            viewMonth = d.getMonth();
+          }
+          playUiTone("click");
+          renderMonth();
+          renderDayTodos();
+        });
+        gridEl.appendChild(btn);
+      }
+    }
+
+    function renderDayTodos() {
+      const [y, m, day] = selectedKey.split("-").map(Number);
+      const d = new Date(y, m - 1, day);
+      titleEl.textContent = `${selectedKey} · ${WEEKDAYS[d.getDay()]}`;
+
+      const tasks = store[selectedKey] || [];
+      const doneCount = tasks.filter((t) => t.done).length;
+      progEl.textContent = `${doneCount} / ${tasks.length}`;
+      listEl.innerHTML = "";
+
+      if (!tasks.length) {
+        listEl.innerHTML = `<div class="cal-todo-empty">这一天还没有安排待办 ♡<br/>在下方输入框写一条吧～</div>`;
+        return;
+      }
+
       tasks.forEach((t, idx) => {
-        const label = document.createElement("label");
-        label.className = `check-item${t.done ? " done" : ""}`;
+        const row = document.createElement("div");
+        row.className = `cal-todo-item${t.done ? " done" : ""}`;
+
         const cb = document.createElement("input");
         cb.type = "checkbox";
-        cb.checked = t.done;
+        cb.checked = Boolean(t.done);
         cb.addEventListener("change", () => {
           tasks[idx].done = cb.checked;
+          saveStore();
           playUiTone(cb.checked ? "sparkle" : "click");
-          saveAndRender();
+          renderMonth();
+          renderDayTodos();
         });
+
         const span = document.createElement("span");
         span.textContent = t.text;
-        label.append(cb, span);
-        box.appendChild(label);
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "cal-todo-del";
+        del.title = "删除";
+        del.textContent = "×";
+        del.addEventListener("click", () => {
+          tasks.splice(idx, 1);
+          if (!tasks.length) delete store[selectedKey];
+          saveStore();
+          playUiTone("click");
+          renderMonth();
+          renderDayTodos();
+        });
+
+        row.append(cb, span, del);
+        listEl.appendChild(row);
       });
     }
 
-    saveAndRender();
-
-    $("#addTaskForm").addEventListener("submit", (e) => {
+    formEl.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = $("#newTaskInput").value.trim();
+      const val = inputEl.value.trim();
       if (!val) return;
-      tasks.push({ text: val, done: false });
-      $("#newTaskInput").value = "";
+      if (!store[selectedKey]) store[selectedKey] = [];
+      store[selectedKey].push({ text: val, done: false });
+      inputEl.value = "";
+      saveStore();
       playUiTone("open");
-      saveAndRender();
+      renderMonth();
+      renderDayTodos();
     });
 
-    $("#coffeeCounterBtn").addEventListener("click", (e) => {
-      coffees += 1;
-      localStorage.setItem("sheyla_pink_coffees", String(coffees));
-      $("#coffeeCount").textContent = String(coffees);
-      playUiTone("sparkle");
-      spawnSparkles(e.clientX, e.clientY, 6);
-      showToast(`☕ Iced Latte #${coffees} unlocked! Energy +100`);
+    $("#calPrevMonth")?.addEventListener("click", () => {
+      viewMonth -= 1;
+      if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+      playUiTone("click");
+      renderMonth();
     });
+
+    $("#calNextMonth")?.addEventListener("click", () => {
+      viewMonth += 1;
+      if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+      playUiTone("click");
+      renderMonth();
+    });
+
+    $("#calTodayBtn")?.addEventListener("click", () => {
+      viewYear = today.getFullYear();
+      viewMonth = today.getMonth();
+      selectedKey = todayKey;
+      playUiTone("click");
+      renderMonth();
+      renderDayTodos();
+    });
+
+    renderMonth();
+    renderDayTodos();
   }
 
   function initSecretFolder() {
@@ -1730,7 +1849,7 @@
   }
 
   /* ========================================================================
-     REAL MICROSOFT EDGE CONNECTED BROWSER (Dock #7 Aqua Globe)
+     REAL MICROSOFT EDGE CONNECTED BROWSER (Default Start Page: GitHub Home)
      ======================================================================== */
   function initEdgeBrowser() {
     const form = $("#edgeUrlForm");
@@ -1739,14 +1858,17 @@
     const embedWrap = $("#edgeEmbedWrap");
     const embedFrame = $("#edgeEmbedFrame");
     const embedUrl = $("#edgeEmbedUrl");
+    const ghHomeView = $("#edgeGithubHome");
     const bookmarksView = $("#edgeBookmarksView");
+    const repoGrid = $("#ghRepoGrid");
     if (!form || !urlInput) return;
 
     let edgeReady = false;
+    let activeBTab = "github";
 
     function normalizeInputToUrl(raw) {
       const s = (raw || "").trim();
-      if (!s) return "https://www.bing.com/";
+      if (!s) return "https://github.com/zcy530";
       if (/^https?:\/\//i.test(s)) return s;
       if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(s) && !s.includes(" ")) {
         return `https://${s}`;
@@ -1775,6 +1897,72 @@
       window.open(targetUrl, "_blank", "noopener,noreferrer");
       showToast(`🌐 已在新标签页打开：${targetUrl}`);
     }
+
+    function renderRepoCards(repos) {
+      if (!repoGrid) return;
+      repoGrid.innerHTML = "";
+      repos.slice(0, 8).forEach((r) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "gh-repo-card";
+        card.innerHTML = `
+          <div class="gh-repo-name">📦 ${escapeHtml(r.name)}</div>
+          <div class="gh-repo-desc">${escapeHtml(r.description || "Personal project by zcy530")}</div>
+          <div class="gh-repo-foot">
+            ${r.language ? `<span>● ${escapeHtml(r.language)}</span>` : ""}
+            <span>★ ${r.stargazers_count || 0}</span>
+            <span style="margin-left:auto">↗ Edge</span>
+          </div>
+        `;
+        card.addEventListener("click", () => void launchInEdge(r.html_url));
+        repoGrid.appendChild(card);
+      });
+    }
+
+    // Instant fallback from her real PROJECTS list so GitHub start page renders immediately!
+    const fallbackRepos = PROJECTS.slice(0, 8).map((p) => ({
+      name: (p.github || "").split("/").pop() || p.id,
+      description: p.subtitle,
+      language: p.stack.split("·")[0].trim(),
+      stargazers_count: 0,
+      html_url: p.github
+    }));
+    renderRepoCards(fallbackRepos);
+
+    // Hydrate live GitHub profile & latest repos from GitHub public API
+    Promise.all([
+      fetch("https://api.github.com/users/zcy530").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("https://api.github.com/users/zcy530/repos?sort=updated&per_page=8").then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([user, repos]) => {
+      if (user) {
+        if (user.name) $("#ghName").textContent = user.name;
+        if (user.avatar_url) $("#ghAvatar").src = user.avatar_url;
+        if (user.bio) $("#ghBio").textContent = user.bio;
+        $("#ghStats").innerHTML = `📦 <strong>${user.public_repos ?? 30}</strong> Repos · 👥 <strong>${user.followers ?? 0}</strong> Followers`;
+      } else {
+        $("#ghStats").innerHTML = `📦 <strong>30+</strong> Public Repos · github.com/zcy530`;
+      }
+      if (Array.isArray(repos) && repos.length) {
+        renderRepoCards(repos.filter((r) => r.name !== "wechat-chat-analytics"));
+      }
+    });
+
+    function switchBrowserTab(tab) {
+      activeBTab = tab;
+      embedFrame.src = "about:blank";
+      embedWrap.classList.add("hidden");
+      ghHomeView.classList.toggle("hidden", tab !== "github");
+      bookmarksView.classList.toggle("hidden", tab !== "bookmarks");
+      $$("#edgeTabBar .browser-tab").forEach((b) => b.classList.toggle("active", b.dataset.btab === tab));
+      if (tab === "github") urlInput.value = "https://github.com/zcy530";
+    }
+
+    $$("#edgeTabBar .browser-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playUiTone("click");
+        switchBrowserTab(btn.dataset.btab);
+      });
+    });
 
     fetch("/api/status")
       .then((r) => r.json())
@@ -1805,16 +1993,15 @@
       urlInput.value = targetUrl;
       embedUrl.textContent = `站内预览：${targetUrl}（若目标网站禁止嵌入，请点「↗ Edge 打开」）`;
       embedFrame.src = targetUrl;
+      ghHomeView.classList.add("hidden");
       bookmarksView.classList.add("hidden");
       embedWrap.classList.remove("hidden");
       playUiTone("click");
     });
 
     $("#edgeEmbedClose")?.addEventListener("click", () => {
-      embedFrame.src = "about:blank";
-      embedWrap.classList.add("hidden");
-      bookmarksView.classList.remove("hidden");
       playUiTone("click");
+      switchBrowserTab(activeBTab);
     });
   }
 
@@ -2287,7 +2474,7 @@
   initProjects();
   initBlogReader();
   initNotepad();
-  initDailyPlan();
+  initCalendarTodo();
   initSecretFolder();
   initLocalAiChat();
   initPhotoBooth();
