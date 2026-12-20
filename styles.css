@@ -1127,10 +1127,9 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 .dressup-items-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
   padding: 5px 6px;
   border-radius: 11px;
   background: #ffffff;
@@ -1144,6 +1143,7 @@ body.theme-y2k-pearl .wallpaper {
   padding: 4px 7px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   font-size: 11px;
   font-weight: 600;
