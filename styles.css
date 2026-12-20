@@ -1009,8 +1009,8 @@ body.theme-y2k-pearl .wallpaper {
 .doll-stage-inner {
   position: relative;
   height: 100%;
-  max-height: 360px;
-  aspect-ratio: 4 / 5;
+  max-height: 368px;
+  aspect-ratio: 352 / 464;
   display: flex;
   align-items: center;
   justify-content: center;
