@@ -165,12 +165,13 @@
 
   const TRACKS = [
     {
-      title: "Baby Girl",
-      artist: "Sheyla Y2K Mix",
-      cover: "Baby<br/>Girl",
-      bpm: 104,
-      duration: 148,
-      // Warm nostalgic maj7 Y2K progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+      title: "Hype Boy",
+      artist: "NewJeans · 1st EP",
+      coverImg: "assets/music/cover-new-jeans.jpg",
+      audioSrc: "assets/music/hype-boy.m4a",
+      cover: "Hype<br/>Boy",
+      bpm: 100,
+      duration: 87,
       chords: [
         [349.23, 440.00, 523.25, 659.25],
         [329.63, 392.00, 493.88, 587.33],
@@ -180,11 +181,13 @@
       melody: [659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33]
     },
     {
-      title: "Pink Aqua Dreams",
-      artist: "Macintosh 2003",
-      cover: "Aqua<br/>Dream",
+      title: "Ditto",
+      artist: "NewJeans · OMG",
+      coverImg: "assets/music/cover-ditto.jpg",
+      audioSrc: "assets/music/ditto.m4a",
+      cover: "Ditto",
       bpm: 96,
-      duration: 164,
+      duration: 94,
       chords: [
         [261.63, 329.63, 392.00, 493.88],
         [220.00, 261.63, 329.63, 392.00],
@@ -194,11 +197,13 @@
       melody: [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 523.25]
     },
     {
-      title: "11:11 Midnight Code",
-      artist: "Vibe Coding Radio",
-      cover: "11:11<br/>Code",
-      bpm: 92,
-      duration: 182,
+      title: "How Sweet",
+      artist: "NewJeans · Single",
+      coverImg: "assets/music/cover-how-sweet.jpg",
+      audioSrc: "assets/music/how-sweet.m4a",
+      cover: "How<br/>Sweet",
+      bpm: 108,
+      duration: 100,
       chords: [
         [293.66, 349.23, 440.00, 523.25],
         [392.00, 493.88, 587.33, 659.25],
@@ -208,11 +213,13 @@
       melody: [587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25]
     },
     {
-      title: "Strawberry Lo-Fi",
-      artist: "Cool Cat FM",
-      cover: "Berry<br/>Lo-Fi",
-      bpm: 88,
-      duration: 155,
+      title: "Attention",
+      artist: "NewJeans · 1st EP",
+      coverImg: "assets/music/cover-new-jeans.jpg",
+      audioSrc: "assets/music/attention.m4a",
+      cover: "Attn",
+      bpm: 104,
+      duration: 78,
       chords: [
         [311.13, 392.00, 466.16, 587.33],
         [261.63, 311.13, 392.00, 466.16],
@@ -220,13 +227,45 @@
         [349.23, 466.16, 587.33, 698.46]
       ],
       melody: [622.25, 698.46, 783.99, 698.46, 622.25, 587.33, 466.16, 587.33]
+    },
+    {
+      title: "Bubble Gum",
+      artist: "NewJeans · Single",
+      coverImg: "assets/music/cover-how-sweet.jpg",
+      audioSrc: "assets/music/bubble-gum.m4a",
+      cover: "Bubble<br/>Gum",
+      bpm: 94,
+      duration: 55,
+      chords: [
+        [349.23, 440.00, 523.25, 659.25],
+        [392.00, 493.88, 587.33, 698.46],
+        [329.63, 392.00, 493.88, 587.33],
+        [220.00, 261.63, 329.63, 440.00]
+      ],
+      melody: [659.25, 783.99, 880.00, 698.46, 659.25, 587.33, 523.25, 659.25]
     }
   ];
 
+  const TRAVEL_PHOTOS = [
+    { src: "assets/travel/seattle.jpg", caption: "🇺🇸 Seattle · 西雅图", date: "America" },
+    { src: "assets/travel/tailand.jpg", caption: "🇹🇭 Thailand · 泰国度假", date: "Thailand" },
+    { src: "assets/travel/yunnan.jpg", caption: "🏔️ Yunnan · 云南风光", date: "Yunnan" },
+    { src: "assets/travel/beijing2024.jpg", caption: "🏮 Beijing · 北京 2024", date: "2024" },
+    { src: "assets/travel/beijing2022.jpg", caption: "❄️ Beijing · 北京 2022", date: "2022" },
+    { src: "assets/travel/shanghai.jpg", caption: "🌃 Shanghai · 上海漫步", date: "Shanghai" },
+    { src: "assets/travel/shanghai2021.jpg", caption: "✨ Shanghai · 上海 2021", date: "2021" },
+    { src: "assets/travel/hangzhou.jpg", caption: "🌿 Hangzhou · 杭州西湖", date: "Hangzhou" },
+    { src: "assets/travel/changsha2023.jpg", caption: "🎆 Changsha · 长沙 2023", date: "2023" },
+    { src: "assets/travel/changsha.jpg", caption: "🌶️ Changsha · 长沙美食", date: "Changsha" },
+    { src: "assets/travel/fuzhou.jpg", caption: "🌊 Fuzhou · 福州海风", date: "Fuzhou" },
+    { src: "assets/travel/ningbo.jpg", caption: "⛵ Ningbo · 宁波记忆", date: "Ningbo" },
+    { src: "assets/travel/chongming.jpg", caption: "🌾 Chongming · 崇明岛", date: "Chongming" }
+  ];
+
   const POLAROIDS = [
-    { src: "assets/profile.jpg", caption: "me & my white cat ♡", date: "2026.11.11" },
+    { src: "assets/profile.jpg", caption: "me & my white cat ♡", date: "2026.12.19" },
     { src: "assets/phone-pink.png", caption: "my pink y2k flip phone 🎀", date: "2026.11.28" },
-    { src: "assets/character-sheet.jpg", caption: "sheyla ip character sheet ✦", date: "2026.12.13" },
+    { src: "assets/character-sheet.jpg", caption: "sheyla ip character sheet ✦", date: "2026.12.19" },
     { src: "assets/stickers-pack.png", caption: "handmade charms & floppy disk", date: "2026.12.15" },
     { src: "assets/cat-glider.png", caption: "cto sunglasses cat says hi 🕶️", date: "2026.12.19" }
   ];
@@ -404,6 +443,9 @@
   function closeWindow(winId) {
     const win = $(`#win-${winId}`);
     if (!win) return;
+    if (winId === "camera" && typeof window.__stopLife4CutsCamera === "function") {
+      window.__stopLife4CutsCamera();
+    }
     win.classList.add("hidden");
     win.classList.remove("active", "zoomed");
     playUiTone("click");
@@ -422,6 +464,9 @@
   function minimizeWindow(winId) {
     const win = $(`#win-${winId}`);
     if (!win) return;
+    if (winId === "camera" && typeof window.__stopLife4CutsCamera === "function") {
+      window.__stopLife4CutsCamera();
+    }
     win.classList.add("minimized");
     win.classList.remove("active");
     playUiTone("click");
@@ -548,6 +593,8 @@
       blog: { w: 520, h: 340 },
       projects: { w: 460, h: 320 },
       inspo: { w: 440, h: 320 },
+      camera: { w: 560, h: 420 },
+      photos: { w: 480, h: 340 },
     };
     const DIRS = ["n", "s", "e", "w", "nw", "ne", "sw", "se"];
 
@@ -675,15 +722,19 @@
   }
 
   /* ========================================================================
-     5. REAL WEB AUDIO Y2K SYNTHESIZER — CD Player
+     5. NEWJEANS REAL AUDIO CD PLAYER (+ Album Covers & Web Audio Fallback)
      ======================================================================== */
   let currentTrackIdx = 0;
   let isPlaying = false;
-  let trackElapsed = 42;
+  let trackElapsed = 0;
   let synthTimer = null;
   let progressTimer = null;
   let stepIndex = 0;
-  let masterVol = 0.65;
+  let masterVol = 0.7;
+  let usingSynthFallback = false;
+  const cdAudio = new Audio();
+  cdAudio.preload = "metadata";
+  cdAudio.volume = masterVol;
 
   function formatTime(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -692,15 +743,50 @@
     return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
   }
 
+  function renderTracklist() {
+    const list = $("#cdTracklist");
+    if (!list) return;
+    list.innerHTML = "";
+    TRACKS.forEach((t, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cd-track-row${idx === currentTrackIdx ? " active" : ""}`;
+      btn.innerHTML = `<img src="${t.coverImg}" alt="" onerror="this.style.display='none'" /><span class="tr-name">${idx + 1}. ${t.title}</span><span class="tr-dur">${formatTime(t.duration)}</span>`;
+      btn.addEventListener("click", () => {
+        currentTrackIdx = idx;
+        trackElapsed = 0;
+        stepIndex = 0;
+        startMusic();
+      });
+      list.appendChild(btn);
+    });
+  }
+
   function renderTrackUI() {
     const t = TRACKS[currentTrackIdx];
+    const dur = (!usingSynthFallback && Number.isFinite(cdAudio.duration) && cdAudio.duration > 0) ? cdAudio.duration : t.duration;
+    const cur = (!usingSynthFallback && !cdAudio.paused) ? cdAudio.currentTime : trackElapsed;
     $("#cdTrackTitle").textContent = t.title;
     $("#cdTrackArtist").textContent = t.artist;
     $("#cdArtLabel").innerHTML = t.cover;
-    $("#cdProgress").value = String(Math.round((trackElapsed / t.duration) * 100));
-    $("#cdTime").textContent = formatTime(trackElapsed);
+    const coverEl = $("#cdArtImg");
+    const artBox = $("#cdArt");
+    if (coverEl && t.coverImg) {
+      if (coverEl.getAttribute("src") !== t.coverImg) {
+        coverEl.src = t.coverImg;
+        coverEl.style.display = "";
+        artBox.classList.add("has-cover");
+      }
+      coverEl.onerror = () => {
+        coverEl.style.display = "none";
+        artBox.classList.remove("has-cover");
+      };
+    }
+    $("#cdProgress").value = String(Math.min(100, Math.round((cur / Math.max(1, dur)) * 100)));
+    $("#cdTime").textContent = formatTime(cur);
     $("#cdPlay").textContent = isPlaying ? "⏸" : "▶";
-    $("#cdArt").classList.toggle("playing", isPlaying);
+    artBox.classList.toggle("playing", isPlaying);
+    renderTracklist();
   }
 
   function playSynthStep() {
@@ -709,11 +795,8 @@
     const t = TRACKS[currentTrackIdx];
     const now = ctx.currentTime;
     const vol = Math.max(0.01, masterVol * 0.14);
-
-    // Every 4th eighth-note, strum a warm pastel Rhodes chord
     if (stepIndex % 4 === 0) {
-      const chordIdx = Math.floor(stepIndex / 4) % t.chords.length;
-      const notes = t.chords[chordIdx];
+      const notes = t.chords[Math.floor(stepIndex / 4) % t.chords.length];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -728,8 +811,6 @@
         osc.stop(now + 1.2);
       });
     }
-
-    // Sparkly Y2K music-box bell note
     const melFreq = t.melody[stepIndex % t.melody.length];
     if (stepIndex % 2 === 0 || stepIndex % 8 === 5) {
       const bell = ctx.createOscillator();
@@ -744,45 +825,55 @@
       bell.start(now);
       bell.stop(now + 0.45);
     }
-
-    // Soft lo-fi heartbeat pulse on beat 1 & 3
-    if (stepIndex % 4 === 0) {
-      const kick = ctx.createOscillator();
-      const kg = ctx.createGain();
-      kick.type = "sine";
-      kick.frequency.setValueAtTime(125, now);
-      kick.frequency.exponentialRampToValueAtTime(48, now + 0.11);
-      kg.gain.setValueAtTime(vol * 0.75, now);
-      kg.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-      kick.connect(kg);
-      kg.connect(ctx.destination);
-      kick.start(now);
-      kick.stop(now + 0.14);
-    }
-
     stepIndex += 1;
   }
 
-  function startMusic() {
-    stopMusic(false);
-    isPlaying = true;
+  function startSynthFallback() {
+    usingSynthFallback = true;
     const t = TRACKS[currentTrackIdx];
     const stepMs = Math.round((60 / t.bpm / 2) * 1000);
     playSynthStep();
     synthTimer = setInterval(playSynthStep, stepMs);
     progressTimer = setInterval(() => {
       trackElapsed += 1;
-      if (trackElapsed >= TRACKS[currentTrackIdx].duration) {
+      if (trackElapsed >= t.duration) {
         switchTrack(1, true);
         return;
       }
       renderTrackUI();
     }, 1000);
+  }
+
+  function startMusic() {
+    stopMusic(false);
+    isPlaying = true;
+    const t = TRACKS[currentTrackIdx];
+    usingSynthFallback = false;
+
+    if (t.audioSrc) {
+      const resolvedSrc = new URL(t.audioSrc, window.location.href).href;
+      if (cdAudio.src !== resolvedSrc) {
+        cdAudio.src = t.audioSrc;
+      }
+      cdAudio.volume = masterVol;
+      if (trackElapsed > 0 && Number.isFinite(cdAudio.duration) && trackElapsed < cdAudio.duration) {
+        cdAudio.currentTime = trackElapsed;
+      }
+      const p = cdAudio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          if (isPlaying) startSynthFallback();
+        });
+      }
+    } else {
+      startSynthFallback();
+    }
     renderTrackUI();
   }
 
   function stopMusic(updateUI = true) {
     isPlaying = false;
+    cdAudio.pause();
     clearInterval(synthTimer);
     clearInterval(progressTimer);
     synthTimer = null;
@@ -794,36 +885,63 @@
     currentTrackIdx = (currentTrackIdx + delta + TRACKS.length) % TRACKS.length;
     trackElapsed = 0;
     stepIndex = 0;
+    cdAudio.pause();
+    cdAudio.src = TRACKS[currentTrackIdx].audioSrc || "";
     if (keepPlaying) {
       startMusic();
     } else {
       renderTrackUI();
     }
-    showToast(`♪ Now loaded: ${TRACKS[currentTrackIdx].title}`);
+    showToast(`♪ NewJeans — ${TRACKS[currentTrackIdx].title}`);
   }
 
   function initCDPlayer() {
+    cdAudio.src = TRACKS[0].audioSrc;
+    cdAudio.addEventListener("timeupdate", () => {
+      if (!usingSynthFallback && isPlaying) {
+        trackElapsed = cdAudio.currentTime;
+        const dur = Number.isFinite(cdAudio.duration) && cdAudio.duration > 0 ? cdAudio.duration : TRACKS[currentTrackIdx].duration;
+        $("#cdProgress").value = String(Math.min(100, Math.round((trackElapsed / dur) * 100)));
+        $("#cdTime").textContent = formatTime(trackElapsed);
+      }
+    });
+    cdAudio.addEventListener("ended", () => {
+      if (isPlaying) switchTrack(1, true);
+    });
+    cdAudio.addEventListener("error", () => {
+      if (isPlaying && !usingSynthFallback) startSynthFallback();
+    });
+
+    $("#cdArt").classList.add("has-cover");
     renderTrackUI();
+
     $("#cdPlay").addEventListener("click", () => {
       if (isPlaying) {
         stopMusic(true);
       } else {
         startMusic();
-        showToast(`♪ Playing "${TRACKS[currentTrackIdx].title}" (Web Audio Synth)`);
+        showToast(`♪ 正在播放 NewJeans — ${TRACKS[currentTrackIdx].title}`);
       }
     });
     $("#cdPrev").addEventListener("click", () => switchTrack(-1));
     $("#cdNext").addEventListener("click", () => switchTrack(1));
-    $("#cdArt").addEventListener("click", () => {
-      $("#cdPlay").click();
+    $("#cdArt").addEventListener("click", () => $("#cdPlay").click());
+    $("#cdListToggle")?.addEventListener("click", () => {
+      $("#cdTracklist")?.classList.toggle("hidden");
+      playUiTone("click");
     });
     $("#cdProgress").addEventListener("input", (e) => {
       const pct = Number(e.target.value) / 100;
-      trackElapsed = Math.round(pct * TRACKS[currentTrackIdx].duration);
+      const dur = (!usingSynthFallback && Number.isFinite(cdAudio.duration) && cdAudio.duration > 0) ? cdAudio.duration : TRACKS[currentTrackIdx].duration;
+      trackElapsed = Math.round(pct * dur);
+      if (!usingSynthFallback && Number.isFinite(cdAudio.duration)) {
+        cdAudio.currentTime = trackElapsed;
+      }
       $("#cdTime").textContent = formatTime(trackElapsed);
     });
     $("#cdVolume").addEventListener("input", (e) => {
       masterVol = Number(e.target.value) / 100;
+      cdAudio.volume = masterVol;
     });
   }
 
@@ -997,60 +1115,256 @@
     });
   }
 
-  function initGuestbook() {
-    const defaults = [
-      { name: "Cool Cat 🕶️", sticker: "🐱", msg: "喵！欢迎来到 Sheyla 的粉红苹果桌面，记得听一下 CD Player！", time: "11:11 AM" },
-      { name: "Y2K Dreamer", sticker: "🎀", msg: "这个 Aqua 粉红玻璃质感太戳中千禧 DNA 了！！", time: "11:18 AM" },
-      { name: "Vibe Coder", sticker: "✨", msg: "打字学英语和 3D 摩尔庄园都超好玩，催更新作～", time: "12:05 PM" }
-    ];
-    let entries = defaults;
+  /* ========================================================================
+     LOCAL AI CHAT (Dock #2 Speech Bubble — Connects to Local LLM + Fallback)
+     ======================================================================== */
+  function initLocalAiChat() {
+    const feed = $("#aiChatFeed");
+    const form = $("#aiChatForm");
+    const input = $("#aiChatInput");
+    const statusEl = $("#aiStatusText");
+    const cfgDrawer = $("#aiConfigDrawer");
+    const epInput = $("#aiEndpointInput");
+    const modelInput = $("#aiModelInput");
+    const keyInput = $("#aiKeyInput");
+    if (!feed || !form) return;
+
+    const CFG_KEY = "sheyla_local_ai_cfg_v1";
+    const HIST_KEY = "sheyla_local_ai_history_v1";
+
+    let cfg = { endpoint: "", model: "", apiKey: "" };
     try {
-      const raw = localStorage.getItem("sheyla_pink_guestbook");
-      if (raw) entries = JSON.parse(raw);
+      const savedCfg = localStorage.getItem(CFG_KEY);
+      if (savedCfg) cfg = { ...cfg, ...JSON.parse(savedCfg) };
+    } catch (_) {}
+    epInput.value = cfg.endpoint || "";
+    modelInput.value = cfg.model || "";
+    keyInput.value = cfg.apiKey || "";
+
+    const defaultHistory = [
+      {
+        role: "assistant",
+        content: "嗨！我是 Sheyla 的桌面 AI 搭子 ♡ 你可以直接问我关于我的 13 个开源作品、31 篇技术博客、旅游相册或 NewJeans 歌单——只要本机开着 Ollama / LM Studio / llama-server，我就会自动直连你的本地大模型回答哦！",
+        tag: "Sheyla AI"
+      }
+    ];
+
+    let history = defaultHistory.slice();
+    try {
+      const raw = localStorage.getItem(HIST_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) history = parsed;
+      }
     } catch (_) {}
 
-    function render() {
-      const feed = $("#guestbookFeed");
+    function renderChat() {
       feed.innerHTML = "";
-      entries.forEach((item) => {
-        const div = document.createElement("div");
-        div.className = "gb-bubble";
-        div.innerHTML = `
-          <div class="gb-bubble-head"><strong>${item.sticker} ${escapeHtml(item.name)}</strong><span>${item.time}</span></div>
-          <p>${escapeHtml(item.msg)}</p>
+      history.forEach((m) => {
+        const row = document.createElement("div");
+        row.className = `ai-msg-row${m.role === "user" ? " is-user" : ""}`;
+        const avatar = m.role === "assistant"
+          ? `<img class="ai-avatar" src="assets/profile.jpg" alt="Sheyla AI" />`
+          : "";
+        row.innerHTML = `
+          ${avatar}
+          <div class="gb-bubble">
+            <div class="gb-bubble-head"><strong>${m.role === "user" ? "我" : escapeHtml(m.tag || "Sheyla AI")}</strong></div>
+            <p>${escapeHtml(m.content).replace(/\n/g, "<br/>")}</p>
+          </div>
         `;
-        feed.appendChild(div);
+        feed.appendChild(row);
       });
       feed.scrollTop = feed.scrollHeight;
     }
 
-    render();
+    async function probeStatus() {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        if (data.ai && data.ai.connected) {
+          statusEl.textContent = `🟢 已直连本地 AI · ${data.ai.label} (${data.ai.defaultModel})`;
+          statusEl.classList.add("online");
+        } else if (cfg.endpoint) {
+          statusEl.textContent = `🌸 已配置自定义接口 · ${cfg.endpoint}`;
+          statusEl.classList.remove("online");
+        } else {
+          statusEl.textContent = "🌸 本地模型待机中（支持 Ollama :11434 / LM Studio :1234 / llama-server :8080）";
+          statusEl.classList.remove("online");
+        }
+      } catch (_) {
+        statusEl.textContent = "🌸 静态模式（运行 python3 server.py 即可直连本地 AI）";
+        statusEl.classList.remove("online");
+      }
+    }
 
-    $("#guestbookForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = $("#gbName").value.trim();
-      const msg = $("#gbMsg").value.trim();
-      const sticker = $("#gbSticker").value;
-      if (!name || !msg) return;
-      const now = new Date();
-      const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      entries.push({ name, sticker, msg, time });
-      localStorage.setItem("sheyla_pink_guestbook", JSON.stringify(entries));
-      $("#gbMsg").value = "";
+    function builtInSheylaReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes("项目") || s.includes("作品") || s.includes("github") || s.includes("project")) {
+        return "我把 13 个有趣的个人作品都放进 Dock 第一个 Finder（My Projects）里啦！包括打字学英语 sheyla.english、NewJeans 四轨音游、摩尔庄园 3D、老友记 3D 公寓、美甲 DIY 小游戏、笔迹工坊手写字体、Obsidian 冰蓝插件和小饼干德州扑克～ 每张卡片都能一键跳到 github.com/zcy530！";
+      }
+      if (s.includes("歌") || s.includes("音乐") || s.includes("newjeans") || s.includes("music")) {
+        return "我超爱 NewJeans！左下角 CD Player 里直接放了我音游里的 5 首原曲：Hype Boy、Ditto、How Sweet、Attention 和 Bubble Gum，还配上了原版专辑封面～ 点 ♫ 按钮就能展开选歌哦 ♪";
+      }
+      if (s.includes("旅游") || s.includes("照片") || s.includes("相册") || s.includes("去过")) {
+        return "点 Dock 里的「旅游相册 ✈️」就能看到我的 13 张真实旅行照：西雅图、泰国、云南、北京、上海、杭州、长沙、福州、宁波和崇明岛！顺便也可以点旁边的粉色小相机拍一套真实的人生四宫格大头贴存进相册 📸";
+      }
+      if (s.includes("博客") || s.includes("blog") || s.includes("文章")) {
+        return "点 Dock 里的粉色书本图标或桌面 My Blog 就能站内阅读我同步自 zcy530.github.io 的 31 篇技术博客，涵盖 Java/Python/C++、计算机基础、FFmpeg 与 Android 音视频开发、以及前后端实战笔记！";
+      }
+      if (s.includes("本地") || s.includes("ollama") || s.includes("llama") || s.includes("模型") || s.includes("怎么连")) {
+        return "接入本地 AI 超简单：\n1) 你电脑已经装好了 llama-server，在终端跑 `llama-server -m 你的模型.gguf --port 8080`；\n2) 或者启动 Ollama (`ollama serve`) / LM Studio 本地服务 (:1234)；\n3) 然后点右上角「刷新」或「⚙ 配置」填入接口地址，以后每一句聊天都会直接走你的本地大模型回复！";
+      }
+      if (s.includes("密码") || s.includes("秘密") || s.includes("secret")) {
+        return "嘘～ 桌面右侧 Secret Stuff 文件夹的密码是 1111，里面藏着本系统 CTO 墨镜小白猫的秘密基地 🐱🕶️";
+      }
+      return `收到你的消息「${q}」啦 ♡ 目前未检测到正在运行的本地大模型服务（Ollama :11434 / LM Studio :1234 / llama-server :8080），你可以点上方「⚙ 配置」填入本地 AI 地址，或者先问我关于「作品集 / 音乐 / 旅游相册 / 博客 / 秘密基地」的任何问题！`;
+    }
+
+    async function sendMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      history.push({ role: "user", content: clean });
+      renderChat();
+      input.value = "";
+      playUiTone("click");
+
+      // Temporary thinking indicator
+      const thinkingRow = document.createElement("div");
+      thinkingRow.className = "ai-msg-row";
+      thinkingRow.innerHTML = `<img class="ai-avatar" src="assets/profile.jpg" alt="" /><div class="gb-bubble"><p>Sheyla AI 正在思考… ✨</p></div>`;
+      feed.appendChild(thinkingRow);
+      feed.scrollTop = feed.scrollHeight;
+
+      let replyText = "";
+      let replyTag = "Sheyla 内置助手";
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: history.map((m) => ({ role: m.role, content: m.content })),
+            endpoint: cfg.endpoint,
+            model: cfg.model,
+            apiKey: cfg.apiKey
+          })
+        });
+        const data = await res.json();
+        if (data.ok && data.reply) {
+          replyText = data.reply;
+          replyTag = `Local AI · ${data.model || data.provider}`;
+          statusEl.textContent = `🟢 已直连本地 AI · ${data.model || data.provider}`;
+          statusEl.classList.add("online");
+        } else {
+          replyText = builtInSheylaReply(clean);
+        }
+      } catch (_) {
+        replyText = builtInSheylaReply(clean);
+      }
+
+      thinkingRow.remove();
+      history.push({ role: "assistant", content: replyText, tag: replyTag });
+      if (history.length > 40) history = history.slice(-40);
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(history)); } catch (_) {}
       playUiTone("sparkle");
-      render();
-      showToast("💌 你的小纸条已经贴进留言板啦！");
+      renderChat();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      void sendMessage(input.value);
     });
+
+    $$("#aiQuickChips [data-q]").forEach((btn) => {
+      btn.addEventListener("click", () => void sendMessage(btn.dataset.q));
+    });
+
+    $("#aiConfigToggle")?.addEventListener("click", () => {
+      cfgDrawer.classList.toggle("hidden");
+      playUiTone("click");
+    });
+
+    $("#aiSaveCfgBtn")?.addEventListener("click", () => {
+      cfg = {
+        endpoint: epInput.value.trim(),
+        model: modelInput.value.trim(),
+        apiKey: keyInput.value.trim()
+      };
+      localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      cfgDrawer.classList.add("hidden");
+      playUiTone("sparkle");
+      showToast("⚙ 本地 AI 接口配置已保存 ♡");
+      void probeStatus();
+    });
+
+    $("#aiRefreshBtn")?.addEventListener("click", () => {
+      playUiTone("click");
+      void probeStatus();
+      showToast("🔄 已重新检测本机 AI 服务");
+    });
+
+    $("#aiClearBtn")?.addEventListener("click", () => {
+      history = defaultHistory.slice();
+      localStorage.removeItem(HIST_KEY);
+      renderChat();
+      playUiTone("click");
+    });
+
+    renderChat();
+    void probeStatus();
   }
 
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
 
+  /* ========================================================================
+     TRAVEL PHOTO ALBUM & SAVED PURIKURA / DRESS-UP GALLERY (Dock #5)
+     ======================================================================== */
   function initPhotoBooth() {
-    let idx = 0;
-    function showPolaroid(flash = false) {
-      const p = POLAROIDS[idx];
+    const grid = $("#albumGrid");
+    const lightbox = $("#polaroidLightbox");
+    if (!grid || !lightbox) return;
+
+    let activeTab = "travel";
+    let viewIdx = 0;
+
+    function currentList() {
+      return activeTab === "travel" ? TRAVEL_PHOTOS : POLAROIDS;
+    }
+
+    function renderGrid() {
+      const list = currentList();
+      lightbox.classList.add("hidden");
+      grid.classList.remove("hidden");
+      grid.innerHTML = "";
+      list.forEach((item, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "album-card";
+        card.innerHTML = `
+          <img src="${item.src}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+          <div class="album-card-meta">
+            <strong>${escapeHtml(item.caption)}</strong>
+            <small>${escapeHtml(item.date)}</small>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          viewIdx = idx;
+          playUiTone("click");
+          showLightbox(true);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function showLightbox(flash = false) {
+      const list = currentList();
+      if (!list.length) return;
+      viewIdx = ((viewIdx % list.length) + list.length) % list.length;
+      const p = list[viewIdx];
+      grid.classList.add("hidden");
+      lightbox.classList.remove("hidden");
       $("#polaroidImg").src = p.src;
       $("#polaroidText").textContent = p.caption;
       $("#polaroidDate").textContent = p.date;
@@ -1061,37 +1375,446 @@
         fl.classList.add("flashing");
       }
     }
-    window.__showPolaroidIndex = (newIdx, flash = true) => {
-      idx = Math.max(0, Math.min(POLAROIDS.length - 1, newIdx));
-      showPolaroid(flash);
-    };
-    showPolaroid(false);
 
-    $("#polaroidPrev").addEventListener("click", () => {
-      idx = (idx - 1 + POLAROIDS.length) % POLAROIDS.length;
-      playUiTone("click");
-      showPolaroid(false);
+    window.__showPolaroidIndex = (newIdx, flash = true) => {
+      activeTab = "memories";
+      $$("#albumTabs .filter-pill").forEach((b) => b.classList.toggle("active", b.dataset.albumTab === "memories"));
+      viewIdx = Math.max(0, Math.min(POLAROIDS.length - 1, newIdx));
+      showLightbox(flash);
+    };
+
+    $$("#albumTabs .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.albumTab;
+        $$("#albumTabs .filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        playUiTone("click");
+        renderGrid();
+      });
     });
-    $("#polaroidNext").addEventListener("click", () => {
-      idx = (idx + 1) % POLAROIDS.length;
+
+    $("#polaroidBackGrid")?.addEventListener("click", () => {
       playUiTone("click");
-      showPolaroid(false);
+      renderGrid();
     });
-    $("#polaroidSnap").addEventListener("click", (e) => {
-      idx = (idx + 1) % POLAROIDS.length;
-      playUiTone("sparkle");
-      spawnSparkles(e.clientX, e.clientY, 10);
-      showPolaroid(true);
-      showToast("📸 Click! Cute Polaroid developed ♡");
+    $("#polaroidPrev")?.addEventListener("click", () => {
+      viewIdx -= 1;
+      playUiTone("click");
+      showLightbox(false);
+    });
+    $("#polaroidNext")?.addEventListener("click", () => {
+      viewIdx += 1;
+      playUiTone("click");
+      showLightbox(false);
     });
     $("#polaroidDownload")?.addEventListener("click", () => {
-      const p = POLAROIDS[idx];
+      const p = currentList()[viewIdx];
+      if (!p) return;
       const a = document.createElement("a");
       a.href = p.src;
-      a.download = `sheyla-look-${p.date.replace(/\./g, "-")}.png`;
+      a.download = `sheyla-photo-${viewIdx + 1}.png`;
       a.click();
       playUiTone("sparkle");
-      showToast("⬇ Polaroid saved! ♡");
+      showToast("⬇ 照片已保存 ♡");
+    });
+
+    renderGrid();
+  }
+
+  /* ========================================================================
+     REAL LIVE WEBCAM LIFE4CUTS 人生四宫格大头贴 CAMERA (Dock #6 Pink Digicam)
+     ======================================================================== */
+  function initLife4CutsCamera() {
+    const video = $("#camVideo");
+    const viewfinder = $("#camViewfinder");
+    const countdownEl = $("#camCountdown");
+    const flashEl = $("#camFlash");
+    const shotBadge = $("#camShotBadge");
+    const stripCanvas = $("#fourCutCanvas");
+    if (!video || !stripCanvas) return;
+
+    const sctx = stripCanvas.getContext("2d");
+    let mediaStream = null;
+    let shots = [null, null, null, null];
+    let activeFilter = "none";
+    let activeFrame = "pink";
+    let isAutoShooting = false;
+
+    const FILTERS = {
+      none: "none",
+      peach: "brightness(1.06) contrast(1.03) saturate(1.15) sepia(0.09) hue-rotate(-8deg)",
+      dreamy: "brightness(1.12) contrast(0.95) saturate(1.08)",
+      ccd: "contrast(1.1) saturate(0.92) hue-rotate(10deg) brightness(1.04)",
+      bw: "grayscale(1) contrast(1.14) brightness(1.04)"
+    };
+
+    const FRAMES = {
+      pink: { bg: "#ffd0e8", border: "#ff8ac6", text: "#9e2e68", sticker: "♡ ✦ 🎀 ✦ ♡", pattern: "hearts" },
+      blue: { bg: "#d3e3fd", border: "#7ca5e8", text: "#3c557d", sticker: "✦ 🧊 ✧ 🧊 ✦", pattern: "stars" },
+      checker: { bg: "#fff0f7", border: "#ff99cc", text: "#8f2a5e", sticker: "★ Y2K 4-CUTS ★", pattern: "checker" },
+      dots: { bg: "#ffe4f2", border: "#ff79be", text: "#a83270", sticker: "🍓 STRAWBERRY 🍓", pattern: "dots" },
+      cream: { bg: "#fffaf2", border: "#e2cbb2", text: "#6e523a", sticker: "FILM · 2026", pattern: "film" }
+    };
+
+    function renderStrip() {
+      const W = stripCanvas.width;   // 480
+      const H = stripCanvas.height;  // 1380
+      const f = FRAMES[activeFrame] || FRAMES.pink;
+
+      sctx.clearRect(0, 0, W, H);
+      sctx.fillStyle = f.bg;
+      sctx.fillRect(0, 0, W, H);
+
+      // Cute subtle frame pattern
+      if (f.pattern === "checker") {
+        sctx.fillStyle = "rgba(255, 168, 212, 0.34)";
+        const sz = 24;
+        for (let y = 0; y < H; y += sz) {
+          for (let x = 0; x < W; x += sz) {
+            if (((x / sz) + (y / sz)) % 2 === 0) sctx.fillRect(x, y, sz, sz);
+          }
+        }
+      } else if (f.pattern === "dots") {
+        sctx.fillStyle = "rgba(255, 128, 192, 0.28)";
+        for (let y = 16; y < H; y += 34) {
+          for (let x = 18; x < W; x += 34) {
+            sctx.beginPath(); sctx.arc(x, y, 5, 0, Math.PI * 2); sctx.fill();
+          }
+        }
+      } else if (f.pattern === "film") {
+        sctx.fillStyle = "rgba(110, 82, 58, 0.22)";
+        for (let y = 26; y < H - 30; y += 44) {
+          sctx.fillRect(8, y, 10, 18);
+          sctx.fillRect(W - 18, y, 10, 18);
+        }
+      }
+
+      // Outer border
+      sctx.strokeStyle = f.border;
+      sctx.lineWidth = 8;
+      sctx.strokeRect(4, 4, W - 8, H - 8);
+
+      // Top title header
+      sctx.fillStyle = f.text;
+      sctx.font = "bold 24px -apple-system, 'PingFang SC', sans-serif";
+      sctx.textAlign = "center";
+      sctx.fillText("SHEYLA 4-CUTS ♡", W / 2, 46);
+
+      // 4 Photo Slots (416 × 280 each)
+      const slotW = 416;
+      const slotH = 280;
+      const startX = (W - slotW) / 2;
+      const startY = 66;
+      const gap = 22;
+
+      for (let i = 0; i < 4; i++) {
+        const y = startY + i * (slotH + gap);
+        sctx.fillStyle = "#ffffff";
+        sctx.fillRect(startX - 5, y - 5, slotW + 10, slotH + 10);
+
+        if (shots[i]) {
+          // Cover-crop shot cleanly into slot
+          const im = shots[i];
+          const srcRatio = im.width / im.height;
+          const dstRatio = slotW / slotH;
+          let sx = 0, sy = 0, sw = im.width, sh = im.height;
+          if (srcRatio > dstRatio) {
+            sw = im.height * dstRatio;
+            sx = (im.width - sw) / 2;
+          } else {
+            sh = im.width / dstRatio;
+            sy = (im.height - sh) / 2;
+          }
+          sctx.drawImage(im, sx, sy, sw, sh, startX, y, slotW, slotH);
+        } else {
+          sctx.fillStyle = "rgba(255, 240, 248, 0.9)";
+          sctx.fillRect(startX, y, slotW, slotH);
+          sctx.fillStyle = f.text;
+          sctx.globalAlpha = 0.45;
+          sctx.font = "bold 26px -apple-system, sans-serif";
+          sctx.fillText(`CUT 0${i + 1} ♡`, W / 2, y + slotH / 2 + 8);
+          sctx.globalAlpha = 1;
+        }
+      }
+
+      // Footer stamp
+      const today = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
+      sctx.fillStyle = f.text;
+      sctx.font = "bold 20px 'SF Mono', monospace";
+      sctx.fillText(f.sticker, W / 2, H - 64);
+      sctx.font = "600 18px 'SF Mono', monospace";
+      sctx.fillText(`${today} · PINK MAC OS`, W / 2, H - 30);
+
+      const filled = shots.filter(Boolean).length;
+      shotBadge.textContent = `${filled} / 4 张`;
+    }
+
+    async function startCamera() {
+      if (mediaStream) return true;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("当前浏览器不支持摄像头，可点「📁 传照片」制作人生四宫格！");
+        return false;
+      }
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        video.srcObject = mediaStream;
+        await video.play();
+        viewfinder.classList.add("live");
+        $("#camStartBtn").textContent = "🟢 摄像头已开启";
+        playUiTone("sparkle");
+        showToast("📷 摄像头已就绪！点击「自动 4 连拍」或「拍一张」");
+        return true;
+      } catch (err) {
+        showToast("未获取到摄像头权限，也可点「📁 传照片」拼人生四宫格哦！");
+        return false;
+      }
+    }
+
+    function stopCamera() {
+      isAutoShooting = false;
+      countdownEl.classList.add("hidden");
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      video.srcObject = null;
+      viewfinder.classList.remove("live");
+      const startBtn = $("#camStartBtn");
+      if (startBtn) startBtn.textContent = "📷 开启摄像头";
+    }
+    window.__stopLife4CutsCamera = stopCamera;
+
+    function captureOneFrame() {
+      if (!mediaStream || !video.videoWidth) {
+        showToast("请先点「📷 开启摄像头」或「📁 传照片」");
+        return false;
+      }
+      const nextSlot = shots.findIndex((s) => s === null);
+      const targetSlot = nextSlot === -1 ? 3 : nextSlot;
+
+      const snap = document.createElement("canvas");
+      snap.width = video.videoWidth;
+      snap.height = video.videoHeight;
+      const c = snap.getContext("2d");
+      c.filter = FILTERS[activeFilter] || "none";
+      // Mirror horizontally to match natural selfie preview!
+      c.translate(snap.width, 0);
+      c.scale(-1, 1);
+      c.drawImage(video, 0, 0, snap.width, snap.height);
+
+      shots[targetSlot] = snap;
+      flashEl.classList.remove("flashing");
+      void flashEl.offsetWidth;
+      flashEl.classList.add("flashing");
+      playUiTone("sparkle");
+      renderStrip();
+      return true;
+    }
+
+    async function runAutoFourShots() {
+      if (isAutoShooting) return;
+      const ok = await startCamera();
+      if (!ok) return;
+      shots = [null, null, null, null];
+      renderStrip();
+      isAutoShooting = true;
+
+      for (let shotIdx = 0; shotIdx < 4; shotIdx++) {
+        if (!isAutoShooting) return;
+        for (let sec = 3; sec >= 1; sec--) {
+          if (!isAutoShooting) return;
+          countdownEl.textContent = String(sec);
+          countdownEl.classList.remove("hidden");
+          playUiTone("click");
+          await new Promise((r) => setTimeout(r, 850));
+        }
+        countdownEl.classList.add("hidden");
+        if (!isAutoShooting) return;
+        captureOneFrame();
+        await new Promise((r) => setTimeout(r, 550));
+      }
+      isAutoShooting = false;
+      showToast("✨ 人生四宫格 4 连拍完成！快下载或存入相册 ♡");
+    }
+
+    $("#camStartBtn")?.addEventListener("click", () => void startCamera());
+    $("#camAutoBtn")?.addEventListener("click", () => void runAutoFourShots());
+    $("#camSnapOneBtn")?.addEventListener("click", async () => {
+      if (!mediaStream) {
+        const ok = await startCamera();
+        if (!ok) return;
+      }
+      captureOneFrame();
+    });
+
+    $("#camResetBtn")?.addEventListener("click", () => {
+      isAutoShooting = false;
+      countdownEl.classList.add("hidden");
+      shots = [null, null, null, null];
+      playUiTone("click");
+      renderStrip();
+      showToast("↺ 已清空四格，准备重拍！");
+    });
+
+    // Local image upload fallback to fill 4-cut strip even without webcam
+    $("#camUploadInput")?.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 4);
+      if (!files.length) return;
+      files.forEach((file) => {
+        const url = URL.createObjectURL(file);
+        const im = new Image();
+        im.onload = () => {
+          const slot = shots.findIndex((s) => s === null);
+          const idx = slot === -1 ? 3 : slot;
+          const off = document.createElement("canvas");
+          off.width = im.naturalWidth;
+          off.height = im.naturalHeight;
+          const c = off.getContext("2d");
+          c.filter = FILTERS[activeFilter] || "none";
+          c.drawImage(im, 0, 0);
+          shots[idx] = off;
+          URL.revokeObjectURL(url);
+          renderStrip();
+        };
+        im.src = url;
+      });
+      e.target.value = "";
+      playUiTone("sparkle");
+      showToast(`📁 已导入 ${files.length} 张照片到人生四宫格 ♡`);
+    });
+
+    $$("#camFilterPills .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        $$("#camFilterPills .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeFilter = pill.dataset.camFilter;
+        video.style.filter = FILTERS[activeFilter] || "none";
+        playUiTone("click");
+      });
+    });
+
+    $$("#camFramePills .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        $$("#camFramePills .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeFrame = pill.dataset.camFrame;
+        playUiTone("click");
+        renderStrip();
+      });
+    });
+
+    $("#camDownloadBtn")?.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = stripCanvas.toDataURL("image/png");
+      a.download = `sheyla-life4cuts-${Date.now()}.png`;
+      a.click();
+      playUiTone("sparkle");
+      showToast("⬇ 人生四宫格 PNG 已下载 ♡");
+    });
+
+    $("#camSaveAlbumBtn")?.addEventListener("click", () => {
+      const dataUrl = stripCanvas.toDataURL("image/png");
+      const today = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
+      POLAROIDS.unshift({ src: dataUrl, caption: "人生四宫格大头贴 📸", date: today });
+      playUiTone("sparkle");
+      showToast("💾 已存入「旅游相册 → 穿搭 & 人生四宫格」♡");
+      if (typeof window.__showPolaroidIndex === "function") {
+        window.__showPolaroidIndex(0, true);
+      }
+      openWindow("photos");
+    });
+
+    renderStrip();
+  }
+
+  /* ========================================================================
+     REAL MICROSOFT EDGE CONNECTED BROWSER (Dock #7 Aqua Globe)
+     ======================================================================== */
+  function initEdgeBrowser() {
+    const form = $("#edgeUrlForm");
+    const urlInput = $("#edgeUrlInput");
+    const badge = $("#edgeStatusBadge");
+    const embedWrap = $("#edgeEmbedWrap");
+    const embedFrame = $("#edgeEmbedFrame");
+    const embedUrl = $("#edgeEmbedUrl");
+    const bookmarksView = $("#edgeBookmarksView");
+    if (!form || !urlInput) return;
+
+    let edgeReady = false;
+
+    function normalizeInputToUrl(raw) {
+      const s = (raw || "").trim();
+      if (!s) return "https://www.bing.com/";
+      if (/^https?:\/\//i.test(s)) return s;
+      if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(s) && !s.includes(" ")) {
+        return `https://${s}`;
+      }
+      return `https://www.bing.com/search?q=${encodeURIComponent(s)}`;
+    }
+
+    async function launchInEdge(rawUrl) {
+      const targetUrl = normalizeInputToUrl(rawUrl);
+      urlInput.value = targetUrl;
+      playUiTone("sparkle");
+      if (edgeReady) {
+        try {
+          const res = await fetch("/api/open-edge", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: targetUrl })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            showToast(`🌐 已在 Microsoft Edge 打开：${targetUrl}`);
+            return;
+          }
+        } catch (_) {}
+      }
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+      showToast(`🌐 已在新标签页打开：${targetUrl}`);
+    }
+
+    fetch("/api/status")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.edgeInstalled) {
+          edgeReady = true;
+          badge.textContent = "🟢 已连接 Microsoft Edge";
+          badge.classList.add("online");
+        } else {
+          badge.textContent = "🌐 新标签打开模式";
+        }
+      })
+      .catch(() => {
+        badge.textContent = "🌐 静态打开模式";
+      });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      void launchInEdge(urlInput.value);
+    });
+
+    $$("[data-edge-url]").forEach((btn) => {
+      btn.addEventListener("click", () => void launchInEdge(btn.dataset.edgeUrl));
+    });
+
+    $("#edgeEmbedBtn")?.addEventListener("click", () => {
+      const targetUrl = normalizeInputToUrl(urlInput.value);
+      urlInput.value = targetUrl;
+      embedUrl.textContent = `站内预览：${targetUrl}（若目标网站禁止嵌入，请点「↗ Edge 打开」）`;
+      embedFrame.src = targetUrl;
+      bookmarksView.classList.add("hidden");
+      embedWrap.classList.remove("hidden");
+      playUiTone("click");
+    });
+
+    $("#edgeEmbedClose")?.addEventListener("click", () => {
+      embedFrame.src = "about:blank";
+      embedWrap.classList.add("hidden");
+      bookmarksView.classList.remove("hidden");
+      playUiTone("click");
     });
   }
 
@@ -1566,8 +2289,10 @@
   initNotepad();
   initDailyPlan();
   initSecretFolder();
-  initGuestbook();
+  initLocalAiChat();
   initPhotoBooth();
+  initLife4CutsCamera();
+  initEdgeBrowser();
   initMailAndMisc();
   initMenuAndDesktop();
   syncDockDots();

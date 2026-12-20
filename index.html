@@ -112,7 +112,7 @@
         <div class="menu-dropdown" id="menu-file" role="menu">
           <button class="dropdown-item" data-action="open:character">Open Dress-Up Closet 👗</button>
           <button class="dropdown-item" data-action="open:mail">Compose E-mail...</button>
-          <button class="dropdown-item" data-action="open:guestbook">Sign Guestbook ♡</button>
+          <button class="dropdown-item" data-action="open:guestbook">Sheyla AI Chat 🤖</button>
           <div class="dropdown-sep"></div>
           <button class="dropdown-item" data-action="close-active">Close Active Window</button>
         </div>
@@ -149,7 +149,8 @@
           <button class="dropdown-item" data-action="open:blog">My Blog (31 Posts)</button>
           <button class="dropdown-item" data-action="open:projects">My Projects</button>
           <button class="dropdown-item" data-action="open:internet">Internet (Links)</button>
-          <button class="dropdown-item" data-action="open:photos">Photo Booth</button>
+          <button class="dropdown-item" data-action="open:photos">Travel Album ✈️</button>
+          <button class="dropdown-item" data-action="open:camera">Life4Cuts Camera 📸</button>
           <button class="dropdown-item" data-action="open:plan">Daily Plan &amp; Now</button>
         </div>
       </div>
@@ -410,7 +411,7 @@
     </section>
 
     <!-- =================================================================
-         HERO FLOATING WINDOW 2: CD Player (Bottom Left)
+         HERO FLOATING WINDOW 2: CD Player (NewJeans 5 Songs + Real Covers)
          ================================================================= -->
     <section class="aqua-window window-cdplayer" id="win-cdplayer" data-win="cdplayer" data-app="CD Player" aria-label="CD Player">
       <div class="window-titlebar mini-titlebar" data-drag="cdplayer">
@@ -419,38 +420,41 @@
           <button class="tl tl-min" data-win-min="cdplayer" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="cdplayer" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">CD Player</span>
+        <span class="window-title">CD Player · NewJeans</span>
         <div class="titlebar-spacer"></div>
       </div>
 
       <div class="window-body cd-body">
         <div class="cd-top-row">
-          <div class="cd-art" id="cdArt" title="Click to spin!">
+          <div class="cd-art" id="cdArt" title="点击播放 / 暂停">
+            <img id="cdArtImg" class="cd-art-img" src="assets/music/cover-new-jeans.jpg" alt="Album cover" />
             <div class="cd-disc-shine"></div>
-            <span class="cd-art-text" id="cdArtLabel">Baby<br/>Girl</span>
-            <span class="cd-art-spark">♡</span>
+            <span class="cd-art-text" id="cdArtLabel">New<br/>Jeans</span>
           </div>
           <div class="cd-meta">
-            <div class="cd-track" id="cdTrackTitle">Baby Girl</div>
-            <div class="cd-artist" id="cdTrackArtist">Sheyla Y2K Mix</div>
+            <div class="cd-track" id="cdTrackTitle">Hype Boy</div>
+            <div class="cd-artist" id="cdTrackArtist">NewJeans · 1st EP</div>
             <div class="cd-progress-wrap">
-              <input type="range" id="cdProgress" class="pink-slider cd-slider" min="0" max="100" value="28" aria-label="Track progress" />
-              <span class="cd-time" id="cdTime">00:42</span>
+              <input type="range" id="cdProgress" class="pink-slider cd-slider" min="0" max="100" value="0" aria-label="Track progress" />
+              <span class="cd-time" id="cdTime">00:00</span>
             </div>
           </div>
         </div>
 
         <div class="cd-controls-row">
           <div class="cd-transport">
-            <button class="cd-btn" id="cdPrev" title="Previous Track" aria-label="Previous Track">⏮</button>
-            <button class="cd-btn cd-btn-play" id="cdPlay" title="Play / Pause Synth Music" aria-label="Play or Pause">▶</button>
-            <button class="cd-btn" id="cdNext" title="Next Track" aria-label="Next Track">⏭</button>
+            <button class="cd-btn" id="cdPrev" title="上一首" aria-label="Previous Track">⏮</button>
+            <button class="cd-btn cd-btn-play" id="cdPlay" title="播放 / 暂停" aria-label="Play or Pause">▶</button>
+            <button class="cd-btn" id="cdNext" title="下一首" aria-label="Next Track">⏭</button>
+            <button class="cd-btn cd-btn-list" id="cdListToggle" title="展开歌单 (5 首)" aria-label="Toggle Tracklist">♫</button>
           </div>
           <div class="cd-vol-wrap" title="Volume">
             <span class="cd-vol-icon">♪</span>
-            <input type="range" id="cdVolume" class="pink-slider vol-slider" min="0" max="100" value="65" aria-label="Volume" />
+            <input type="range" id="cdVolume" class="pink-slider vol-slider" min="0" max="100" value="70" aria-label="Volume" />
           </div>
         </div>
+
+        <div class="cd-tracklist hidden" id="cdTracklist"></div>
       </div>
     </section>
 
@@ -652,62 +656,86 @@ tips:
       </div>
     </section>
 
-    <!-- Internet / Social Links (Pink Safari) -->
-    <section class="aqua-window window-app hidden" id="win-internet" data-win="internet" data-app="Pink Safari" aria-label="Internet Links">
+    <!-- Internet / Real Microsoft Edge Connected Browser -->
+    <section class="aqua-window window-app window-wide hidden" id="win-internet" data-win="internet" data-app="Pink Edge Browser" aria-label="Pink Edge Browser">
       <div class="window-titlebar" data-drag="internet">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="internet" aria-label="Close"></button>
           <button class="tl tl-min" data-win-min="internet" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="internet" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">Internet — Sheyla's Bookmarks</span>
+        <span class="window-title">Pink Browser — Connected to Microsoft Edge</span>
         <div class="titlebar-spacer"></div>
       </div>
-      <div class="safari-bar">
-        <span class="safari-nav">◀ ▶ ↻</span>
-        <div class="safari-url">https://sheyla.ai/pink-desktop ♡</div>
-      </div>
+      <form class="safari-bar edge-bar" id="edgeUrlForm">
+        <span class="edge-status-badge" id="edgeStatusBadge">● 检测 Edge 中…</span>
+        <input id="edgeUrlInput" class="safari-url edge-url-input" type="text" value="https://github.com/zcy530" placeholder="输入网址（如 bilibili.com）或直接输入搜索词，回车在 Edge 打开…" />
+        <button type="submit" class="aqua-btn aqua-btn-primary aqua-btn-sm">↗ Edge 打开</button>
+        <button type="button" class="aqua-btn aqua-btn-sm" id="edgeEmbedBtn" title="在窗口内尝试预览支持嵌入的网页">站内预览</button>
+      </form>
       <div class="window-body app-scroll-body">
-        <div class="bookmarks-list">
-          <div class="bookmark-card">
-            <span class="bm-ico">📕</span>
-            <div class="bm-info">
-              <strong>小红书 · @Sheyla.ai</strong>
-              <span>日常更新 Vibe Coding 小游戏、AI 教程与视觉美学实验</span>
-            </div>
-            <button class="aqua-btn aqua-btn-sm" data-copy="@Sheyla.ai">复制 ID</button>
+        <div class="edge-embed-wrap hidden" id="edgeEmbedWrap">
+          <div class="edge-embed-bar">
+            <span id="edgeEmbedUrl"></span>
+            <button type="button" class="aqua-btn aqua-btn-sm" id="edgeEmbedClose">← 返回书签页</button>
           </div>
-          <div class="bookmark-card">
-            <span class="bm-ico">💻</span>
-            <div class="bm-info">
-              <strong>GitHub · github.com/zcy530</strong>
-              <span>个人开源仓库、Hugo 博客源站与 Vibe Coding 项目合集</span>
-            </div>
-            <a class="aqua-btn aqua-btn-sm" href="https://github.com/zcy530" target="_blank" rel="noopener noreferrer" style="text-decoration:none">打开</a>
+          <iframe id="edgeEmbedFrame" class="edge-embed-frame" title="Web Preview"></iframe>
+        </div>
+
+        <div id="edgeBookmarksView">
+          <div class="edge-tip-banner">
+            <strong>🌐 真实连接本机 Microsoft Edge：</strong>在上方输入任意网址或关键词回车，或点击下方卡片「↗ Edge 打开」，将直接唤起你电脑上的 <strong>Microsoft Edge</strong> 打开该网页。
           </div>
-          <div class="bookmark-card">
-            <span class="bm-ico">📖</span>
-            <div class="bm-info">
-              <strong>CaiyiZhang's Blog · zcy530.github.io</strong>
-              <span>31 篇计算机基础、音视频开发与前后端技术博客（已同步至本站）</span>
+          <div class="bookmarks-list">
+            <div class="bookmark-card">
+              <span class="bm-ico">💻</span>
+              <div class="bm-info">
+                <strong>GitHub · github.com/zcy530</strong>
+                <span>你的 13 个个人趣味开源项目、博客源站与代码合集</span>
+              </div>
+              <button class="aqua-btn aqua-btn-primary aqua-btn-sm" data-edge-url="https://github.com/zcy530">↗ Edge 打开</button>
             </div>
-            <button class="aqua-btn aqua-btn-sm" data-open="blog">站内阅读</button>
-          </div>
-          <div class="bookmark-card">
-            <span class="bm-ico">📌</span>
-            <div class="bm-info">
-              <strong>Pinterest · My Aesthetic Board</strong>
-              <span>千禧复古数码 × 杂志拼贴 × 蓝白粉像素手作灵感收藏</span>
+            <div class="bookmark-card">
+              <span class="bm-ico">📖</span>
+              <div class="bm-info">
+                <strong>CaiyiZhang's Blog · zcy530.github.io</strong>
+                <span>31 篇计算机基础、音视频开发与前后端技术博客</span>
+              </div>
+              <button class="aqua-btn aqua-btn-sm" data-edge-url="https://zcy530.github.io/">↗ Edge 打开</button>
+              <button class="aqua-btn aqua-btn-sm" data-open="blog">站内读</button>
             </div>
-            <button class="aqua-btn aqua-btn-sm" data-copy="pinterest.com/zhangcaiyii/my-style">复制链接</button>
-          </div>
-          <div class="bookmark-card">
-            <span class="bm-ico">✨</span>
-            <div class="bm-info">
-              <strong>sheyla.english · 打字学英语</strong>
-              <span>边敲键盘边练完整场景英语句子的解压小站</span>
+            <div class="bookmark-card">
+              <span class="bm-ico">📕</span>
+              <div class="bm-info">
+                <strong>小红书 · @Sheyla.ai</strong>
+                <span>Vibe Coding 小游戏、AI 教程与千禧美学视觉分享</span>
+              </div>
+              <button class="aqua-btn aqua-btn-sm" data-edge-url="https://www.xiaohongshu.com/">↗ Edge 打开</button>
             </div>
-            <button class="aqua-btn aqua-btn-sm" data-open="projects">查看介绍</button>
+            <div class="bookmark-card">
+              <span class="bm-ico">📌</span>
+              <div class="bm-info">
+                <strong>Pinterest · My Aesthetic Board</strong>
+                <span>千禧复古数码 × 轻杂志拼贴 × 蓝白粉像素手作灵感</span>
+              </div>
+              <button class="aqua-btn aqua-btn-sm" data-edge-url="https://www.pinterest.com/zhangcaiyii/my-style/">↗ Edge 打开</button>
+            </div>
+            <div class="bookmark-card">
+              <span class="bm-ico">🔎</span>
+              <div class="bm-info">
+                <strong>Bing 搜索 · 快速上网</strong>
+                <span>直接在 Microsoft Edge 打开新搜索页</span>
+              </div>
+              <button class="aqua-btn aqua-btn-sm" data-edge-url="https://www.bing.com/">↗ Edge 打开</button>
+            </div>
+            <div class="bookmark-card">
+              <span class="bm-ico">📺</span>
+              <div class="bm-info">
+                <strong>Bilibili · 哔哩哔哩</strong>
+                <span>刷 NewJeans 舞台与数码美学视频</span>
+              </div>
+              <button class="aqua-btn aqua-btn-sm" data-edge-url="https://www.bilibili.com/">↗ Edge 打开</button>
+            </div>
           </div>
         </div>
       </div>
@@ -862,69 +890,162 @@ tips:
       </div>
     </section>
 
-    <!-- Guestbook (Dock Messages App) -->
-    <section class="aqua-window window-app hidden" id="win-guestbook" data-win="guestbook" data-app="Messages" aria-label="Guestbook">
+    <!-- Local AI Chat (Dock #2 Speech Bubble) -->
+    <section class="aqua-window window-app hidden" id="win-guestbook" data-win="guestbook" data-app="Sheyla AI Chat" aria-label="Sheyla AI Chat">
       <div class="window-titlebar" data-drag="guestbook">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="guestbook" aria-label="Close"></button>
           <button class="tl tl-min" data-win-min="guestbook" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="guestbook" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">Pink Messages — Guestbook ♡</span>
+        <span class="window-title">Sheyla AI Chat — 本地 AI 对话框 ♡</span>
         <div class="titlebar-spacer"></div>
       </div>
+      <div class="ai-status-bar">
+        <span class="ai-status-text" id="aiStatusText">● 正在探测本地 AI (Ollama / LM Studio / llama-server)…</span>
+        <div class="ai-status-actions">
+          <button type="button" class="mini-copy" id="aiRefreshBtn" title="重新检测本地 AI">刷新</button>
+          <button type="button" class="mini-copy" id="aiConfigToggle">⚙ 配置</button>
+          <button type="button" class="mini-copy" id="aiClearBtn">清空</button>
+        </div>
+      </div>
+      <div class="ai-config-drawer hidden" id="aiConfigDrawer">
+        <div class="ai-cfg-row">
+          <label for="aiEndpointInput">接口:</label>
+          <input id="aiEndpointInput" type="text" placeholder="留空自动探测 (Ollama :11434 / LM Studio :1234 / llama-server :8080)" />
+        </div>
+        <div class="ai-cfg-row">
+          <label for="aiModelInput">模型:</label>
+          <input id="aiModelInput" type="text" placeholder="如 qwen2.5:7b 或留空自动选择" />
+          <input id="aiKeyInput" type="password" placeholder="API Key (本地可留空)" style="max-width:130px" />
+          <button type="button" class="aqua-btn aqua-btn-sm" id="aiSaveCfgBtn">保存</button>
+        </div>
+        <div class="ai-cfg-hint">💡 本机已装 <code>llama-server</code>：运行 <code>llama-server -m 模型.gguf --port 8080</code> 或启动 <code>ollama serve</code> 后点「刷新」即可直连真实大模型；未启动时自动启用内置 Sheyla 问答助手。</div>
+      </div>
       <div class="window-body guestbook-layout">
-        <div class="gb-feed" id="guestbookFeed"></div>
-        <form id="guestbookForm" class="gb-form">
-          <div class="gb-inputs">
-            <input id="gbName" type="text" placeholder="你的昵称" maxlength="20" required />
-            <select id="gbSticker" aria-label="Sticker">
-              <option value="🌸">🌸 樱花</option>
-              <option value="💖">💖 爱心</option>
-              <option value="🎀">🎀 蝴蝶结</option>
-              <option value="🐱">🐱 墨镜猫</option>
-              <option value="✨">✨ 闪闪</option>
-              <option value="💿">💿 千禧 CD</option>
-            </select>
-          </div>
+        <div class="gb-feed ai-chat-feed" id="aiChatFeed"></div>
+        <div class="ai-quick-chips" id="aiQuickChips">
+          <button type="button" class="acc-chip" data-q="介绍一下 Sheyla 和你的作品集吧！">✨ 介绍作品集</button>
+          <button type="button" class="acc-chip" data-q="推荐一首你最喜欢的 NewJeans 歌曲">🎵 推荐歌曲</button>
+          <button type="button" class="acc-chip" data-q="你都去过哪些地方旅游呀？">✈️ 旅游足迹</button>
+          <button type="button" class="acc-chip" data-q="怎么接入我的本地 AI 模型？">🤖 接本地 AI</button>
+        </div>
+        <form id="aiChatForm" class="gb-form">
           <div class="gb-send-row">
-            <input id="gbMsg" type="text" placeholder="留下一条可爱的小纸条吧..." maxlength="120" required />
-            <button type="submit" class="aqua-btn aqua-btn-primary">Post</button>
+            <input id="aiChatInput" type="text" placeholder="和 Sheyla 的 AI 聊点什么吧…（回车发送）" maxlength="500" required autocomplete="off" />
+            <button type="submit" class="aqua-btn aqua-btn-primary" id="aiSendBtn">发送 ♡</button>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- Photo Booth / Gallery (Dock Photos & Digicam) -->
-    <section class="aqua-window window-app hidden" id="win-photos" data-win="photos" data-app="Photo Booth" aria-label="Photo Booth">
+    <!-- Travel Photo Album & Saved Purikura/Looks (Dock #5 Photos) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-photos" data-win="photos" data-app="Travel Album" aria-label="Travel Photo Album">
       <div class="window-titlebar" data-drag="photos">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="photos" aria-label="Close"></button>
           <button class="tl tl-min" data-win-min="photos" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="photos" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">Pink DigiCam — Photo Booth</span>
+        <span class="window-title">Photos — 我的旅游相册 &amp; 拍立得收藏 ♡</span>
         <div class="titlebar-spacer"></div>
       </div>
+      <div class="finder-toolbar">
+        <div class="filter-pills" id="albumTabs">
+          <button type="button" class="filter-pill active" data-album-tab="travel">✈️ 旅游相册 (13)</button>
+          <button type="button" class="filter-pill" data-album-tab="memories">🎀 穿搭 &amp; 人生四宫格</button>
+        </div>
+        <button type="button" class="aqua-btn aqua-btn-sm" data-open="camera">📷 去拍人生四宫格</button>
+      </div>
       <div class="window-body app-scroll-body">
-        <div class="polaroid-booth">
+        <div class="album-grid" id="albumGrid"></div>
+
+        <div class="polaroid-booth hidden" id="polaroidLightbox">
           <div class="polaroid-frame" id="polaroidFrame">
             <div class="polaroid-photo-wrap">
-              <img id="polaroidImg" src="assets/profile.jpg" alt="Polaroid snapshot" />
+              <img id="polaroidImg" src="assets/travel/seattle.jpg" alt="Travel photo" />
               <div class="polaroid-flash" id="polaroidFlash"></div>
             </div>
             <div class="polaroid-caption">
-              <span id="polaroidText">me &amp; my white cat ♡</span>
-              <small id="polaroidDate">2026.11.11</small>
+              <span id="polaroidText">Seattle · 西雅图</span>
+              <small id="polaroidDate">Travel Memory</small>
             </div>
           </div>
           <div class="polaroid-controls">
-            <button class="aqua-btn" id="polaroidPrev">◀ Prev</button>
-            <button class="aqua-btn aqua-btn-primary" id="polaroidSnap">📸 Snap!</button>
-            <button class="aqua-btn" id="polaroidDownload">⬇ Save PNG</button>
-            <button class="aqua-btn" id="polaroidNext">Next ▶</button>
+            <button type="button" class="aqua-btn" id="polaroidBackGrid">← 返回相册</button>
+            <button type="button" class="aqua-btn" id="polaroidPrev">◀ 上一张</button>
+            <button type="button" class="aqua-btn aqua-btn-primary" id="polaroidDownload">⬇ 保存原图</button>
+            <button type="button" class="aqua-btn" id="polaroidNext">下一张 ▶</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Real Live Webcam Life4Cuts 人生四宫格 Camera (Dock #6 Pink Digicam) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-camera" data-win="camera" data-app="Life4Cuts Camera" aria-label="人生四宫格照相馆">
+      <div class="window-titlebar" data-drag="camera">
+        <div class="traffic-lights">
+          <button class="tl tl-close" data-win-close="camera" aria-label="Close"></button>
+          <button class="tl tl-min" data-win-min="camera" aria-label="Minimize"></button>
+          <button class="tl tl-zoom" data-win-zoom="camera" aria-label="Zoom"></button>
+        </div>
+        <span class="window-title">Pink Purikura — 人生四宫格大头贴相机 ♡</span>
+        <div class="titlebar-spacer"></div>
+      </div>
+      <div class="window-body camera-layout">
+        <div class="camera-left">
+          <div class="cam-viewfinder" id="camViewfinder">
+            <video id="camVideo" autoplay playsinline muted></video>
+            <div class="cam-placeholder" id="camPlaceholder">
+              <span style="font-size:38px">📷</span>
+              <strong>点击下方「开启摄像头」即可实时拍人生四宫格</strong>
+              <small>支持 3 秒倒计时自动 4 连拍，也可上传本地 4 张照片拼图（100% 本地处理不上传）</small>
+            </div>
+            <div class="cam-countdown hidden" id="camCountdown">3</div>
+            <div class="cam-flash" id="camFlash"></div>
+            <span class="cam-shot-badge" id="camShotBadge">0 / 4 张</span>
+          </div>
+
+          <div class="cam-controls">
+            <button type="button" class="aqua-btn aqua-btn-primary" id="camStartBtn">📷 开启摄像头</button>
+            <button type="button" class="aqua-btn" id="camAutoBtn">✨ 自动 4 连拍</button>
+            <button type="button" class="aqua-btn" id="camSnapOneBtn">📸 拍一张</button>
+            <label class="aqua-btn cam-upload-lbl">📁 传照片<input type="file" id="camUploadInput" accept="image/*" multiple hidden /></label>
+            <button type="button" class="aqua-btn" id="camResetBtn">↺ 重拍</button>
+          </div>
+
+          <div class="cam-options-row">
+            <span class="cam-opt-label">滤镜：</span>
+            <div class="filter-pills" id="camFilterPills">
+              <button type="button" class="filter-pill active" data-cam-filter="none">自然</button>
+              <button type="button" class="filter-pill" data-cam-filter="peach">蜜桃粉</button>
+              <button type="button" class="filter-pill" data-cam-filter="dreamy">梦幻柔光</button>
+              <button type="button" class="filter-pill" data-cam-filter="ccd">千禧 CCD</button>
+              <button type="button" class="filter-pill" data-cam-filter="bw">黑白胶片</button>
+            </div>
+          </div>
+
+          <div class="cam-options-row">
+            <span class="cam-opt-label">相框：</span>
+            <div class="filter-pills" id="camFramePills">
+              <button type="button" class="filter-pill active" data-cam-frame="pink">🎀 粉红爱心</button>
+              <button type="button" class="filter-pill" data-cam-frame="blue">🧊 雾霾冰蓝</button>
+              <button type="button" class="filter-pill" data-cam-frame="checker">🏁 千禧棋盘</button>
+              <button type="button" class="filter-pill" data-cam-frame="dots">🍓 草莓波点</button>
+              <button type="button" class="filter-pill" data-cam-frame="cream">🎞️ 奶油胶片</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="camera-right">
+          <div class="strip-preview-wrap">
+            <canvas id="fourCutCanvas" width="480" height="1380" class="fourcut-canvas" aria-label="人生四宫格预览"></canvas>
+          </div>
+          <div class="strip-actions">
+            <button type="button" class="aqua-btn aqua-btn-primary aqua-btn-sm" id="camDownloadBtn">⬇ 下载四宫格 PNG</button>
+            <button type="button" class="aqua-btn aqua-btn-sm" id="camSaveAlbumBtn">💾 存入相册</button>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -949,8 +1070,8 @@ tips:
         <span class="dock-dot"></span>
       </button>
 
-      <!-- 2. Pink Messages (Guestbook) -->
-      <button class="dock-item" data-open="guestbook" data-dock="guestbook" data-label="Guestbook ♡">
+      <!-- 2. Pink Messages (Local AI Chat) -->
+      <button class="dock-item" data-open="guestbook" data-dock="guestbook" data-label="Sheyla AI Chat ♡">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <path d="M28 8C14.7 8 5 16.5 5 27c0 5.3 2.5 10.1 6.7 13.5L9 49l10.2-4.1c2.8.8 5.7 1.2 8.8 1.2 13.3 0 23-8.5 23-19.1S41.3 8 28 8z" fill="url(#dockPink)" stroke="#ffffff" stroke-width="1.5"/>
           <ellipse cx="28" cy="17" rx="16" ry="6.5" fill="url(#heartGloss)" opacity="0.78"/>
@@ -973,8 +1094,8 @@ tips:
         <span class="dock-dot"></span>
       </button>
 
-      <!-- 4. Pink iTunes / CD Player -->
-      <button class="dock-item active" data-open="cdplayer" data-dock="cdplayer" data-label="CD Player">
+      <!-- 4. Pink iTunes / NewJeans CD Player -->
+      <button class="dock-item active" data-open="cdplayer" data-dock="cdplayer" data-label="NewJeans Music ♪">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <circle cx="28" cy="28" r="23" fill="url(#dockPink)" stroke="#ffffff" stroke-width="2"/>
           <ellipse cx="28" cy="17" rx="15" ry="7.5" fill="url(#heartGloss)" opacity="0.8"/>
@@ -985,8 +1106,8 @@ tips:
         <span class="dock-dot"></span>
       </button>
 
-      <!-- 5. Photos Polaroid -->
-      <button class="dock-item" data-open="photos" data-dock="photos" data-label="Photo Booth">
+      <!-- 5. Photos Polaroid (Travel Album) -->
+      <button class="dock-item" data-open="photos" data-dock="photos" data-label="旅游相册 ✈️">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <g transform="rotate(-5 28 28)">
             <rect x="8" y="7" width="40" height="43" rx="4" fill="#ffffff" stroke="#e8b8d0" stroke-width="1.4"/>
@@ -999,8 +1120,8 @@ tips:
         <span class="dock-dot"></span>
       </button>
 
-      <!-- 6. Pink Y2K Digicam (Visual Inspo) -->
-      <button class="dock-item" data-open="inspo" data-dock="inspo" data-label="Visual Inspo">
+      <!-- 6. Pink Y2K Digicam (Real Life4Cuts 人生四宫格 Camera!) -->
+      <button class="dock-item" data-open="camera" data-dock="camera" data-label="人生四宫格相机 📸">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <rect x="6" y="14" width="44" height="31" rx="9" fill="url(#dockPink)" stroke="#ffffff" stroke-width="1.6"/>
           <rect x="12" y="10" width="11" height="5" rx="2.5" fill="#ffd9ec" stroke="#e372ac" stroke-width="1"/>
@@ -1013,8 +1134,8 @@ tips:
         <span class="dock-dot"></span>
       </button>
 
-      <!-- 7. Aqua Blue Internet Globe -->
-      <button class="dock-item" data-open="internet" data-dock="internet" data-label="Internet Links">
+      <!-- 7. Aqua Blue Internet Globe (Connected to Microsoft Edge!) -->
+      <button class="dock-item" data-open="internet" data-dock="internet" data-label="Microsoft Edge 🌐">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <circle cx="28" cy="28" r="21" fill="url(#aquaBlue)" stroke="#ffffff" stroke-width="1.8"/>
           <ellipse cx="28" cy="28" rx="9.5" ry="20" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.78"/>
@@ -1025,9 +1146,26 @@ tips:
         <span class="dock-dot"></span>
       </button>
 
+      <!-- 8. Glossy Pink Book (My Blog · 31 Tech Notes!) -->
+      <button class="dock-item" data-open="blog" data-dock="blog" data-label="My Blog · 31 篇">
+        <svg viewBox="0 0 56 56" width="46" height="46">
+          <rect x="9" y="8" width="38" height="40" rx="8" fill="url(#dockPink)" stroke="#ffffff" stroke-width="1.6"/>
+          <rect x="13" y="12" width="30" height="32" rx="4" fill="#fff7fb" opacity="0.95"/>
+          <line x1="28" y1="12" x2="28" y2="44" stroke="#f2a2cc" stroke-width="1.4"/>
+          <line x1="17" y1="20" x2="25" y2="20" stroke="#e879b4" stroke-width="2" stroke-linecap="round"/>
+          <line x1="17" y1="26" x2="25" y2="26" stroke="#f3a8cf" stroke-width="2" stroke-linecap="round"/>
+          <line x1="17" y1="32" x2="23" y2="32" stroke="#f3a8cf" stroke-width="2" stroke-linecap="round"/>
+          <line x1="31" y1="20" x2="39" y2="20" stroke="#e879b4" stroke-width="2" stroke-linecap="round"/>
+          <line x1="31" y1="26" x2="39" y2="26" stroke="#f3a8cf" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35 31c-2.2-1.5-3.4-2.8-3.4-4a1.9 1.9 0 0 1 3.4-1.1 1.9 1.9 0 0 1 3.4 1.1c0 1.2-1.2 2.5-3.4 4z" fill="#ff66b2"/>
+          <path d="M11 11h34v6c-11 3-23 3-34 0z" fill="url(#heartGloss)" opacity="0.65"/>
+        </svg>
+        <span class="dock-dot"></span>
+      </button>
+
       <div class="dock-divider" aria-hidden="true"></div>
 
-      <!-- 8. Plump Glossy Pink Heart (Dress Up Hero Window) -->
+      <!-- 9. Plump Glossy Pink Heart (Dress Up Hero Window) -->
       <button class="dock-item active" data-open="character" data-dock="character" data-label="Dress up Sheyla! ♡">
         <svg viewBox="0 0 56 56" width="46" height="46">
           <path d="M28 49C13 38.8 6 29.8 6 20.5 6 12.6 12 7 19 7c4.4 0 7.8 2.3 9 5.8C29.2 9.3 32.6 7 37 7c7 0 13 5.6 13 13.5C50 29.8 43 38.8 28 49z" fill="url(#heartBody)" stroke="#ffffff" stroke-width="1.6"/>

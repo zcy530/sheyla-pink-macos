@@ -1265,6 +1265,19 @@ body.theme-y2k-pearl .wallpaper {
   to { transform: translateX(60%); }
 }
 
+.cd-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.cd-art.has-cover .cd-art-text {
+  display: none;
+}
+
 .cd-art-text {
   font-size: 11px;
   font-weight: 800;
@@ -1274,6 +1287,67 @@ body.theme-y2k-pearl .wallpaper {
   text-shadow: 0 1px 3px rgba(176, 40, 112, 0.45);
   position: relative;
   z-index: 1;
+}
+
+.cd-tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px dashed rgba(226, 148, 190, 0.55);
+  padding-top: 6px;
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.cd-tracklist.hidden {
+  display: none;
+}
+
+.cd-track-row {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 7px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  font-size: 11px;
+  color: #5a2947;
+  transition: background 0.12s ease;
+}
+
+.cd-track-row:hover {
+  background: #ffffff;
+  border-color: rgba(232, 152, 194, 0.55);
+}
+
+.cd-track-row.active {
+  background: linear-gradient(180deg, #ffaad5 0%, #ff6eb4 100%);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cd-track-row img {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.cd-track-row .tr-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cd-track-row .tr-dur {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  opacity: 0.78;
 }
 
 .cd-art-spark {
@@ -2693,7 +2767,460 @@ body.theme-y2k-pearl .wallpaper {
   color: #7d3f64;
 }
 .polaroid-caption small { font-size: 10px; color: var(--ink-soft); }
-.polaroid-controls { display: flex; gap: 10px; }
+.polaroid-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ==========================================================================
+   Local AI Chat, Travel Album, Life4Cuts Camera & Microsoft Edge Browser
+   ========================================================================== */
+.ai-status-bar {
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #fff5fa 0%, #ffe6f3 100%);
+  border-bottom: 1px solid rgba(226, 148, 190, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.ai-status-text {
+  color: #7c3861;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-status-text.online {
+  color: #1f8a58;
+}
+
+.ai-status-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ai-config-drawer {
+  padding: 9px 12px;
+  background: #fff9fc;
+  border-bottom: 1px dashed rgba(226, 148, 190, 0.58);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.ai-config-drawer.hidden {
+  display: none;
+}
+
+.ai-cfg-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-cfg-row label {
+  width: 34px;
+  font-weight: 700;
+  color: #8c456d;
+  flex-shrink: 0;
+}
+
+.ai-cfg-row input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(226, 148, 190, 0.65);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  background: #ffffff;
+  color: var(--ink-dark);
+}
+
+.ai-cfg-hint {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.ai-cfg-hint code {
+  font-family: var(--font-mono);
+  background: #ffeaf4;
+  color: #a83270;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.ai-chat-feed {
+  gap: 10px;
+}
+
+.ai-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ai-msg-row.is-user {
+  flex-direction: row-reverse;
+}
+
+.ai-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(188, 78, 138, 0.25);
+  flex-shrink: 0;
+}
+
+.ai-msg-row .gb-bubble {
+  max-width: 82%;
+}
+
+.ai-msg-row.is-user .gb-bubble {
+  border-radius: 14px 14px 4px 14px;
+  background: linear-gradient(180deg, #ffb4da 0%, #ff79be 100%);
+  border-color: #e3529d;
+  color: #ffffff;
+}
+
+.ai-msg-row.is-user .gb-bubble-head,
+.ai-msg-row.is-user .gb-bubble p {
+  color: #ffffff;
+}
+
+.ai-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 12px 4px;
+  background: #fff5fa;
+  border-top: 1px solid rgba(232, 166, 200, 0.35);
+}
+
+.acc-chip {
+  border: 1px solid rgba(226, 148, 190, 0.58);
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7c3861;
+  transition: all 0.13s ease;
+}
+
+.acc-chip:hover {
+  background: #ff7cc0;
+  color: #ffffff;
+  border-color: #df4e97;
+}
+
+/* Travel Photo Album Grid */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 12px;
+}
+
+.album-grid.hidden,
+.polaroid-booth.hidden {
+  display: none;
+}
+
+.album-card {
+  border: 1px solid rgba(232, 164, 200, 0.6);
+  background: #ffffff;
+  padding: 7px 7px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(188, 78, 138, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 12px 24px rgba(188, 78, 138, 0.24);
+}
+
+.album-card img {
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #ffe8f3;
+}
+
+.album-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.album-card-meta strong {
+  font-size: 11.5px;
+  color: #542241;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-card-meta small {
+  font-size: 9.5px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+/* Real Life4Cuts 人生四宫格 Camera Window */
+.camera-layout {
+  flex-direction: row;
+  padding: 12px 14px;
+  gap: 14px;
+  background: linear-gradient(180deg, #fff8fc 0%, #fdecf5 100%);
+}
+
+.camera-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cam-viewfinder {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle, #fff3f9 0%, #ffd8ec 100%);
+  border: 2px solid rgba(232, 146, 190, 0.72);
+  box-shadow: inset 0 2px 10px rgba(188, 78, 138, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cam-viewfinder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: none;
+}
+
+.cam-viewfinder.live video {
+  display: block;
+}
+
+.cam-viewfinder.live .cam-placeholder {
+  display: none;
+}
+
+.cam-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px;
+  color: #7c3861;
+  font-size: 13px;
+}
+
+.cam-placeholder small {
+  font-size: 11px;
+  color: var(--ink-soft);
+  max-width: 300px;
+  line-height: 1.45;
+}
+
+.cam-countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 74px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(235, 62, 148, 0.85), 0 0 8px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+.cam-countdown.hidden {
+  display: none;
+}
+
+.cam-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cam-flash.flashing {
+  animation: flashPop 0.36s ease-out;
+}
+
+.cam-shot-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(232, 142, 188, 0.65);
+  font-size: 11px;
+  font-weight: 700;
+  color: #b8377a;
+}
+
+.cam-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cam-upload-lbl {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cam-options-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.cam-opt-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8c456d;
+  flex-shrink: 0;
+}
+
+.camera-right {
+  width: 176px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.strip-preview-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(232, 160, 198, 0.55);
+}
+
+.fourcut-canvas {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0 8px 20px rgba(173, 78, 128, 0.24);
+}
+
+.strip-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Microsoft Edge Connected Browser */
+.edge-bar {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.edge-status-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(226, 148, 190, 0.55);
+  color: #8c456d;
+  flex-shrink: 0;
+}
+
+.edge-status-badge.online {
+  color: #1f8a58;
+  border-color: rgba(78, 212, 152, 0.65);
+  background: #eefcf5;
+}
+
+.edge-url-input {
+  border: 1px solid rgba(226, 148, 190, 0.65);
+  outline: none;
+  min-width: 180px;
+}
+
+.edge-url-input:focus {
+  border-color: #ff6eb4;
+  box-shadow: 0 0 0 3px rgba(255, 110, 180, 0.16);
+}
+
+.edge-tip-banner {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffeef7 100%);
+  border: 1px solid rgba(232, 152, 194, 0.58);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #6b3455;
+  margin-bottom: 10px;
+}
+
+.edge-embed-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 360px;
+  gap: 8px;
+}
+
+.edge-embed-wrap.hidden {
+  display: none;
+}
+
+.edge-embed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.edge-embed-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid rgba(226, 148, 190, 0.58);
+  border-radius: 10px;
+  background: #ffffff;
+}
 
 /* ==========================================================================
    Bottom Classic Mac OS X Frosted Glass Dock
@@ -2921,8 +3448,13 @@ body.theme-y2k-pearl .wallpaper {
   .window-notepad { order: -1; height: 190px !important; }
 
   .projects-layout,
-  .blog-layout {
+  .blog-layout,
+  .camera-layout {
     flex-direction: column;
+  }
+
+  .camera-right {
+    width: 100%;
   }
 
   .blog-sidebar {

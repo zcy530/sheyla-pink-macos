@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+assets/music/*.m4a
+assets/music/*.mp3
+assets/music/cover-*.jpg
+

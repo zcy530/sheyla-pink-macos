@@ -10,15 +10,13 @@
 - **My Projects（13 个开源作品集）**：收录个人趣味小游戏、Three.js 3D 场景与实用小工具，每张卡片均直达 GitHub 仓库。
 - **CD Player & 趣味小组件**：内置 Web Audio API 实时合成的 4 首千禧梦幻 Lo-Fi 旋律、本地持久化 Notepad、可解锁彩蛋的 `Secret Stuff`（密码 `1111`）、宝丽来拍立得、留言板与每日打卡。
 
-## 本地预览
-
-直接双击 `index.html`，或启动任意静态服务器：
+## 本地预览（推荐启动本地服务以解锁本地 AI 与 Microsoft Edge 直连）
 
 ```bash
-python3 -m http.server 8765
+python3 server.py --port 8765
 ```
 
-浏览器访问 `http://127.0.0.1:8765/` 即可。
+浏览器访问 `http://127.0.0.1:8765/` 即可（也支持直接双击 `index.html` 纯静态打开）。
 
 ## 同步 GitHub 博客文章
 
