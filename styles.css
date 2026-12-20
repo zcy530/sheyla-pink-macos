@@ -1107,7 +1107,8 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 .doll-breathe {
-  transform-origin: 180px 410px;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
   animation: dollBreathe 3.6s ease-in-out infinite;
 }
 
@@ -1117,13 +1118,14 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 .doll-eyes-blink {
-  transform-origin: 180px 180px;
+  transform-box: fill-box;
+  transform-origin: 50% 55%;
   animation: dollBlink 4.8s ease-in-out infinite;
 }
 
 @keyframes dollBlink {
   0%, 95%, 100% { transform: scaleY(1); }
-  97.5% { transform: scaleY(0.08); }
+  97.5% { transform: scaleY(0.1); }
 }
 
 .dressup-items-bar {

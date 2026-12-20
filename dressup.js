@@ -17,10 +17,10 @@
   const INK_DARK = "#26324A";
 
   const BACKDROPS = [
-    { id: "blush", label: "柔雾粉", dot: "#f7d4e4", bg: "#fdf2f7", cA: "#fdf2f7", cB: "#f9e3ee" },
-    { id: "white", label: "纯净白", dot: "#ffffff", bg: "#fcfbfc", cA: "#ffffff", cB: "#f7f5f7" },
-    { id: "mint",  label: "冰雾绿", dot: "#d4f0ea", bg: "#f1faf8", cA: "#f1faf8", cB: "#e1f3ef" },
-    { id: "blue",  label: "雾霾蓝", dot: "#d3e3fd", bg: "#f2f7ff", cA: "#f2f7ff", cB: "#e2edfe" }
+    { id: "blush", label: "柔雾粉渐变", dot: "#ffb8dc", bg: "linear-gradient(180deg, #ffe7f3 0%, #ffd5ea 56%, #ffc3e1 100%)", cA: "#ffe7f3", cB: "#ffc3e1" },
+    { id: "mint",  label: "冰雾绿渐变", dot: "#bcece4", bg: "linear-gradient(180deg, #eefdfa 0%, #d4f5ef 56%, #bcece4 100%)", cA: "#eefdfa", cB: "#bcece4" },
+    { id: "blue",  label: "雾霾蓝渐变", dot: "#c2d9fc", bg: "linear-gradient(180deg, #f2f7ff 0%, #d8e7fe 56%, #c2d9fc 100%)", cA: "#f2f7ff", cB: "#c2d9fc" },
+    { id: "lilac", label: "粉紫渐变",   dot: "#e2ccff", bg: "linear-gradient(180deg, #f8f1ff 0%, #eadbff 52%, #ffd8ee 100%)", cA: "#f8f1ff", cB: "#ffd8ee" }
   ];
 
   const CATEGORIES = [
@@ -41,12 +41,12 @@
       { id: "point",  en: "Point",  zh: "展示", swatch: "#e4daf8" }
     ],
     hair: [
-      { id: "straight",  en: "Long Straight", zh: "冰雾直发", swatch: "#def3f8" },
-      { id: "spaceBuns", en: "Space Buns",    zh: "双丸子",   swatch: "#d2eff5" },
-      { id: "twinTails", en: "Twin Tails",    zh: "双马尾",   swatch: "#daf2f8" },
-      { id: "sleekBob",  en: "Sleek Bob",     zh: "短直发",   swatch: "#e6f6fa" },
-      { id: "softWaves", en: "Soft Waves",    zh: "大波浪",   swatch: "#cfecf4" },
-      { id: "highPony",  en: "High Pony",     zh: "高马尾",   swatch: "#ddf4f9" }
+      { id: "straight",  en: "Long Straight", zh: "冰雾长直发", swatch: "#def3f8" },
+      { id: "spaceBuns", en: "Space Buns",    zh: "双丸子长发", swatch: "#d2eff5" },
+      { id: "twinTails", en: "Twin Tails",    zh: "长双马尾",   swatch: "#daf2f8" },
+      { id: "himeLong",  en: "Hime Long",     zh: "公主切长发", swatch: "#e6f6fa" },
+      { id: "softWaves", en: "Soft Waves",    zh: "长卷大波浪", swatch: "#cfecf4" },
+      { id: "highPony",  en: "High Pony",     zh: "高马尾长发", swatch: "#ddf4f9" }
     ],
     top: [
       { id: "biker4c",   en: "4C Jacket",   zh: "4C 机车皮衣", swatch: "#384256" },
@@ -239,23 +239,27 @@
   }
 
   function renderHairBack(hairId) {
-    if (hairId === "sleekBob") {
+    if (hairId === "himeLong") {
       return `<g stroke-linejoin="round" stroke-linecap="round">
-        <path d="M100 144 C96 80 132 46 180 46 C228 46 264 80 260 144 L265 224 C260 235 244 238 230 233 L130 233 C116 238 100 235 95 224 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
-        <path d="M114 196 L246 196 L252 232 L108 232 Z" fill="url(#hairShadeGrad)" opacity="0.72"/>
+        <!-- Ultra-long silky straight back hair with crisp hime cheek-length side locks -->
+        <path d="M98 142 C94 78 130 46 180 46 C230 46 266 78 262 142 L274 342 C272 350 258 352 246 349 L114 349 C102 352 88 350 86 342 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M106 222 L254 222 L264 346 L96 346 Z" fill="url(#hairShadeGrad)" opacity="0.64"/>
+        <!-- Crisp hime-cut layered side blocks -->
+        <path d="M94 146 L90 226 L112 226 L115 162 Z M266 146 L270 226 L248 226 L245 162 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M108 232 L102 344 M252 232 L258 344" fill="none" stroke="#92C1D2" stroke-width="1.2"/>
       </g>`;
     }
     if (hairId === "highPony") {
       return `<g stroke-linejoin="round" stroke-linecap="round">
-        <path d="M196 58 C246 44 290 92 282 178 C279 218 266 254 248 274 C244 256 248 232 243 204 C239 224 233 242 224 256 C226 220 230 176 222 138 C215 110 205 90 192 80 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M196 58 C248 44 294 96 286 196 C282 246 268 296 248 326 C244 304 248 272 243 238 C239 262 233 288 224 306 C226 262 230 198 222 146 C215 114 205 92 192 80 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
         <ellipse cx="198" cy="61" rx="13" ry="8" transform="rotate(24 198 61)" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="1.9"/>
         <path d="M106 140 C102 82 134 48 180 48 C226 48 258 82 254 140 L248 214 L112 214 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
       </g>`;
     }
     if (hairId === "twinTails") {
       return `<g stroke-linejoin="round" stroke-linecap="round">
-        <path d="M106 98 C72 106 58 158 64 230 C67 262 78 286 92 296 C94 276 98 254 102 232 C106 248 109 264 114 276 C116 240 114 180 122 118 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
-        <path d="M254 98 C288 106 302 158 296 230 C293 262 282 286 268 296 C266 276 262 254 258 232 C254 248 251 264 246 276 C244 240 246 180 238 118 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M106 98 C70 106 54 166 60 256 C63 296 74 328 90 342 C92 318 96 290 100 262 C104 282 108 302 114 318 C116 272 114 196 122 118 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M254 98 C290 106 306 166 300 256 C297 296 286 328 270 342 C268 318 264 290 260 262 C256 282 252 302 246 318 C244 272 246 196 238 118 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
         <g stroke="${INK}" stroke-width="1.8" fill="url(#roseClothGrad)">
           <path d="M104 97 L88 90 L92 106 Z M104 97 L114 88 L116 102 Z"/>
           <path d="M256 97 L272 90 L268 106 Z M256 97 L246 88 L244 102 Z"/>
@@ -265,9 +269,9 @@
     }
     if (hairId === "softWaves") {
       return `<g stroke-linejoin="round" stroke-linecap="round">
-        <path d="M98 138 C94 78 130 46 180 46 C230 46 266 78 262 138 C276 170 264 198 276 232 C284 260 270 290 250 300 C235 308 226 294 216 300 C198 306 162 306 144 300 C134 294 125 308 110 300 C90 290 76 260 84 232 C96 198 84 170 98 138 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
-        <path d="M114 220 L246 220 L256 294 L104 294 Z" fill="url(#hairShadeGrad)" opacity="0.62"/>
-        <path d="M102 184 Q116 222 102 258 Q114 278 108 294 M258 184 Q244 222 258 258 Q246 278 252 294" fill="none" stroke="#90C0D1" stroke-width="1.2"/>
+        <path d="M98 138 C94 78 130 46 180 46 C230 46 266 78 262 138 C276 176 266 212 278 254 C288 292 274 334 252 346 C237 354 228 338 216 344 C198 350 162 350 144 344 C132 338 123 354 108 346 C86 334 72 292 82 254 C94 212 84 176 98 138 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M110 228 L250 228 L262 340 L98 340 Z" fill="url(#hairShadeGrad)" opacity="0.62"/>
+        <path d="M102 186 Q116 234 100 282 Q114 314 106 338 M258 186 Q244 234 260 282 Q246 314 254 338" fill="none" stroke="#90C0D1" stroke-width="1.2"/>
       </g>`;
     }
     const buns = hairId === "spaceBuns"
@@ -278,10 +282,11 @@
            <path d="M242 68 Q254 59 266 67" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/>
          </g>`
       : "";
+    // Lush sleek waist-to-hip long straight ice-mint hair curtain with soft tapered straight ends!
     return `${buns}<g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M98 142 C94 78 130 46 180 46 C230 46 266 78 262 142 L272 276 C270 288 259 295 248 289 C243 298 232 298 225 288 L135 288 C128 298 117 298 112 289 C101 295 90 288 88 276 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
-      <path d="M112 216 L248 216 L258 288 L102 288 Z" fill="url(#hairShadeGrad)" opacity="0.68"/>
-      <path d="M109 186 L102 282 M251 186 L258 282 M124 234 L120 286 M236 234 L240 286" fill="none" stroke="#92C1D2" stroke-width="1.2" opacity="0.78"/>
+      <path d="M98 142 C94 78 130 46 180 46 C230 46 266 78 262 142 L276 322 C275 336 266 344 256 338 C252 346 244 348 237 339 L226 344 L134 344 L123 339 C116 348 108 346 104 338 C94 344 85 336 84 322 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+      <path d="M108 220 L252 220 L264 340 L96 340 Z" fill="url(#hairShadeGrad)" opacity="0.65"/>
+      <path d="M107 186 L96 332 M253 186 L264 332 M122 238 L116 336 M238 238 L244 336 M138 266 L135 338 M222 266 L225 338" fill="none" stroke="#92C1D2" stroke-width="1.2" opacity="0.78"/>
     </g>`;
   }
 
