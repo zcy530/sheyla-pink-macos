@@ -963,134 +963,88 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 /* ==========================================================================
-   Y2K Dress-Up Game Extensions inside #win-character
+   Minimalist Studio Dress-Up UI inside #win-character
    ========================================================================== */
-.dressup-sidebar {
-  width: 102px;
+.dressup-minimal-body {
+  padding: 14px 16px 12px;
+  gap: 14px;
+  background: #fffafc;
 }
 
-.dressup-cat-btn {
+.dressup-nav {
+  width: 78px;
+  flex-shrink: 0;
+  display: flex;
   flex-direction: column;
-  gap: 1px;
-  padding: 4px 4px;
+  gap: 4px;
+  padding: 4px 0;
 }
 
-.dressup-cat-btn.selected::after {
-  display: none;
-}
-
-.dcat-ico {
-  font-size: 16px;
-  line-height: 1.05;
-}
-
-.dcat-name {
-  font-size: 11px;
-  font-weight: 700;
-  color: #542341;
-  line-height: 1.15;
-}
-
-.dcat-worn {
-  font-size: 9.5px;
+.dressup-nav-btn {
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 12px;
   font-weight: 600;
-  color: #c24b88;
-  max-width: 94%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #8c5a74;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.dressup-nav-btn:hover {
+  background: #fff0f7;
+  color: #542241;
+}
+
+.dressup-nav-btn.selected {
+  background: #ffe3f1;
+  color: #c2357e;
+  font-weight: 700;
 }
 
 .dressup-stage {
-  padding: 34px 10px 4px;
-  transition: background 0.35s ease;
+  padding: 28px 12px 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(230, 178, 206, 0.45);
+  box-shadow: none;
+  transition: background 0.3s ease;
 }
 
-.doll-stage-inner {
-  position: relative;
-  height: 100%;
-  max-height: 368px;
-  aspect-ratio: 352 / 464;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.minimal-topbar {
+  top: 10px;
+  left: 14px;
+  right: 14px;
 }
 
-.dressup-doll-svg {
-  height: 100%;
-  width: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 8px 14px rgba(173, 72, 126, 0.16));
-}
-
-.stage-real-cat {
-  position: absolute;
-  right: 2%;
-  bottom: 4%;
-  width: 24%;
-  height: auto;
-  object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 5px 8px rgba(173, 72, 126, 0.18));
-  animation: gentleFloat 3.6s ease-in-out infinite;
-}
-
-.stage-real-phone {
-  position: absolute;
-  left: 3%;
-  bottom: 24%;
-  width: 20%;
-  height: auto;
-  object-fit: contain;
-  transform: rotate(-12deg);
-  pointer-events: none;
-  filter: drop-shadow(0 5px 10px rgba(173, 72, 126, 0.22));
-  animation: gentleFloat 3.1s ease-in-out 0.4s infinite;
-}
-
-.dressup-items-bar.acc-grid {
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.dressup-items-bar.acc-grid .wardrobe-pill {
-  padding: 4px 5px;
-  font-size: 10px;
-  gap: 4px;
-}
-
-.dressup-items-bar.acc-grid .wp-swatch {
-  width: 10px;
-  height: 10px;
+.minimal-look-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8f5c78;
+  letter-spacing: 0.02em;
 }
 
 .bg-dots {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
 }
 
 .bg-dot {
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid rgba(180, 130, 158, 0.4);
   padding: 0;
-  box-shadow: 0 1px 4px rgba(173, 78, 128, 0.28);
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  transition: transform 0.13s ease, box-shadow 0.13s ease;
 }
 
 .bg-dot:hover {
-  transform: scale(1.18);
+  transform: scale(1.14);
 }
 
 .bg-dot.active {
-  box-shadow: 0 0 0 2px #ff5cab;
-  transform: scale(1.14);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #ff6eb4;
 }
 
 .dressup-doll-mount {
@@ -1104,102 +1058,125 @@ body.theme-y2k-pearl .wallpaper {
   justify-content: center;
 }
 
+.doll-stage-inner {
+  position: relative;
+  height: 100%;
+  max-height: 368px;
+  aspect-ratio: 360 / 430;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .dressup-doll-svg {
   height: 100%;
-  max-height: 360px;
-  width: auto;
-  max-width: 96%;
+  width: 100%;
   overflow: visible;
-  filter: drop-shadow(0 10px 16px rgba(173, 72, 126, 0.18));
+}
+
+.stage-real-cat {
+  position: absolute;
+  right: 1%;
+  bottom: 4%;
+  width: 24%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  animation: gentleFloat 3.6s ease-in-out infinite;
+}
+
+.stage-real-phone {
+  position: absolute;
+  left: 3%;
+  bottom: 24%;
+  width: 19%;
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  animation: gentleFloat 3.1s ease-in-out 0.4s infinite;
 }
 
 .dressup-doll-mount.doll-pop .dressup-doll-svg {
-  animation: dollPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dollPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes dollPop {
-  0% { transform: scale(0.93) translateY(4px); }
-  65% { transform: scale(1.03) translateY(-2px); }
-  100% { transform: scale(1) translateY(0); }
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1); }
 }
 
 .doll-breathe {
   transform-origin: 180px 410px;
-  animation: dollBreathe 3.2s ease-in-out infinite;
+  animation: dollBreathe 3.6s ease-in-out infinite;
 }
 
 @keyframes dollBreathe {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(-3px) scaleY(1.008); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
 }
 
 .doll-eyes-blink {
-  transform-origin: 180px 162px;
-  animation: dollBlink 4.6s ease-in-out infinite;
+  transform-origin: 180px 180px;
+  animation: dollBlink 4.8s ease-in-out infinite;
 }
 
 @keyframes dollBlink {
-  0%, 94%, 100% { transform: scaleY(1); }
-  97% { transform: scaleY(0.08); }
-}
-
-.doll-cat-tail {
-  transform-origin: 26px 24px;
-  animation: catWag 2.1s ease-in-out infinite;
-}
-
-@keyframes catWag {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(9deg); }
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.08); }
 }
 
 .dressup-items-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+  padding: 5px 6px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid rgba(232, 178, 206, 0.42);
 }
 
 .wardrobe-pill {
-  border: 1.5px solid rgba(226, 148, 190, 0.58);
-  background: linear-gradient(180deg, #ffffff 0%, #fff1f8 100%);
-  border-radius: 9px;
-  padding: 5px 8px;
-  display: flex;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 7px;
+  padding: 4px 7px;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 11px;
   font-weight: 600;
-  color: #5b2948;
-  box-shadow: 0 2px 5px rgba(188, 78, 138, 0.1);
-  transition: transform 0.13s ease, border-color 0.13s ease, background 0.13s ease;
-  min-width: 0;
-}
-
-.wardrobe-pill span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: #7c4965;
+  transition: background 0.13s ease, color 0.13s ease;
 }
 
 .wardrobe-pill:hover {
-  transform: translateY(-1px);
-  border-color: #ff8dc6;
+  background: #fff0f7;
+  color: #542241;
 }
 
 .wardrobe-pill.active {
-  border-color: #e34a97;
-  background: linear-gradient(180deg, #ffaad5 0%, #ff6eb4 100%);
-  color: #ffffff;
-  box-shadow: 0 3px 10px rgba(235, 76, 156, 0.32);
+  background: #ffe3f1;
+  color: #c2357e;
+  border-color: rgba(235, 136, 186, 0.55);
 }
 
 .wp-swatch {
-  width: 14px;
-  height: 14px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   flex-shrink: 0;
-  border: 1.5px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(90, 40, 70, 0.25);
+  border: 1px solid rgba(160, 118, 142, 0.35);
+}
+
+.minimal-actions {
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.minimal-actions .aqua-btn {
+  min-width: 88px;
 }
 
 /* ==========================================================================
@@ -1469,9 +1446,9 @@ body.theme-y2k-pearl .wallpaper {
    HERO FLOATING WINDOW 3: Notepad (Bottom-Right)
    ========================================================================== */
 .window-notepad {
-  width: 186px;
-  height: 236px;
-  left: min(calc(100vw - 296px), calc(50% + 368px));
+  width: 184px;
+  height: 234px;
+  left: min(calc(100vw - 278px), calc(50% + 368px));
   top: max(315px, calc(100vh - 344px));
   z-index: 72;
 }
@@ -4082,19 +4059,16 @@ body.theme-y2k-pearl .wallpaper {
     flex-direction: column;
   }
 
-  .char-sidebar {
+  .dressup-nav {
     width: 100%;
     flex-direction: row;
-    height: auto;
     overflow-x: auto;
+    padding: 0;
   }
 
-  .dressup-cat-btn {
-    min-width: 72px;
-  }
-
-  .dressup-items-bar {
-    grid-template-columns: repeat(2, 1fr);
+  .dressup-nav-btn {
+    padding: 6px 10px;
+    white-space: nowrap;
   }
 
   .char-stage {

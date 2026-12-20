@@ -367,51 +367,39 @@
     </nav>
 
     <!-- =================================================================
-         HERO WINDOW 1: Dress up Sheyla! (Y2K Pink Closet Mini-Game)
+         HERO WINDOW 1: Minimalist Dress Up Studio
          ================================================================= -->
-    <section class="aqua-window window-character active" id="win-character" data-win="character" data-app="Dress Up" aria-label="Dress up Sheyla!">
+    <section class="aqua-window window-character active" id="win-character" data-win="character" data-app="Dress Up" aria-label="Dress Up">
       <div class="window-titlebar" data-drag="character">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="character" aria-label="Close" title="Close"></button>
           <button class="tl tl-min" data-win-min="character" aria-label="Minimize" title="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="character" aria-label="Zoom" title="Zoom"></button>
         </div>
-        <h1 class="window-title" data-i18n-en="Dress up Sheyla! ♡" data-i18n-zh="Sheyla 换装小游戏 ♡">Dress up Sheyla! ♡</h1>
+        <h1 class="window-title" data-i18n-en="Dress Up" data-i18n-zh="换装室">Dress Up</h1>
         <div class="titlebar-spacer"></div>
       </div>
 
-      <div class="window-body character-body">
-        <!-- Left 6 Wardrobe Category Slots -->
-        <div class="char-sidebar dressup-sidebar" id="dressupCatList" role="tablist" aria-label="Wardrobe categories"></div>
+      <div class="window-body character-body dressup-minimal-body">
+        <!-- Left Minimal Category Tabs -->
+        <nav class="dressup-nav" id="dressupCatList" role="tablist" aria-label="Wardrobe categories"></nav>
 
-        <!-- Right Main Dress-Up Stage & Item Picker -->
+        <!-- Right Clean Stage & Minimal Control Bar -->
         <div class="char-main-col">
           <div class="char-stage dressup-stage" id="charStage">
-            <div class="stage-halo"></div>
-            <div class="stage-sparkles" aria-hidden="true">
-              <span class="sp sp-1">✦</span>
-              <span class="sp sp-2">♡</span>
-              <span class="sp sp-3">✧</span>
-              <span class="sp sp-4">✦</span>
+            <div class="stage-topbar minimal-topbar">
+              <span class="minimal-look-label" id="charBadge">4C Biker · Baggy Jeans</span>
+              <div class="bg-dots" id="dressupBgDots" aria-label="Stage backdrop"></div>
             </div>
-
-            <div class="stage-topbar">
-              <span class="stage-badge" id="charBadge">4C BIKER · ICE-MINT</span>
-              <div class="bg-dots" id="dressupBgDots" aria-label="Stage backdrop themes"></div>
-            </div>
-
-            <!-- Interactive Multi-Layer Paper-Doll SVG Stage -->
             <div class="dressup-doll-mount" id="dressupDollMount"></div>
           </div>
 
-          <!-- Active Category Wardrobe Item Picker -->
           <div class="dressup-items-bar" id="dressupItemsBar" aria-label="Wardrobe items"></div>
 
-          <!-- Classic Aqua 3-Button Footer -->
-          <div class="char-actions">
-            <button class="aqua-btn" id="btnDressRandom">🎲 Random</button>
-            <button class="aqua-btn aqua-btn-primary" id="btnDressSave">📸 Save Look</button>
-            <button class="aqua-btn" id="btnDressReset">↺ Reset</button>
+          <div class="char-actions minimal-actions">
+            <button class="cam-text-btn" id="btnDressRandom">随机</button>
+            <button class="aqua-btn aqua-btn-primary aqua-btn-sm" id="btnDressSave">保存穿搭</button>
+            <button class="cam-text-btn" id="btnDressReset">重置</button>
           </div>
         </div>
       </div>

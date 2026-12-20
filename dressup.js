@@ -2,88 +2,85 @@
   "use strict";
 
   /* ========================================================================
-     SHEYLA Y2K DRESS-UP STUDIO (v4 — Picrew / Fine Chibi Illustration Grade)
-     Upgraded fine-art rendering:
-     - Multi-tier lineart (2.2px #3B4F74 exterior contour + 1.2px colored
-       interior folds, hair strands, lace & stitches)
-     - Sculpted organic tapered arms, sleeves, cuffs & delicate hands per pose
-     - Multi-layer gemstone Powerpuff eyes with soft eyelid crease & bottom glow
-     - Feathered multi-lock #DEF3F8 ice-mint hair with forehead cast shadow
-     - Soft radial peach blushes, knit/denim/leather shading & lace scallops
+     SHEYLA MINIMALIST DRESS-UP STUDIO (v5 — Calibrated Korean Chibi Anatomy)
+     - Authentic 1.75-head Pop-Mart / Korean chibi proportion matching her
+       2026-12-19 finalized IP sheet:
+       * Big silky #DEF3F8 ice-mint crown volume, compact baby-cheek jaw
+       * Low-set cute round glossy deep-navy eyes (~80% iris fill, zero bug-eyes)
+       * Tiny dainty smile tucked right below eyes, short soft chin, tucked neck
+       * Soft muted Korean pastel cloth palette (dusty rose, oat cream, washed denim)
+     - Clean emoji-free minimalist UI matching 4-Cut Camera
      ======================================================================== */
 
-  const STORAGE_KEY = "sheyla_pink_dressup_v3";
-  const INK = "#3B4F74";
-  const INK_DEEP = "#22304A";
-  const INK_SOFT = "#637CA6";
+  const STORAGE_KEY = "sheyla_pink_dressup_v5";
+  const INK = "#415374";
+  const INK_DARK = "#26324A";
 
   const BACKDROPS = [
-    { id: "blush", label: "Blush Pink", dot: "#ffb8dc", bg: "linear-gradient(180deg, #ffe7f3 0%, #ffd5ea 56%, #ffc4e2 100%)", cA: "#ffe7f3", cB: "#ffc4e2" },
-    { id: "mint", label: "Ice Mint", dot: "#b8ece4", bg: "linear-gradient(180deg, #eefdfa 0%, #d4f5ef 56%, #bdece4 100%)", cA: "#eefdfa", cB: "#bdece4" },
-    { id: "haze", label: "Haze Blue", dot: "#bfd8fd", bg: "linear-gradient(180deg, #f2f7ff 0%, #d7e6fe 56%, #c2d9fc 100%)", cA: "#f2f7ff", cB: "#c2d9fc" },
-    { id: "cream", label: "Strawberry Milk", dot: "#ffd0e4", bg: "radial-gradient(circle at 30% 25%, #fff9fc 0%, #ffe1f0 55%, #ffc7e2 100%)", cA: "#fff9fc", cB: "#ffc7e2" },
-    { id: "lilac", label: "Dream Lilac", dot: "#dcc6ff", bg: "linear-gradient(180deg, #f8f2ff 0%, #eadbff 56%, #ffdcf0 100%)", cA: "#f8f2ff", cB: "#ffdcf0" }
+    { id: "blush", label: "柔雾粉", dot: "#f7d4e4", bg: "#fdf2f7", cA: "#fdf2f7", cB: "#f9e3ee" },
+    { id: "white", label: "纯净白", dot: "#ffffff", bg: "#fcfbfc", cA: "#ffffff", cB: "#f7f5f7" },
+    { id: "mint",  label: "冰雾绿", dot: "#d4f0ea", bg: "#f1faf8", cA: "#f1faf8", cB: "#e1f3ef" },
+    { id: "blue",  label: "雾霾蓝", dot: "#d3e3fd", bg: "#f2f7ff", cA: "#f2f7ff", cB: "#e2edfe" }
   ];
 
   const CATEGORIES = [
-    { id: "pose", icon: "💃", en: "Pose", zh: "姿势" },
-    { id: "hair", icon: "💇", en: "Hair", zh: "发型" },
-    { id: "top", icon: "👗", en: "Top", zh: "上衣" },
-    { id: "bottom", icon: "👖", en: "Bottom", zh: "裤 / 裙" },
-    { id: "shoes", icon: "👟", en: "Shoes", zh: "鞋子" },
-    { id: "acc", icon: "🎀", en: "Acc", zh: "配饰" }
+    { id: "pose",   en: "Pose",   zh: "姿势" },
+    { id: "hair",   en: "Hair",   zh: "发型" },
+    { id: "top",    en: "Top",    zh: "上衣" },
+    { id: "bottom", en: "Bottom", zh: "下装" },
+    { id: "shoes",  en: "Shoes",  zh: "鞋子" },
+    { id: "acc",    en: "Acc",    zh: "配饰" }
   ];
 
   const ITEMS = {
     pose: [
-      { id: "peace", en: "Peace ✌", zh: "比耶卖萌", swatch: "#D3E3FD" },
-      { id: "hip", en: "Cool Hip", zh: "经典叉腰", swatch: "#FFD6EA" },
-      { id: "wave", en: "Wave Hi", zh: "元气招手", swatch: "#CBEFE8" },
-      { id: "sweet", en: "Sweet", zh: "乖巧甜妹", swatch: "#FFE0C8" },
-      { id: "runway", en: "Runway", zh: "酷飒迈步", swatch: "#E5D4FF" }
+      { id: "peace",  en: "Peace",  zh: "比耶", swatch: "#d3e3fd" },
+      { id: "hip",    en: "Relax",  zh: "叉腰", swatch: "#f5ccd9" },
+      { id: "wave",   en: "Wave",   zh: "招手", swatch: "#d2efe9" },
+      { id: "sweet",  en: "Sweet",  zh: "乖巧", swatch: "#f7e5d4" },
+      { id: "point",  en: "Point",  zh: "展示", swatch: "#e4daf8" }
     ],
     hair: [
-      { id: "straight", en: "Ice-Mint Long", zh: "冰雾长直发", swatch: "#DEF3F8" },
-      { id: "spaceBuns", en: "Space Buns", zh: "双丸子半扎", swatch: "#CBEFF4" },
-      { id: "twinTails", en: "Twin Tails", zh: "元气双马尾", swatch: "#D8F4FA" },
-      { id: "sleekBob", en: "Sleek Bob", zh: "甜酷一刀切", swatch: "#E4F6FA" },
-      { id: "softWaves", en: "Soft Waves", zh: "微卷大波浪", swatch: "#D0EEF6" },
-      { id: "highPony", en: "High Pony", zh: "高马尾扎发", swatch: "#DDF5F9" }
+      { id: "straight",  en: "Long Straight", zh: "冰雾直发", swatch: "#def3f8" },
+      { id: "spaceBuns", en: "Space Buns",    zh: "双丸子",   swatch: "#d2eff5" },
+      { id: "twinTails", en: "Twin Tails",    zh: "双马尾",   swatch: "#daf2f8" },
+      { id: "sleekBob",  en: "Sleek Bob",     zh: "短直发",   swatch: "#e6f6fa" },
+      { id: "softWaves", en: "Soft Waves",    zh: "大波浪",   swatch: "#cfecf4" },
+      { id: "highPony",  en: "High Pony",     zh: "高马尾",   swatch: "#ddf4f9" }
     ],
     top: [
-      { id: "biker4c", en: "4C Biker", zh: "4C 机车皮衣", swatch: "#2F3B4F" },
-      { id: "pinkCardi", en: "Pink Cardi", zh: "草莓针织衫", swatch: "#FF9FCE" },
-      { id: "sailor", en: "Haze Sailor", zh: "雾蓝水手服", swatch: "#BDD6FC" },
-      { id: "catHoodie", en: "Cat Hoodie", zh: "猫耳连帽衫", swatch: "#FFC9E3" },
-      { id: "ballet", en: "Ballet Wrap", zh: "芭蕾丝带上衣", swatch: "#FFB4D8" },
-      { id: "babyTee", en: "Y2K BabyTee", zh: "千禧短 T", swatch: "#E5D6FF" }
+      { id: "biker4c",   en: "4C Jacket",   zh: "4C 机车皮衣", swatch: "#384256" },
+      { id: "pinkCardi", en: "Rose Cardi",  zh: "柔粉针织衫",  swatch: "#f2bdd2" },
+      { id: "sailor",    en: "Haze Sailor", zh: "雾蓝水手服",  swatch: "#c7dbf8" },
+      { id: "catHoodie", en: "Oat Hoodie",  zh: "奶油连帽衫",  swatch: "#f5ebe1" },
+      { id: "ballet",    en: "Ballet Wrap", zh: "芭蕾丝带衫",  swatch: "#f6cedf" },
+      { id: "babyTee",   en: "Baby Tee",    zh: "纯白短 T",    swatch: "#ffffff" }
     ],
     bottom: [
-      { id: "jeans4c", en: "4C Jeans", zh: "4C 雾蓝阔腿裤", swatch: "#B8D0F2" },
-      { id: "blackSkirt", en: "Y2K Skirt", zh: "黑皮百褶短裙", swatch: "#313B4D" },
-      { id: "pinkPlaid", en: "Pink Plaid", zh: "草莓格纹短裙", swatch: "#FFA8D1" },
-      { id: "creamCargo", en: "Cream Cargo", zh: "奶油工装裤", swatch: "#F6EDE4" },
-      { id: "denimMini", en: "Denim Mini", zh: "牛仔星星短裙", swatch: "#9EC0EE" },
-      { id: "cakeSkirt", en: "Ruffle Skirt", zh: "白色蛋糕蓬裙", swatch: "#FFFFFF" }
+      { id: "jeans4c",    en: "4C Jeans",    zh: "4C 阔腿牛仔", swatch: "#bdd3f0" },
+      { id: "blackSkirt", en: "Pleat Skirt", zh: "炭黑百褶裙",  swatch: "#3a4357" },
+      { id: "pinkPlaid",  en: "Rose Plaid",  zh: "柔粉格纹裙",  swatch: "#f2bfd4" },
+      { id: "creamCargo", en: "Oat Cargo",   zh: "燕麦工装裤",  swatch: "#f3eadf" },
+      { id: "denimMini",  en: "Denim Mini",  zh: "浅蓝牛仔裙",  swatch: "#adc7ea" },
+      { id: "cakeSkirt",  en: "Lace Skirt",  zh: "白蕾丝蓬裙",  swatch: "#ffffff" }
     ],
     shoes: [
-      { id: "boots4c", en: "4C Boots", zh: "4C 厚底短靴", swatch: "#2F3B4F" },
-      { id: "legWarmers", en: "Leg Warmers", zh: "泡泡袜玛丽珍", swatch: "#FFFFFF" },
-      { id: "pinkKicks", en: "Jelly Kicks", zh: "糖果粉老爹鞋", swatch: "#FF96CA" },
-      { id: "balletFlats", en: "Ballet Flats", zh: "绑带芭蕾舞鞋", swatch: "#FFC2E0" },
-      { id: "furBoots", en: "Cloud Boots", zh: "毛绒冰蓝靴", swatch: "#DFEFFF" }
+      { id: "boots4c",     en: "4C Boots",    zh: "4C 厚底靴",   swatch: "#364054" },
+      { id: "legWarmers",  en: "Leg Warmers", zh: "泡泡袜皮鞋",  swatch: "#ffffff" },
+      { id: "pinkKicks",   en: "Pastel Kicks",zh: "柔粉老爹鞋",  swatch: "#f2bfd4" },
+      { id: "balletFlats", en: "Ballet Flats",zh: "丝带芭蕾鞋",  swatch: "#f5cede" },
+      { id: "furBoots",    en: "Snow Boots",  zh: "奶油雪地靴",  swatch: "#eef4fb" }
     ],
     acc: [
-      { id: "ew:headShades", group: "ew", en: "Head Shades", zh: "头顶雾蓝墨镜", swatch: "#6E8EC2" },
-      { id: "ew:wearShades", group: "ew", en: "Cool Shades", zh: "酷戴雾蓝墨镜", swatch: "#3D557C" },
-      { id: "ew:heartShades", group: "ew", en: "Heart Shades", zh: "粉红爱心墨镜", swatch: "#FF7BBE" },
-      { id: "ew:none", group: "ew", en: "No Shades", zh: "纯享大圆眼", swatch: "#FFEFE6" },
-      { id: "tog:bows", group: "tog", en: "🎀 Bows", zh: "🎀 粉蝴蝶结", swatch: "#FFA2D0" },
-      { id: "tog:headphones", group: "tog", en: "🎧 Headset", zh: "🎧 Y2K 耳机", swatch: "#FFD1E8" },
-      { id: "tog:stars", group: "tog", en: "⭐ Star Clips", zh: "⭐ 银星发夹", swatch: "#D6E6FD" },
-      { id: "tog:cat", group: "tog", en: "🐱 Cool Cat", zh: "🐱 墨镜白猫", swatch: "#FFFFFF" },
-      { id: "tog:phone", group: "tog", en: "📱 Flip Phone", zh: "📱 粉翻盖机", swatch: "#FF8BC6" },
-      { id: "tog:latte", group: "tog", en: "🧋 Iced Latte", zh: "🧋 冰拿铁", swatch: "#E5C19B" }
+      { id: "ew:headShades",  group: "ew",  en: "Head Shades",  zh: "头顶墨镜", swatch: "#7695c7" },
+      { id: "ew:wearShades",  group: "ew",  en: "Cool Shades",  zh: "戴雾蓝墨镜", swatch: "#3d5378" },
+      { id: "ew:heartShades", group: "ew",  en: "Rose Glasses", zh: "浅粉圆框镜", swatch: "#f0acc8" },
+      { id: "ew:none",        group: "ew",  en: "No Glasses",   zh: "无眼镜",   swatch: "#fff4ee" },
+      { id: "tog:bows",       group: "tog", en: "Ribbon Bows",  zh: "粉蝴蝶结", swatch: "#f2b8d0" },
+      { id: "tog:headphones", group: "tog", en: "Headphones",   zh: "头戴耳机", swatch: "#e7d8f5" },
+      { id: "tog:stars",      group: "tog", en: "Star Clips",   zh: "银星发夹", swatch: "#d9e7fb" },
+      { id: "tog:cat",        group: "tog", en: "Cool Cat",     zh: "墨镜白猫", swatch: "#ffffff" },
+      { id: "tog:phone",      group: "tog", en: "Flip Phone",   zh: "粉翻盖机", swatch: "#f4b9d2" }
     ]
   };
 
@@ -99,646 +96,436 @@
       headphones: false,
       stars: false,
       cat: true,
-      phone: false,
-      latte: false
+      phone: false
     },
     backdrop: "blush"
   };
 
   /* ========================================================================
-     SCULPTED ANATOMICAL ARM & SLEEVE POLYGONS PER POSE (ZERO SAUSAGE STROKES!)
-     Each arm defines:
-       - skin:     delicate tapered bare arm polygon
-       - longSlv:  full tailored sleeve polygon with shoulder curve & elbow fold
-       - shortSlv: cute puffed short sleeve polygon
-       - cuffLine: wrist cuff accent path
-       - foldLine: subtle elbow fabric crease
-       - warmer:   optional Y2K knit forearm warmer polygon
-       - hand:     exact wrist anchor + gesture kind
+     COMPACT 1.75-HEAD CHIBI RIG (viewBox="0 0 360 430", center x = 180)
+     Head: y 46..218 | Torso: y 218..292 | Legs+Boots: y 288..406
      ======================================================================== */
   const POSE_RIGS = {
     peace: {
-      headTilt: 2.8,
-      lLegShift: -2,
-      rLegShift: 3,
+      headTilt: 2.2,
+      lx: 162, rx: 198,
       lArm: {
-        skin: "M172 237 C156 244 134 244 114 231 L101 216 C97 219 95 224 98 228 L113 247 C134 259 158 258 175 249 Z",
-        longSlv: "M174 234 C154 239 132 242 115 228 L104 215 C98 219 93 226 98 232 L114 252 C136 266 160 262 176 252 Z",
-        shortSlv: "M174 234 C158 236 144 240 137 248 C142 257 154 261 164 257 L176 250 Z",
-        warmer: "M132 243 L106 218 C101 221 97 227 101 232 L123 255 Z",
-        cuffLine: "M104 217 Q100 226 104 232",
-        foldLine: "M138 247 Q132 253 136 258",
-        hand: { x: 95, y: 213, kind: "peace", rot: -16 },
+        skin: "M154 228 C138 234 118 230 104 214 L96 204 C91 207 89 213 93 217 L106 232 C122 246 142 246 156 239 Z",
+        long: "M156 225 C137 230 118 228 105 212 L97 202 C90 206 86 214 91 220 L106 238 C124 252 145 250 158 242 Z",
+        short: "M156 225 C140 227 128 232 124 241 C130 249 142 251 151 245 L158 240 Z",
+        cuff: "M96 205 Q92 213 96 219",
+        hand: { x: 90, y: 201, kind: "peace", rot: -15 },
         fg: true
       },
       rArm: {
-        skin: "M228 238 C240 250 247 272 245 298 L234 297 C235 275 230 258 224 248 Z",
-        longSlv: "M226 234 C244 246 254 270 250 300 L232 299 C234 276 230 258 223 248 Z",
-        shortSlv: "M226 234 C240 240 248 252 247 262 C239 266 230 263 226 256 Z",
-        warmer: "M234 266 L248 265 L249 298 L233 298 Z",
-        cuffLine: "M233 295 Q241 298 249 295",
-        foldLine: "M235 266 Q242 269 246 265",
-        hand: { x: 240, y: 304, kind: "relax", rot: 8 },
+        skin: "M206 228 C217 239 222 258 220 280 L211 279 C212 260 208 245 203 237 Z",
+        long: "M204 225 C220 236 228 258 224 282 L209 281 C211 261 207 245 202 237 Z",
+        short: "M204 225 C217 231 224 242 222 251 C215 254 207 251 204 244 Z",
+        cuff: "M210 278 Q217 281 223 278",
+        hand: { x: 216, y: 286, kind: "relax", rot: 6 },
         fg: false
       }
     },
     hip: {
-      headTilt: -2.4,
-      lLegShift: -1,
-      rLegShift: 2,
+      headTilt: -2,
+      lx: 162, rx: 198,
       lArm: {
-        skin: "M172 238 C154 248 140 266 144 282 C148 292 158 296 168 295 L168 285 C160 285 155 282 154 276 C153 266 162 254 176 248 Z",
-        longSlv: "M174 234 C150 244 134 265 140 284 C144 296 156 300 168 298 L168 282 C160 282 157 278 158 272 C159 264 166 255 176 250 Z",
-        shortSlv: "M174 234 C158 238 148 249 149 260 C158 264 168 262 175 253 Z",
-        warmer: "M143 268 C140 280 146 293 166 296 L167 283 C156 282 153 277 155 268 Z",
-        cuffLine: "M165 283 Q168 291 165 297",
-        foldLine: "M143 274 Q151 273 155 278",
-        hand: { x: 171, y: 291, kind: "fist", rot: 0 },
+        skin: "M154 228 C138 237 128 252 132 266 C136 275 145 278 154 277 L154 268 C147 268 143 265 142 260 C141 252 148 242 158 237 Z",
+        long: "M156 225 C135 234 122 252 128 269 C132 279 143 282 154 280 L154 266 C147 266 144 262 145 257 C146 250 151 243 159 239 Z",
+        short: "M156 225 C141 229 133 239 134 249 C142 252 151 250 157 242 Z",
+        cuff: "M151 267 Q154 274 151 279",
+        hand: { x: 156, y: 274, kind: "fist", rot: 0 },
         fg: false
       },
       rArm: {
-        skin: "M228 238 C240 250 246 272 243 298 L233 297 C234 275 230 258 224 248 Z",
-        longSlv: "M226 234 C244 246 252 270 248 300 L231 299 C233 276 229 258 223 248 Z",
-        shortSlv: "M226 234 C240 240 247 252 246 262 C238 266 230 263 226 256 Z",
-        warmer: "M234 266 L247 265 L247 298 L232 298 Z",
-        cuffLine: "M232 295 Q240 298 247 295",
-        foldLine: "M234 266 Q241 269 245 265",
-        hand: { x: 239, y: 304, kind: "relax", rot: 6 },
+        skin: "M206 228 C217 239 222 258 220 280 L211 279 C212 260 208 245 203 237 Z",
+        long: "M204 225 C220 236 228 258 224 282 L209 281 C211 261 207 245 202 237 Z",
+        short: "M204 225 C217 231 224 242 222 251 C215 254 207 251 204 244 Z",
+        cuff: "M210 278 Q217 281 223 278",
+        hand: { x: 216, y: 286, kind: "relax", rot: 6 },
         fg: false
       }
     },
     wave: {
-      headTilt: -3.5,
-      lLegShift: -3,
-      rLegShift: 4,
+      headTilt: -3,
+      lx: 161, rx: 199,
       lArm: {
-        skin: "M172 237 C152 242 128 236 110 218 L98 202 C93 205 90 211 94 216 L108 235 C128 253 154 256 175 248 Z",
-        longSlv: "M174 234 C150 238 128 234 111 216 L101 201 C94 205 89 213 94 219 L110 241 C132 259 156 260 176 250 Z",
-        shortSlv: "M174 234 C158 234 144 238 138 248 C144 257 156 260 166 255 L176 249 Z",
-        warmer: "M128 235 L103 204 C97 208 93 214 97 220 L120 246 Z",
-        cuffLine: "M101 204 Q96 213 100 219",
-        foldLine: "M134 240 Q129 247 134 252",
-        hand: { x: 92, y: 199, kind: "wave", rot: -22 },
+        skin: "M154 228 C136 232 116 224 102 206 L94 195 C89 198 87 204 91 209 L104 226 C120 241 140 244 156 238 Z",
+        long: "M156 225 C135 228 116 222 103 204 L95 193 C88 197 84 205 89 211 L104 231 C122 246 142 248 158 240 Z",
+        short: "M156 225 C140 226 128 231 124 240 C130 248 142 250 151 244 L158 239 Z",
+        cuff: "M94 196 Q90 204 94 210",
+        hand: { x: 88, y: 191, kind: "wave", rot: -20 },
         fg: true
       },
       rArm: {
-        skin: "M228 238 C246 248 260 266 256 282 C252 292 242 296 232 295 L232 285 C240 285 245 282 246 276 C247 266 238 254 224 248 Z",
-        longSlv: "M226 234 C250 244 266 265 260 284 C256 296 244 300 232 298 L232 282 C240 282 243 278 242 272 C241 264 234 255 224 250 Z",
-        shortSlv: "M226 234 C242 238 252 249 251 260 C242 264 232 262 225 253 Z",
-        warmer: "M257 268 C260 280 254 293 234 296 L233 283 C244 282 247 277 245 268 Z",
-        cuffLine: "M235 283 Q232 291 235 297",
-        foldLine: "M257 274 Q249 273 245 278",
-        hand: { x: 229, y: 291, kind: "fist", rot: 0 },
+        skin: "M206 228 C222 237 232 252 228 266 C224 275 215 278 206 277 L206 268 C213 268 217 265 218 260 C219 252 212 242 202 237 Z",
+        long: "M204 225 C225 234 238 252 232 269 C228 279 217 282 206 280 L206 266 C213 266 216 262 215 257 C214 250 209 243 201 239 Z",
+        short: "M204 225 C219 229 227 239 226 249 C218 252 209 250 203 242 Z",
+        cuff: "M209 267 Q206 274 209 279",
+        hand: { x: 204, y: 274, kind: "fist", rot: 0 },
         fg: false
       }
     },
     sweet: {
-      headTilt: 3.6,
-      lLegShift: 3,
-      rLegShift: -3,
+      headTilt: 3,
+      lx: 164, rx: 196,
       lArm: {
-        skin: "M172 238 C156 252 152 274 166 289 L184 295 L186 285 L172 279 C165 270 167 256 177 248 Z",
-        longSlv: "M174 234 C152 248 147 274 164 293 L184 299 L186 283 L173 277 C169 269 170 258 178 250 Z",
-        shortSlv: "M174 234 C159 240 152 251 153 261 C161 265 170 262 176 254 Z",
-        warmer: "M156 268 C154 280 162 292 183 297 L185 284 C172 280 168 274 168 267 Z",
-        cuffLine: "M181 284 Q185 291 182 298",
-        foldLine: "M156 274 Q164 273 168 278",
-        hand: { x: 189, y: 292, kind: "fist", rot: 0 },
+        skin: "M154 228 C140 241 138 261 151 273 L166 278 L168 269 L156 264 C150 256 151 244 159 237 Z",
+        long: "M156 225 C137 238 134 261 149 277 L166 282 L168 267 L157 262 C153 255 154 246 160 239 Z",
+        short: "M156 225 C142 230 137 240 138 249 C145 253 153 250 158 242 Z",
+        cuff: "M163 268 Q167 274 164 281",
+        hand: { x: 171, y: 275, kind: "fist", rot: 0 },
         fg: true
       },
       rArm: {
-        skin: "M228 238 C244 252 248 274 234 289 L216 295 L214 285 L228 279 C235 270 233 256 223 248 Z",
-        longSlv: "M226 234 C248 248 253 274 236 293 L216 299 L214 283 L227 277 C231 269 230 258 222 250 Z",
-        shortSlv: "M226 234 C241 240 248 251 247 261 C239 265 230 262 224 254 Z",
-        warmer: "M244 268 C246 280 238 292 217 297 L215 284 C228 280 232 274 232 267 Z",
-        cuffLine: "M219 284 Q215 291 218 298",
-        foldLine: "M244 274 Q236 273 232 278",
-        hand: { x: 211, y: 292, kind: "fist", rot: 0 },
+        skin: "M206 228 C220 241 222 261 209 273 L194 278 L192 269 L204 264 C210 256 209 244 201 237 Z",
+        long: "M204 225 C223 238 226 261 211 277 L194 282 L192 267 L203 262 C207 255 206 246 200 239 Z",
+        short: "M204 225 C218 230 223 240 222 249 C215 253 207 250 202 242 Z",
+        cuff: "M197 268 Q193 274 196 281",
+        hand: { x: 189, y: 275, kind: "fist", rot: 0 },
         fg: true
       }
     },
-    runway: {
-      headTilt: -4.2,
-      lLegShift: -5,
-      rLegShift: 7,
+    point: {
+      headTilt: -3.2,
+      lx: 159, rx: 202,
       lArm: {
-        skin: "M172 238 C154 248 140 266 144 282 C148 292 158 296 168 295 L168 285 C160 285 155 282 154 276 C153 266 162 254 176 248 Z",
-        longSlv: "M174 234 C150 244 134 265 140 284 C144 296 156 300 168 298 L168 282 C160 282 157 278 158 272 C159 264 166 255 176 250 Z",
-        shortSlv: "M174 234 C158 238 148 249 149 260 C158 264 168 262 175 253 Z",
-        warmer: "M143 268 C140 280 146 293 166 296 L167 283 C156 282 153 277 155 268 Z",
-        cuffLine: "M165 283 Q168 291 165 297",
-        foldLine: "M143 274 Q151 273 155 278",
-        hand: { x: 171, y: 291, kind: "fist", rot: 0 },
+        skin: "M154 228 C138 237 128 252 132 266 C136 275 145 278 154 277 L154 268 C147 268 143 265 142 260 C141 252 148 242 158 237 Z",
+        long: "M156 225 C135 234 122 252 128 269 C132 279 143 282 154 280 L154 266 C147 266 144 262 145 257 C146 250 151 243 159 239 Z",
+        short: "M156 225 C141 229 133 239 134 249 C142 252 151 250 157 242 Z",
+        cuff: "M151 267 Q154 274 151 279",
+        hand: { x: 156, y: 274, kind: "fist", rot: 0 },
         fg: false
       },
       rArm: {
-        skin: "M228 237 C248 243 270 238 290 222 L298 216 C302 220 302 225 298 229 L282 243 C262 255 242 254 225 248 Z",
-        longSlv: "M226 234 C248 238 270 234 289 218 L298 214 C303 219 304 226 299 231 L282 248 C260 262 240 258 224 250 Z",
-        shortSlv: "M226 234 C242 234 256 239 261 249 C254 257 242 260 233 255 L224 249 Z",
-        warmer: "M264 239 L295 216 C300 220 301 226 296 231 L272 250 Z",
-        cuffLine: "M291 217 Q297 224 294 231",
-        foldLine: "M262 244 Q267 251 263 255",
-        hand: { x: 302, y: 217, kind: "point", rot: 14 },
+        skin: "M206 228 C224 233 244 227 262 213 L269 208 C273 211 273 216 269 220 L254 232 C236 243 218 243 203 237 Z",
+        long: "M204 225 C224 229 244 224 261 209 L269 205 C274 210 274 217 269 222 L254 237 C234 249 216 247 202 239 Z",
+        short: "M204 225 C219 226 231 231 235 240 C228 248 217 250 209 244 L202 239 Z",
+        cuff: "M263 208 Q268 215 266 221",
+        hand: { x: 273, y: 208, kind: "point", rot: 12 },
         fg: true
       }
     }
   };
 
-  /* ========================================================================
-     FINE ILLUSTRATED LAYER RENDERERS
-     ======================================================================== */
   function renderHand(hand, fill) {
     const { x, y, kind, rot = 0 } = hand;
     if (kind === "peace") {
-      return `
-        <g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-5 3 C-8 -1 -7 -7 -4 -8 L-9 -19 C-10 -23 -5 -24 -3 -20 L1 -7 L5 -21 C7 -25 12 -23 11 -18 L6 -1 C9 2 8 9 3 11 C-2 13 -7 9 -5 3 Z"/>
-          <path d="M-3 3 Q1 0 5 4" fill="none" stroke="${INK}" stroke-width="1.4" opacity="0.72"/>
-          <path d="M13 -16 l1.8 3.6 3.6 1.8 -3.6 1.8 -1.8 3.6 -1.8 -3.6 -3.6 -1.8 3.6 -1.8z" fill="#FFFFFF" stroke="${INK_SOFT}" stroke-width="1.1"/>
-        </g>`;
+      return `<g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-4 3 C-7 -1 -6 -6 -3 -7 L-7 -17 C-8 -20 -4 -21 -2 -18 L1 -6 L5 -19 C7 -22 11 -20 10 -16 L5 -1 C8 2 7 8 2 10 C-2 11 -6 8 -4 3 Z"/>
+      </g>`;
     }
     if (kind === "wave") {
-      return `
-        <g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-7 4 C-10 -3 -10 -12 -6 -13 C-3 -13 -3 -7 -2 -6 C-2 -14 2 -16 4 -14 C6 -12 5 -6 5 -5 C7 -12 11 -12 11 -8 C11 -2 9 6 5 10 C0 13 -5 10 -7 4 Z"/>
-          <path d="M-16 -10 Q-20 -16 -15 -22 M-22 -4 Q-25 -10 -21 -15" fill="none" stroke="${INK_SOFT}" stroke-width="1.6" opacity="0.75"/>
-        </g>`;
+      return `<g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-6 4 C-9 -3 -9 -11 -5 -12 C-2 -12 -2 -6 -1 -5 C-1 -12 2 -14 4 -12 C6 -10 4 -5 5 -4 C7 -10 10 -10 10 -7 C10 -1 8 5 4 9 C0 11 -4 9 -6 4 Z"/>
+      </g>`;
     }
     if (kind === "point") {
-      return `
-        <g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M-6 4 C-8 -1 -4 -6 1 -5 L15 -11 C19 -13 21 -8 17 -5 L5 2 C6 7 2 11 -3 9 C-6 8 -7 6 -6 4 Z"/>
-          <path d="M22 -14 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#FFFFFF" stroke="${INK_SOFT}" stroke-width="1.1"/>
-        </g>`;
-    }
-    return `
-      <g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round">
-        <path d="M-7 -2 C-8 -6 -3 -9 2 -8 C7 -7 9 -2 8 3 C7 8 1 9 -4 8 C-8 6 -9 2 -7 -2 Z"/>
+      return `<g transform="translate(${x} ${y}) rotate(${rot})" fill="${fill}" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-5 4 C-7 -1 -3 -5 1 -4 L13 -10 C17 -11 19 -7 15 -4 L4 2 C5 6 2 10 -2 8 C-5 7 -6 5 -5 4 Z"/>
       </g>`;
+    }
+    return `<ellipse cx="${x}" cy="${y}" rx="7.2" ry="6.6" fill="${fill}" stroke="${INK}" stroke-width="2"/>`;
   }
 
-  function renderSculptedArm(arm, style, isDarkGlove) {
+  function renderArm(arm, style, isDarkGlove) {
     const handFill = isDarkGlove ? "url(#charcoalGrad)" : "url(#skinGrad)";
-    let body = "";
-    if (style.kind === "long") {
-      body = `
-        <path d="${arm.longSlv}" fill="${style.fill}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="${arm.foldLine}" fill="none" stroke="${style.foldColor}" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
-        <path d="${arm.cuffLine}" fill="none" stroke="${style.cuffColor}" stroke-width="2.2" stroke-linecap="round"/>
-      `;
-    } else {
-      body = `
-        <path d="${arm.skin}" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
-        ${style.warmerFill ? `<path d="${arm.warmer}" fill="${style.warmerFill}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` : ""}
-        <path d="${arm.shortSlv}" fill="${style.fill}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-      `;
-    }
+    const body = style.kind === "long"
+      ? `<path d="${arm.long}" fill="${style.fill}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>
+         <path d="${arm.cuff}" fill="none" stroke="${style.cuffColor}" stroke-width="1.9" stroke-linecap="round"/>`
+      : `<path d="${arm.skin}" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+         <path d="${arm.short}" fill="${style.fill}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round"/>`;
     return `<g>${body}${arm.fg ? "" : renderHand(arm.hand, handFill)}</g>`;
   }
 
-  /* ========================================================================
-     HAIR BACK — Feathered multi-lock #DEF3F8 ice-mint chibi hair
-     ======================================================================== */
   function renderHairBack(hairId) {
     if (hairId === "sleekBob") {
-      return `
-        <g id="hair-back" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M120 146 C116 86 150 56 200 56 C250 56 284 86 280 146 L286 226 C281 238 264 242 250 236 L240 242 L160 242 L150 236 C136 242 119 238 114 226 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-          <path d="M132 198 L268 198 L274 235 L126 235 Z" fill="url(#hairShadeGrad)" opacity="0.75"/>
-          <path d="M134 188 L128 232 M266 188 L272 232 M154 206 L150 238 M246 206 L250 238" fill="none" stroke="#8EBED0" stroke-width="1.3"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M100 144 C96 80 132 46 180 46 C228 46 264 80 260 144 L265 224 C260 235 244 238 230 233 L130 233 C116 238 100 235 95 224 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M114 196 L246 196 L252 232 L108 232 Z" fill="url(#hairShadeGrad)" opacity="0.72"/>
+      </g>`;
     }
     if (hairId === "highPony") {
-      return `
-        <g id="hair-back" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Cascading feathered high ponytail -->
-          <path d="M214 66 C264 52 308 98 302 184 C299 224 287 264 270 286 C264 268 268 242 263 212 C259 232 253 254 244 268 C245 232 250 186 242 146 C235 118 225 98 210 88 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-          <path d="M258 92 C282 128 288 188 274 264 M276 116 C293 152 294 204 284 252" fill="none" stroke="#90C0D1" stroke-width="1.35"/>
-          <!-- Fluffy pastel pink silk scrunchie -->
-          <path d="M204 68 C210 56 226 58 230 70 C232 78 220 84 210 80 C203 78 201 73 204 68 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2"/>
-          <path d="M126 144 C122 90 152 58 200 58 C248 58 278 90 274 144 L269 218 L131 218 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M196 58 C246 44 290 92 282 178 C279 218 266 254 248 274 C244 256 248 232 243 204 C239 224 233 242 224 256 C226 220 230 176 222 138 C215 110 205 90 192 80 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <ellipse cx="198" cy="61" rx="13" ry="8" transform="rotate(24 198 61)" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M106 140 C102 82 134 48 180 48 C226 48 258 82 254 140 L248 214 L112 214 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+      </g>`;
     }
     if (hairId === "twinTails") {
-      return `
-        <g id="hair-back" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Left feathered twin tail -->
-          <path d="M124 104 C88 110 70 162 76 238 C79 272 90 298 106 310 C107 288 112 266 116 242 C119 258 122 276 128 288 C130 250 128 188 138 124 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-          <path d="M96 144 Q84 208 98 292 M110 156 Q104 214 114 268" fill="none" stroke="#8EBED0" stroke-width="1.3"/>
-          <!-- Right feathered twin tail -->
-          <path d="M276 104 C312 110 330 162 324 238 C321 272 310 298 294 310 C293 288 288 266 284 242 C281 258 278 276 272 288 C270 250 272 188 262 124 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-          <path d="M304 144 Q316 208 302 292 M290 156 Q296 214 286 268" fill="none" stroke="#8EBED0" stroke-width="1.3"/>
-          <!-- Cute silk bow ties -->
-          <g stroke="${INK}" stroke-width="1.9" fill="url(#pinkClothGrad)">
-            <path d="M122 103 L105 95 L109 113 Z M122 103 L133 93 L135 109 Z"/>
-            <path d="M278 103 L295 95 L291 113 Z M278 103 L267 93 L265 109 Z"/>
-          </g>
-          <path d="M126 144 C122 88 152 58 200 58 C248 58 278 88 274 144 L268 220 L132 220 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M106 98 C72 106 58 158 64 230 C67 262 78 286 92 296 C94 276 98 254 102 232 C106 248 109 264 114 276 C116 240 114 180 122 118 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M254 98 C288 106 302 158 296 230 C293 262 282 286 268 296 C266 276 262 254 258 232 C254 248 251 264 246 276 C244 240 246 180 238 118 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <g stroke="${INK}" stroke-width="1.8" fill="url(#roseClothGrad)">
+          <path d="M104 97 L88 90 L92 106 Z M104 97 L114 88 L116 102 Z"/>
+          <path d="M256 97 L272 90 L268 106 Z M256 97 L246 88 L244 102 Z"/>
+        </g>
+        <path d="M106 140 C102 82 134 48 180 48 C226 48 258 82 254 140 L248 214 L112 214 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+      </g>`;
     }
     if (hairId === "softWaves") {
-      return `
-        <g id="hair-back" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M118 140 C114 84 148 56 200 56 C252 56 286 84 282 140 C296 172 284 202 296 238 C306 268 292 302 272 314 C256 322 246 308 236 314 C218 320 182 320 164 314 C154 308 144 322 128 314 C108 302 94 268 104 238 C116 202 104 172 118 140 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-          <path d="M132 228 L268 228 L278 308 L122 308 Z" fill="url(#hairShadeGrad)" opacity="0.65"/>
-          <path d="M120 186 Q136 226 120 264 Q134 288 128 308 M280 186 Q264 226 280 264 Q266 288 272 308 M148 242 Q158 274 146 304 M252 242 Q242 274 254 304" fill="none" stroke="#8EBED0" stroke-width="1.35"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M98 138 C94 78 130 46 180 46 C230 46 266 78 262 138 C276 170 264 198 276 232 C284 260 270 290 250 300 C235 308 226 294 216 300 C198 306 162 306 144 300 C134 294 125 308 110 300 C90 290 76 260 84 232 C96 198 84 170 98 138 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M114 220 L246 220 L256 294 L104 294 Z" fill="url(#hairShadeGrad)" opacity="0.62"/>
+        <path d="M102 184 Q116 222 102 258 Q114 278 108 294 M258 184 Q244 222 258 258 Q246 278 252 294" fill="none" stroke="#90C0D1" stroke-width="1.2"/>
+      </g>`;
     }
     const buns = hairId === "spaceBuns"
-      ? `<g stroke="${INK}" stroke-width="2.3" stroke-linejoin="round">
-           <circle cx="126" cy="84" r="25" fill="url(#hairIceGrad)"/>
-           <path d="M112 74 Q126 65 140 76" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
-           <path d="M118 96 Q128 101 138 94" fill="none" stroke="#90C0D1" stroke-width="1.3"/>
-           <circle cx="274" cy="84" r="25" fill="url(#hairIceGrad)"/>
-           <path d="M260 76 Q274 65 288 74" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.88"/>
-           <path d="M262 94 Q272 101 282 96" fill="none" stroke="#90C0D1" stroke-width="1.3"/>
-           <path d="M132 106 Q120 120 116 138 M268 106 Q280 120 284 138" fill="none" stroke="#FF8AC6" stroke-width="3.2" stroke-linecap="round"/>
+      ? `<g stroke="${INK}" stroke-width="2.1">
+           <circle cx="106" cy="76" r="23" fill="url(#hairIceGrad)"/>
+           <path d="M94 67 Q106 59 118 68" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/>
+           <circle cx="254" cy="76" r="23" fill="url(#hairIceGrad)"/>
+           <path d="M242 68 Q254 59 266 67" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.88"/>
          </g>`
       : "";
-    // Signature straight ice-mint long back hair with multi-lock tapered tips & delicate inner shading
-    return `
-      ${buns}
-      <g id="hair-back" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M118 144 C114 86 149 56 200 56 C251 56 286 86 282 144 L293 286 C291 299 280 308 269 301 C264 312 252 311 245 300 L236 306 L164 306 L155 300 C148 311 136 312 131 301 C120 308 109 299 107 286 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-        <path d="M130 226 L270 226 L280 302 L120 302 Z" fill="url(#hairShadeGrad)" opacity="0.72"/>
-        <path d="M128 192 L120 296 M272 192 L280 296 M142 238 L138 300 M258 238 L262 300 M158 256 L156 302 M242 256 L244 302" fill="none" stroke="#8EBED0" stroke-width="1.3" opacity="0.82"/>
-      </g>`;
+    return `${buns}<g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M98 142 C94 78 130 46 180 46 C230 46 266 78 262 142 L272 276 C270 288 259 295 248 289 C243 298 232 298 225 288 L135 288 C128 298 117 298 112 289 C101 295 90 288 88 276 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+      <path d="M112 216 L248 216 L258 288 L102 288 Z" fill="url(#hairShadeGrad)" opacity="0.68"/>
+      <path d="M109 186 L102 282 M251 186 L258 282 M124 234 L120 286 M236 234 L240 286" fill="none" stroke="#92C1D2" stroke-width="1.2" opacity="0.78"/>
+    </g>`;
   }
 
-  function renderLegsAndTorsoBase(rig) {
-    const lx = 179 + rig.lLegShift;
-    const rx = 221 + rig.rLegShift;
-    return `
-      <g id="body-skin" stroke-linejoin="round" stroke-linecap="round">
-        <!-- Sculpted dainty chibi legs with soft inner contour -->
-        <path d="M174 304 C172 340 ${lx - 13} 388 ${lx - 11} 428 L${lx + 11} 428 C${lx + 13} 388 194 342 195 308 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.2"/>
-        <path d="M226 304 C228 340 ${rx + 13} 388 ${rx + 11} 428 L${rx - 11} 428 C${rx - 13} 388 206 342 205 308 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.2"/>
-        <!-- Soft warm inner-thigh & kneecap blush -->
-        <ellipse cx="${lx}" cy="368" rx="6" ry="3.2" fill="url(#blushGrad)" opacity="0.72"/>
-        <ellipse cx="${rx}" cy="368" rx="6" ry="3.2" fill="url(#blushGrad)" opacity="0.72"/>
-        <!-- Petite dainty torso -->
-        <path d="M173 233 L227 233 C226 258 224 278 225 294 C226 304 228 310 226 316 L174 316 C172 310 174 304 175 294 C176 278 174 258 173 233 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.2"/>
-        <!-- Delicate clavicle hint -->
-        <path d="M188 242 Q195 245 198 243 M212 242 Q205 245 202 243" fill="none" stroke="#E4B3AB" stroke-width="1.2" opacity="0.8"/>
-        <!-- Slim neck + soft chin ambient cast shadow -->
-        <rect x="191.5" y="208" width="17" height="27" rx="7" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.2"/>
-        <path d="M192.5 215 Q200 224 207.5 215 L207.5 222 Q200 229 192.5 222 Z" fill="#EBB4AB" opacity="0.62"/>
-      </g>`;
+  function renderBody(rig) {
+    const { lx, rx } = rig;
+    return `<g stroke-linejoin="round" stroke-linecap="round">
+      <!-- Cute compact chibi legs -->
+      <path d="M158 288 C156 320 ${lx - 11} 352 ${lx - 10} 378 L${lx + 10} 378 C${lx + 11} 352 175 322 176 292 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2"/>
+      <path d="M202 288 C204 320 ${rx + 11} 352 ${rx + 10} 378 L${rx - 10} 378 C${rx - 11} 352 185 322 184 292 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2"/>
+      <!-- Compact torso & tiny tucked neck -->
+      <path d="M156 226 L204 226 C203 248 202 268 203 284 L203 295 L157 295 L157 284 C158 268 157 248 156 226 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2"/>
+      <rect x="172" y="210" width="16" height="19" rx="6" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2"/>
+      <path d="M173 215 Q180 222 187 215 L187 221 Q180 226 173 221 Z" fill="#EBB6AD" opacity="0.58"/>
+    </g>`;
   }
 
-  /* ========================================================================
-     SHOES — Detailed sculpted platform soles, sheen, laces, buckles & knit!
-     ======================================================================== */
   function renderShoes(shoesId, rig) {
-    const lx = 179 + rig.lLegShift;
-    const rx = 221 + rig.rLegShift;
+    const { lx, rx } = rig;
     if (shoesId === "legWarmers") {
-      return `
-        <g id="shoes-layer" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Slouchy ribbed knit Y2K leg warmers with folded volume & shadow -->
-          <path d="M${lx - 14} 372 Q${lx - 21} 396 ${lx - 23} 418 Q${lx - 25} 428 ${lx - 20} 435 L${lx + 19} 435 Q${lx + 21} 426 ${lx + 19} 416 Q${lx + 17} 396 ${lx + 13} 372 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${lx - 18} 392 Q${lx - 1} 399 ${lx + 16} 391 M${lx - 21} 411 Q${lx - 1} 418 ${lx + 18} 410 M${lx - 21} 425 Q${lx - 1} 431 ${lx + 19} 424" fill="none" stroke="#C8BDD4" stroke-width="1.35"/>
-          <path d="M${rx - 13} 372 Q${rx - 17} 396 ${rx - 19} 416 Q${rx - 21} 426 ${rx - 19} 435 L${rx + 20} 435 Q${rx + 25} 428 ${rx + 23} 418 Q${rx + 21} 396 ${rx + 14} 372 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${rx - 16} 391 Q${rx + 1} 399 ${rx + 18} 392 M${rx - 18} 410 Q${rx + 1} 418 ${rx + 21} 411 M${rx - 19} 424 Q${rx + 1} 431 ${rx + 21} 425" fill="none" stroke="#C8BDD4" stroke-width="1.35"/>
-          <!-- Glossy platform Mary Janes with pink strap & silver buckle -->
-          <path d="M${lx - 19} 434 L${lx + 17} 434 L${lx + 19} 454 C${lx + 19} 464 ${lx + 7} 468 ${lx - 4} 468 C${lx - 18} 468 ${lx - 25} 462 ${lx - 23} 450 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${rx - 17} 434 L${rx + 19} 434 L${rx + 23} 450 C${rx + 25} 462 ${rx + 18} 468 ${rx + 4} 468 C${rx - 7} 468 ${rx - 19} 464 ${rx - 19} 454 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${lx - 17} 441 Q${lx - 1} 445 ${lx + 15} 441 M${rx - 15} 441 Q${rx + 1} 445 ${rx + 17} 441" fill="none" stroke="#FF9BCE" stroke-width="3.2"/>
-          <circle cx="${lx - 13}" cy="441" r="2.2" fill="#FFFFFF" stroke="${INK}" stroke-width="1"/>
-          <circle cx="${rx + 13}" cy="441" r="2.2" fill="#FFFFFF" stroke="${INK}" stroke-width="1"/>
-          <path d="M${lx - 22} 458 L${lx + 18} 458 M${rx - 18} 458 L${rx + 22} 458" stroke="#62779C" stroke-width="1.8"/>
-          <ellipse cx="${lx - 10}" cy="451" rx="6" ry="2.2" fill="#FFFFFF" opacity="0.32"/>
-          <ellipse cx="${rx + 10}" cy="451" rx="6" ry="2.2" fill="#FFFFFF" opacity="0.32"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M${lx - 12} 336 Q${lx - 19} 360 ${lx - 19} 382 L${lx + 16} 382 Q${lx + 16} 360 ${lx + 12} 336 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${lx - 16} 354 Q${lx - 1} 360 ${lx + 14} 353 M${lx - 18} 370 Q${lx - 1} 375 ${lx + 15} 369" fill="none" stroke="#CEC4D6" stroke-width="1.2"/>
+        <path d="M${rx - 12} 336 Q${rx - 16} 360 ${rx - 16} 382 L${rx + 19} 382 Q${rx + 19} 360 ${rx + 12} 336 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${rx - 14} 353 Q${rx + 1} 360 ${rx + 16} 354 M${rx - 15} 369 Q${rx + 1} 375 ${rx + 18} 370" fill="none" stroke="#CEC4D6" stroke-width="1.2"/>
+        <path d="M${lx - 16} 381 L${lx + 15} 381 L${lx + 17} 398 C${lx + 17} 406 ${lx + 6} 409 ${lx - 4} 409 C${lx - 16} 409 ${lx - 22} 404 ${lx - 20} 394 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${rx - 15} 381 L${rx + 16} 381 L${rx + 20} 394 C${rx + 22} 404 ${rx + 16} 409 ${rx + 4} 409 C${rx - 6} 409 ${rx - 17} 406 ${rx - 17} 398 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${lx - 15} 388 Q${lx} 391 ${lx + 13} 388 M${rx - 13} 388 Q${rx} 391 ${rx + 15} 388" fill="none" stroke="#F0B0CC" stroke-width="2.6"/>
+      </g>`;
     }
     if (shoesId === "pinkKicks") {
-      return `
-        <g id="shoes-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M${lx - 12} 396 L${lx + 12} 396 L${lx + 13} 422 L${lx - 13} 422 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M${rx - 12} 396 L${rx + 12} 396 L${rx + 13} 422 L${rx - 13} 422 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M${lx - 12} 404 L${lx + 12} 404 M${rx - 12} 404 L${rx + 12} 404" stroke="#FFB4DA" stroke-width="2"/>
-          <path d="M${lx - 15} 418 L${lx + 15} 418 L${lx + 19} 452 C${lx + 19} 463 ${lx + 6} 468 ${lx - 5} 468 C${lx - 20} 468 ${lx - 26} 460 ${lx - 23} 446 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${rx - 15} 418 L${rx + 15} 418 L${rx + 23} 446 C${rx + 26} 460 ${rx + 20} 468 ${rx + 5} 468 C${rx - 6} 468 ${rx - 19} 463 ${rx - 19} 452 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${lx - 23} 453 Q${lx - 2} 456 ${lx + 18} 453 L${lx + 17} 466 Q${lx - 3} 469 ${lx - 20} 465 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M${rx - 18} 453 Q${rx + 2} 456 ${rx + 23} 453 L${rx + 20} 465 Q${rx + 3} 469 ${rx - 17} 466 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M${lx - 8} 433 L${lx + 7} 433 M${lx - 9} 440 L${lx + 8} 440 M${lx - 10} 447 L${lx + 8} 447 M${rx - 7} 433 L${rx + 8} 433 M${rx - 8} 440 L${rx + 9} 440 M${rx - 8} 447 L${rx + 10} 447" stroke="#FFFFFF" stroke-width="2.2"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <rect x="${lx - 11}" y="352" width="22" height="22" rx="3" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <rect x="${rx - 11}" y="352" width="22" height="22" rx="3" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M${lx - 13} 370 L${lx + 13} 370 L${lx + 16} 396 C${lx + 16} 405 ${lx + 5} 409 ${lx - 5} 409 C${lx - 18} 409 ${lx - 23} 402 ${lx - 20} 391 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${rx - 13} 370 L${rx + 13} 370 L${rx + 20} 391 C${rx + 23} 402 ${rx + 18} 409 ${rx + 5} 409 C${rx - 5} 409 ${rx - 16} 405 ${rx - 16} 396 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${lx - 20} 397 Q${lx - 2} 400 ${lx + 16} 397 L${lx + 15} 407 Q${lx - 3} 410 ${lx - 18} 407 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.8"/>
+        <path d="M${rx - 16} 397 Q${rx + 2} 400 ${rx + 20} 397 L${rx + 18} 407 Q${rx + 3} 410 ${rx - 15} 407 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.8"/>
+      </g>`;
     }
     if (shoesId === "balletFlats") {
-      return `
-        <g id="shoes-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M${lx - 11} 390 L${lx + 11} 406 M${lx + 11} 390 L${lx - 11} 406 M${lx - 11} 408 L${lx + 11} 424 M${lx + 11} 408 L${lx - 11} 424" stroke="#FF82C2" stroke-width="2.2"/>
-          <path d="M${rx - 11} 390 L${rx + 11} 406 M${rx + 11} 390 L${rx - 11} 406 M${rx - 11} 408 L${rx + 11} 424 M${rx + 11} 408 L${rx - 11} 424" stroke="#FF82C2" stroke-width="2.2"/>
-          <path d="M${lx - 14} 434 Q${lx} 446 ${lx + 14} 434 L${lx + 17} 456 C${lx + 17} 465 ${lx + 5} 468 ${lx - 4} 468 C${lx - 17} 468 ${lx - 22} 461 ${lx - 20} 450 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.1"/>
-          <path d="M${rx - 14} 434 Q${rx} 446 ${rx + 14} 434 L${rx + 20} 450 C${rx + 22} 461 ${rx + 17} 468 ${rx + 4} 468 C${rx - 5} 468 ${rx - 17} 465 ${rx - 17} 456 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.1"/>
-          <path d="M${lx - 2} 445 L${lx - 8} 441 L${lx - 7} 449 Z M${lx - 2} 445 L${lx + 4} 441 L${lx + 3} 449 Z" fill="#FF60B0" stroke="${INK}" stroke-width="1.1"/>
-          <path d="M${rx + 2} 445 L${rx - 4} 441 L${rx - 3} 449 Z M${rx + 2} 445 L${rx + 8} 441 L${rx + 7} 449 Z" fill="#FF60B0" stroke="${INK}" stroke-width="1.1"/>
-          <ellipse cx="${lx - 9}" cy="457" rx="5" ry="2" fill="#FFFFFF" opacity="0.5"/>
-          <ellipse cx="${rx + 9}" cy="457" rx="5" ry="2" fill="#FFFFFF" opacity="0.5"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M${lx - 9} 352 L${lx + 9} 368 M${lx + 9} 352 L${lx - 9} 368 M${rx - 9} 352 L${rx + 9} 368 M${rx + 9} 352 L${rx - 9} 368" stroke="#E89EBC" stroke-width="2"/>
+        <path d="M${lx - 12} 381 Q${lx} 391 ${lx + 12} 381 L${lx + 14} 399 C${lx + 14} 407 ${lx + 4} 409 ${lx - 4} 409 C${lx - 15} 409 ${lx - 19} 403 ${lx - 17} 394 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${rx - 12} 381 Q${rx} 391 ${rx + 12} 381 L${rx + 17} 394 C${rx + 19} 403 ${rx + 15} 409 ${rx + 4} 409 C${rx - 4} 409 ${rx - 14} 407 ${rx - 14} 399 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+      </g>`;
     }
     if (shoesId === "furBoots") {
-      return `
-        <g id="shoes-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M${lx - 19} 394 Q${lx - 10} 386 ${lx} 392 Q${lx + 10} 386 ${lx + 17} 394 L${lx + 20} 452 C${lx + 20} 464 ${lx + 7} 468 ${lx - 5} 468 C${lx - 21} 468 ${lx - 26} 459 ${lx - 24} 445 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${rx - 17} 394 Q${rx - 10} 386 ${rx} 392 Q${rx + 10} 386 ${rx + 19} 394 L${rx + 24} 445 C${rx + 26} 459 ${rx + 21} 468 ${rx + 5} 468 C${rx - 7} 468 ${rx - 20} 464 ${rx - 20} 452 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M${lx - 22} 455 L${lx + 19} 455 M${rx - 19} 455 L${rx + 22} 455" stroke="#B6D2F7" stroke-width="3.2"/>
-          <path d="M${lx - 18} 409 Q${lx - 8} 415 ${lx} 409 Q${lx + 8} 415 ${lx + 16} 409 M${rx - 16} 409 Q${rx - 8} 415 ${rx} 409 Q${rx + 8} 415 ${rx + 18} 409" fill="none" stroke="#C0D8F5" stroke-width="1.8"/>
-        </g>`;
-    }
-    // Default: 4C chunky dark slate-navy platform combat boots with toe sheen & welt ridge
-    return `
-      <g id="shoes-layer" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M${lx - 15} 398 L${lx + 14} 398 L${lx + 18} 452 C${lx + 18} 463 ${lx + 6} 468 ${lx - 5} 468 C${lx - 20} 468 ${lx - 26} 460 ${lx - 23} 446 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-        <path d="M${rx - 14} 398 L${rx + 15} 398 L${rx + 23} 446 C${rx + 26} 460 ${rx + 20} 468 ${rx + 5} 468 C${rx - 6} 468 ${rx - 18} 463 ${rx - 18} 452 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-        <path d="M${lx - 22} 456 L${lx + 17} 456 M${rx - 17} 456 L${rx + 22} 456" stroke="#62779C" stroke-width="2"/>
-        <path d="M${lx - 7} 413 L${lx + 5} 413 M${lx - 7} 422 L${lx + 5} 422 M${lx - 7} 431 L${lx + 5} 431 M${rx - 5} 413 L${rx + 7} 413 M${rx - 5} 422 L${rx + 7} 422 M${rx - 5} 431 L${rx + 7} 431" stroke="#8097BC" stroke-width="1.5"/>
-        <ellipse cx="${lx - 10}" cy="447" rx="6.5" ry="2.4" fill="#FFFFFF" opacity="0.24"/>
-        <ellipse cx="${rx + 10}" cy="447" rx="6.5" ry="2.4" fill="#FFFFFF" opacity="0.24"/>
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M${lx - 16} 350 Q${lx} 343 ${lx + 15} 350 L${lx + 17} 396 C${lx + 17} 406 ${lx + 5} 409 ${lx - 5} 409 C${lx - 18} 409 ${lx - 23} 402 ${lx - 21} 391 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${rx - 15} 350 Q${rx} 343 ${rx + 16} 350 L${rx + 21} 391 C${rx + 23} 402 ${rx + 18} 409 ${rx + 5} 409 C${rx - 5} 409 ${rx - 17} 406 ${rx - 17} 396 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M${lx - 20} 398 L${lx + 16} 398 M${rx - 16} 398 L${rx + 20} 398" stroke="#C0D6F4" stroke-width="2.6"/>
       </g>`;
+    }
+    // 4C Chunky Dark Platform Boots
+    return `<g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M${lx - 13} 352 L${lx + 12} 352 L${lx + 15} 396 C${lx + 15} 406 ${lx + 5} 409 ${lx - 5} 409 C${lx - 18} 409 ${lx - 23} 402 ${lx - 20} 391 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2"/>
+      <path d="M${rx - 12} 352 L${rx + 13} 352 L${rx + 20} 391 C${rx + 23} 402 ${rx + 18} 409 ${rx + 5} 409 C${rx - 5} 409 ${rx - 15} 406 ${rx - 15} 396 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2"/>
+      <path d="M${lx - 19} 399 L${lx + 14} 399 M${rx - 14} 399 L${rx + 19} 399" stroke="#607394" stroke-width="1.8"/>
+      <ellipse cx="${lx - 9}" cy="392" rx="5.5" ry="2" fill="#FFFFFF" opacity="0.22"/>
+      <ellipse cx="${rx + 9}" cy="392" rx="5.5" ry="2" fill="#FFFFFF" opacity="0.22"/>
+    </g>`;
   }
 
-  /* ========================================================================
-     BOTTOMS — Sculpted pleats, lace scallops, denim folds & belt hardware!
-     ======================================================================== */
   function renderBottom(bottomId, rig) {
-    const lx = 179 + rig.lLegShift;
-    const rx = 221 + rig.rLegShift;
+    const { lx, rx } = rig;
     if (bottomId === "blackSkirt") {
-      return `
-        <g id="bottom-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M169 302 L231 302 L252 362 Q232 371 215 366 Q200 373 185 366 Q168 371 148 362 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <!-- Sculpted pleated valleys & specular faces -->
-          <path d="M180 312 L171 365 L178 367 L186 312 Z M200 312 L197 368 L203 368 L206 312 Z M220 312 L222 367 L229 365 L224 312 Z" fill="#1C2433" opacity="0.45"/>
-          <path d="M178 313 L169 364 M194 313 L192 367 M208 313 L210 367 M223 313 L232 364" stroke="#5A6D8E" stroke-width="1.3"/>
-          <!-- Crisp white Y2K studded leather belt + silver buckle -->
-          <rect x="169" y="299" width="62" height="10.5" rx="3.5" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <rect x="193" y="298" width="14" height="12.5" rx="2.8" fill="#FFD1E8" stroke="${INK}" stroke-width="1.8"/>
-          <circle cx="177" cy="304.2" r="1.6" fill="#95A8C7"/><circle cx="185" cy="304.2" r="1.6" fill="#95A8C7"/>
-          <circle cx="215" cy="304.2" r="1.6" fill="#95A8C7"/><circle cx="223" cy="304.2" r="1.6" fill="#95A8C7"/>
-          <!-- Dangling Y2K silver waist chain -->
-          <path d="M210 310 Q222 326 236 316" fill="none" stroke="#DCE8FA" stroke-width="2" stroke-dasharray="2 3"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M153 284 L207 284 L224 334 Q202 341 180 338 Q158 341 136 334 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M162 293 L154 335 M180 293 L180 338 M198 293 L206 335" stroke="#5A6C8B" stroke-width="1.3"/>
+        <rect x="153" y="282" width="54" height="9" rx="3" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <rect x="174" y="281" width="12" height="11" rx="2.5" fill="#F2CEDE" stroke="${INK}" stroke-width="1.6"/>
+      </g>`;
     }
     if (bottomId === "pinkPlaid") {
-      return `
-        <g id="bottom-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M169 302 L231 302 L254 364 Q234 373 216 368 Q200 375 184 368 Q166 373 146 364 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <!-- Tartan criss-cross weave + soft pleat shadow -->
-          <path d="M180 304 L169 366 M194 304 L190 369 M208 304 L211 369 M222 304 L233 366" stroke="#FFFFFF" stroke-width="2.4" opacity="0.82"/>
-          <path d="M163 324 L237 324 M156 344 L244 344 M151 358 L249 358" stroke="#FFFFFF" stroke-width="1.6" opacity="0.72"/>
-          <path d="M161 329 L239 329 M154 349 L246 349" stroke="#EB5AA3" stroke-width="2" opacity="0.42"/>
-          <path d="M177 311 L166 365 M199 311 L199 370 M221 311 L234 365" stroke="#D15896" stroke-width="1.3" opacity="0.65"/>
-          <rect x="169" y="299" width="62" height="10" rx="3.2" fill="#FF8AC4" stroke="${INK}" stroke-width="2"/>
-          <!-- Cute bow at waist -->
-          <path d="M200 305 L191 300 L193 309 Z M200 305 L209 300 L207 309 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.3"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M153 284 L207 284 L225 335 Q202 342 180 339 Q158 342 135 335 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M162 286 L152 336 M174 286 L171 338 M186 286 L189 338 M198 286 L208 336" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+        <path d="M148 304 L212 304 M142 320 L218 320" stroke="#FFFFFF" stroke-width="1.5" opacity="0.72"/>
+        <path d="M146 309 L214 309 M140 325 L220 325" stroke="#D582A6" stroke-width="1.6" opacity="0.45"/>
+        <rect x="153" y="282" width="54" height="8.5" rx="3" fill="#E9A8C3" stroke="${INK}" stroke-width="1.9"/>
+      </g>`;
     }
     if (bottomId === "creamCargo") {
-      return `
-        <g id="bottom-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M168 302 L232 302 Q249 358 ${rx + 25} 428 Q${rx + 4} 433 ${rx - 17} 427 L200 340 L${lx + 17} 427 Q${lx - 4} 433 ${lx - 25} 428 Q151 358 168 302 Z" fill="url(#creamCargoGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <!-- Side 3D cargo pockets with flaps & pastel ribbon ties -->
-          <path d="M${lx - 22} 348 L${lx - 4} 348 L${lx - 5} 376 L${lx - 23} 376 Z" fill="#EFE4D6" stroke="${INK}" stroke-width="1.8"/>
-          <path d="M${lx - 22} 355 L${lx - 4} 355" stroke="${INK}" stroke-width="1.5"/>
-          <path d="M${rx + 4} 348 L${rx + 22} 348 L${rx + 23} 376 L${rx + 5} 376 Z" fill="#EFE4D6" stroke="${INK}" stroke-width="1.8"/>
-          <path d="M${rx + 4} 355 L${rx + 22} 355" stroke="${INK}" stroke-width="1.5"/>
-          <path d="M190 308 Q200 321 210 308" fill="none" stroke="#FF8EC7" stroke-width="2.2"/>
-          <path d="M${lx - 18} 392 Q${lx - 2} 399 ${lx + 13} 390 M${rx - 13} 390 Q${rx + 2} 399 ${rx + 18} 392 M${lx - 21} 418 Q${lx - 3} 424 ${lx + 15} 418 M${rx - 15} 418 Q${rx + 3} 424 ${rx + 21} 418" fill="none" stroke="#C8B7A4" stroke-width="1.5"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M152 284 L208 284 Q223 328 ${rx + 21} 378 Q${rx + 3} 383 ${rx - 14} 377 L180 316 L${lx + 14} 377 Q${lx - 3} 383 ${lx - 21} 378 Q137 328 152 284 Z" fill="url(#oatGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <rect x="${lx - 19}" y="320" width="14" height="20" rx="3.5" fill="#EBE0D3" stroke="${INK}" stroke-width="1.6"/>
+        <rect x="${rx + 5}" y="320" width="14" height="20" rx="3.5" fill="#EBE0D3" stroke="${INK}" stroke-width="1.6"/>
+        <path d="M172 290 Q180 300 188 290" fill="none" stroke="#E5A2BE" stroke-width="2"/>
+      </g>`;
     }
     if (bottomId === "denimMini") {
-      return `
-        <g id="bottom-layer" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M169 302 L231 302 L243 358 Q200 366 157 358 Z" fill="url(#denimGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <rect x="169" y="299" width="62" height="10.5" rx="3" fill="#D8E8FC" stroke="${INK}" stroke-width="2"/>
-          <path d="M200 310 L200 360" stroke="#7A9BD0" stroke-width="1.5"/>
-          <path d="M160 352 Q200 359 240 352" fill="none" stroke="#7A9BD0" stroke-width="1.3" stroke-dasharray="3 3"/>
-          <path d="M174 316 Q180 329 191 327 M226 316 Q220 329 209 327" fill="none" stroke="#7A9BD0" stroke-width="1.4"/>
-          <circle cx="200" cy="304.2" r="2.2" fill="#FFFFFF" stroke="${INK}" stroke-width="1.2"/>
-          <path d="M224 333 l2.5 5 5.5 .8 -4 3.8 1 5.4 -5 -2.6 -5 2.6 1 -5.4 -4 -3.8 5.5 -.8z" fill="#FF92C8" stroke="${INK}" stroke-width="1.5"/>
-        </g>`;
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M153 284 L207 284 L217 330 Q180 337 143 330 Z" fill="url(#denimGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <rect x="153" y="282" width="54" height="9" rx="3" fill="#D8E8FC" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M180 291 L180 333 M146 324 Q180 330 214 324" fill="none" stroke="#7A9BD0" stroke-width="1.3" stroke-dasharray="3 3"/>
+      </g>`;
     }
     if (bottomId === "cakeSkirt") {
-      return `
-        <g id="bottom-layer" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Tier 3 bottom scalloped tulle -->
-          <path d="M164 334 L236 334 L256 364 Q244 374 232 366 Q220 375 208 367 Q200 375 192 367 Q180 375 168 366 Q156 374 144 364 Z" fill="#FFF8FC" stroke="${INK}" stroke-width="2.1"/>
-          <!-- Tier 2 middle scalloped tulle with pink ribbon trim -->
-          <path d="M166 318 L234 318 L249 344 Q236 353 224 345 Q212 354 200 346 Q188 354 176 345 Q164 353 151 344 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M155 340 Q176 349 200 341 Q224 349 245 340" fill="none" stroke="#FFB2D8" stroke-width="2.2"/>
-          <!-- Tier 1 top ruffle -->
-          <path d="M169 302 L231 302 L241 324 Q226 332 214 325 Q200 333 186 325 Q174 332 159 324 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <rect x="169" y="299" width="62" height="8.5" rx="3.5" fill="#FFD4EA" stroke="${INK}" stroke-width="1.9"/>
-          <circle cx="200" cy="303.5" r="3" fill="#FF74BA"/>
-        </g>`;
-    }
-    // Default: Exact 4C washed hazy-blue slouchy baggy jeans with real denim wash highlights, pockets & ankle pooling!
-    return `
-      <g id="bottom-layer" stroke-linejoin="round" stroke-linecap="round">
-        <rect x="171" y="294" width="58" height="10" rx="3" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-        <!-- Slouchy wide baggy Y2K jeans silhouette (asymmetric right-boot tuck & left loose drape!) -->
-        <path d="M167 302 L233 302 Q253 356 ${rx + 26} 404 Q${rx + 18} 416 ${rx - 15} 411 L200 342 L${lx + 21} 446 Q${lx - 4} 454 ${lx - 32} 442 Q144 368 167 302 Z" fill="url(#denimGrad)" stroke="${INK}" stroke-width="2.3"/>
-        <!-- Soft thigh wash highlight + inner leg shadow -->
-        <path d="M178 320 Q${lx - 11} 370 ${lx - 13} 430 M221 320 Q${rx + 10} 356 ${rx + 8} 396" fill="none" stroke="#F0F6FF" stroke-width="6" opacity="0.58"/>
-        <path d="M199 342 L${lx + 19} 444 L${lx + 11} 446 L195 344 Z" fill="#8BA8D4" opacity="0.34"/>
-        <!-- Waistband, pocket arcs, belt loops & organic pooling fold lines -->
-        <path d="M167 311 L233 311 M200 302 L200 338" stroke="#6E90C4" stroke-width="1.5"/>
-        <path d="M172 315 Q179 327 190 326 M228 315 Q221 327 210 326" fill="none" stroke="#6E90C4" stroke-width="1.4"/>
-        <path d="M${lx - 20} 372 Q${lx - 3} 381 ${lx + 14} 372 M${rx - 10} 370 Q${rx + 5} 379 ${rx + 19} 370 M${lx - 25} 426 Q${lx - 3} 435 ${lx + 18} 427 M${lx - 20} 436 Q${lx - 2} 442 ${lx + 15} 436" fill="none" stroke="#6E90C4" stroke-width="1.5"/>
+      return `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M148 310 L212 310 L228 336 Q216 344 204 337 Q192 345 180 338 Q168 345 156 337 Q144 344 132 336 Z" fill="#FFF9FC" stroke="${INK}" stroke-width="2"/>
+        <path d="M150 296 L210 296 L221 318 Q208 326 196 319 Q180 327 164 319 Q152 326 139 318 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M153 284 L207 284 L214 302 Q198 309 180 303 Q162 309 146 302 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <rect x="153" y="282" width="54" height="7.5" rx="3" fill="#F4C7DA" stroke="${INK}" stroke-width="1.8"/>
       </g>`;
+    }
+    // Signature 4C Baggy Hazy-Blue Low-Rise Jeans (asymmetric right boot tuck + loose left drape!)
+    return `<g stroke-linejoin="round" stroke-linecap="round">
+      <rect x="155" y="278" width="50" height="9" rx="3" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+      <path d="M151 285 L209 285 Q227 326 ${rx + 22} 360 Q${rx + 14} 370 ${rx - 13} 365 L180 318 L${lx + 17} 392 Q${lx - 4} 398 ${lx - 26} 388 Q132 334 151 285 Z" fill="url(#denimGrad)" stroke="${INK}" stroke-width="2.1"/>
+      <path d="M161 300 Q${lx - 9} 340 ${lx - 11} 378 M198 300 Q${rx + 8} 328 ${rx + 6} 354" fill="none" stroke="#EFF5FF" stroke-width="5" opacity="0.58"/>
+      <path d="M151 293 L209 293 M180 285 L180 314" stroke="#7697C9" stroke-width="1.4"/>
+      <path d="M${lx - 17} 342 Q${lx - 2} 349 ${lx + 11} 342 M${rx - 9} 340 Q${rx + 4} 347 ${rx + 16} 340 M${lx - 20} 376 Q${lx - 2} 383 ${lx + 14} 377" fill="none" stroke="#7697C9" stroke-width="1.4"/>
+    </g>`;
   }
 
-  /* ========================================================================
-     TOPS & SCULPTED ARMS
-     ======================================================================== */
-  function renderTopAndArms(topId, rig) {
-    let style = { kind: "long", fill: "url(#charcoalGrad)", foldColor: "#6B80A6", cuffColor: "#7E94BA" };
+  function renderTop(topId, rig) {
+    let style = { kind: "long", fill: "url(#charcoalGrad)", cuffColor: "#7F94B8" };
     let darkGloves = false;
-    let torsoHtml = "";
+    let torso = "";
 
     if (topId === "pinkCardi") {
-      style = { kind: "long", fill: "url(#pinkClothGrad)", foldColor: "#E069A6", cuffColor: "#FFFFFF" };
-      torsoHtml = `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <!-- Lace-trimmed cream camisole underneath -->
-          <path d="M175 236 L225 236 L226 296 L174 296 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M180 245 Q190 250 200 245 Q210 250 220 245" fill="none" stroke="#FFB2D8" stroke-width="1.6"/>
-          <!-- Fluffy pastel-pink cardigan left & right panels + pearl buttons -->
-          <path d="M170 232 L192 234 L189 296 Q178 298 167 294 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M230 232 L208 234 L211 296 Q222 298 233 294 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <circle cx="185" cy="256" r="2.6" fill="#FFFFFF" stroke="${INK_SOFT}" stroke-width="1"/>
-          <circle cx="185" cy="272" r="2.6" fill="#FFFFFF" stroke="${INK_SOFT}" stroke-width="1"/>
-          <circle cx="185" cy="286" r="2.6" fill="#FFFFFF" stroke="${INK_SOFT}" stroke-width="1"/>
-          <!-- Tiny ruby-pink heart locket -->
-          <path d="M191 236 Q200 250 209 236" fill="none" stroke="#D9A8C2" stroke-width="1.3"/>
-          <path d="M200 258 C195 254 192 250 192 247 a4 4 0 0 1 8 -1.8 a4 4 0 0 1 8 1.8 c0 3-3 7-8 11z" fill="#FF66B2" stroke="${INK}" stroke-width="1.4"/>
-        </g>`;
+      style = { kind: "long", fill: "url(#roseClothGrad)", cuffColor: "#FFFFFF" };
+      torso = `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M158 228 L202 228 L203 280 L157 280 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M154 225 L173 227 L170 281 Q161 283 151 279 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M206 225 L187 227 L190 281 Q199 283 209 279 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <circle cx="167" cy="248" r="2.2" fill="#FFFFFF" stroke="${INK}" stroke-width="0.9"/>
+        <circle cx="167" cy="264" r="2.2" fill="#FFFFFF" stroke="${INK}" stroke-width="0.9"/>
+      </g>`;
     } else if (topId === "sailor") {
       style = { kind: "short", fill: "#FFFFFF" };
-      torsoHtml = `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <path d="M169 232 L231 232 L233 302 L167 302 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <!-- Subtle shadow under sailor collar -->
-          <path d="M170 236 L200 268 L230 236" fill="none" stroke="#C7D6EE" stroke-width="4" opacity="0.55"/>
-          <!-- Haze-blue sailor collar with crisp double white stripes -->
-          <path d="M168 231 L200 265 L232 231 L223 227 L200 251 L177 227 Z" fill="url(#denimGrad)" stroke="${INK}" stroke-width="2.1"/>
-          <path d="M174 233 L200 260 L226 233" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
-          <!-- Layered silky pink ribbon bow -->
-          <path d="M198 263 L190 284 L196 286 L200 266 L204 286 L210 284 L202 263 Z" fill="#FF79BD" stroke="${INK}" stroke-width="1.5"/>
-          <path d="M200 260 L183 251 Q180 260 186 270 Z M200 260 L217 251 Q220 260 214 270 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="1.8"/>
-          <circle cx="200" cy="260" r="4.5" fill="#FF5CAB" stroke="${INK}" stroke-width="1.6"/>
-        </g>`;
+      torso = `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M153 225 L207 225 L208 286 L152 286 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M152 224 L180 254 L208 224 L200 220 L180 241 L160 220 Z" fill="url(#denimGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M158 226 L180 249 L202 226" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+        <path d="M180 250 L166 243 Q163 250 168 258 Z M180 250 L194 243 Q197 250 192 258 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="1.7"/>
+        <circle cx="180" cy="250" r="3.8" fill="#E397B8" stroke="${INK}" stroke-width="1.4"/>
+      </g>`;
     } else if (topId === "catHoodie") {
-      style = { kind: "long", fill: "url(#pinkClothGrad)", foldColor: "#E069A6", cuffColor: "#FFFFFF" };
-      torsoHtml = `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <!-- Relaxed cat-ear hood collar draping on shoulders -->
-          <path d="M172 228 Q200 248 228 228 L234 242 Q200 258 166 242 Z" fill="#FFB2D8" stroke="${INK}" stroke-width="2"/>
-          <path d="M167 232 L233 232 L236 304 Q200 308 164 304 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <line x1="200" y1="244" x2="200" y2="305" stroke="#DF6CA7" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <path d="M189 243 Q187 258 188 271 M211 243 Q213 258 212 271" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
-          <circle cx="188" cy="273" r="3.4" fill="#FFF3B8" stroke="${INK}" stroke-width="1.2"/>
-          <circle cx="212" cy="273" r="3.4" fill="#FFF3B8" stroke="${INK}" stroke-width="1.2"/>
-          <path d="M179 281 L221 281 L225 304 L175 304 Z" fill="#FF9ED0" stroke="${INK}" stroke-width="1.6"/>
-        </g>`;
+      style = { kind: "long", fill: "url(#oatGrad)", cuffColor: "#FFFFFF" };
+      torso = `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M151 225 L209 225 L212 288 Q180 292 148 288 Z" fill="url(#oatGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M161 225 Q180 240 199 225" fill="none" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M170 236 L169 258 M190 236 L191 258" stroke="#FFFFFF" stroke-width="2.4"/>
+        <path d="M162 266 L198 266 L201 288 L159 288 Z" fill="#EAE0D4" stroke="${INK}" stroke-width="1.5"/>
+      </g>`;
     } else if (topId === "ballet") {
-      style = { kind: "long", fill: "#FFC4E2", foldColor: "#E57EB2", cuffColor: "#FFFFFF" };
-      torsoHtml = `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <path d="M172 234 L228 234 L227 296 L173 296 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="2"/>
-          <path d="M169 234 L190 234 L225 289 L173 295 Z" fill="#FFD1E8" stroke="${INK}" stroke-width="2.1"/>
-          <path d="M231 234 L210 234 L175 289 L227 295 Z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.1"/>
-          <!-- Delicate waist satin ribbon wrap & side bow -->
-          <path d="M172 288 L228 288 L228 295 L172 295 Z" fill="#FF7EC0" stroke="${INK}" stroke-width="1.6"/>
-          <path d="M222 291 L234 285 L232 296 Z M222 291 L228 304" fill="#FF9BCE" stroke="${INK}" stroke-width="1.4"/>
-        </g>`;
+      style = { kind: "long", fill: "url(#roseClothGrad)", cuffColor: "#FFFFFF" };
+      torso = `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M156 227 L204 227 L203 280 L157 280 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M153 226 L172 226 L202 275 L156 279 Z" fill="#F8D6E4" stroke="${INK}" stroke-width="2"/>
+        <path d="M207 226 L188 226 L158 275 L204 279 Z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+        <path d="M156 274 L204 274 L204 280 L156 280 Z" fill="#E69BBA" stroke="${INK}" stroke-width="1.5"/>
+      </g>`;
     } else if (topId === "babyTee") {
-      style = { kind: "short", fill: "#FFFFFF", warmerFill: "#E1CDFF" };
-      torsoHtml = `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <path d="M169 232 L231 232 L228 289 Q200 293 172 289 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M185 232 Q200 243 215 232" fill="none" stroke="#C5A6FF" stroke-width="3"/>
-          <!-- Cute embroidered pixel-heart Y2K emblem -->
-          <path d="M200 273 C192 266 188 261 188 257 a5 5 0 0 1 12 -2 a5 5 0 0 1 12 2 c0 4-4 9-12 16z" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="1.6"/>
-          <circle cx="195" cy="257" r="1.8" fill="#FFFFFF"/>
-        </g>`;
+      style = { kind: "short", fill: "#FFFFFF" };
+      torso = `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M154 225 L206 225 L204 276 Q180 280 156 276 Z" fill="url(#whiteKnitGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M168 225 Q180 234 192 225" fill="none" stroke="#E9A8C3" stroke-width="2.4"/>
+        <path d="M180 262 C174 257 171 253 171 250 a4 4 0 0 1 9 -1.5 a4 4 0 0 1 9 1.5 c0 3-3 7-9 12z" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="1.4"/>
+      </g>`;
     } else {
-      // Signature 4C Open Charcoal Moto Jacket + Cream Tank + 5-Petal Flower Brooch + Silver Chain + Choker!
+      // Exact 4C Open Charcoal Moto Jacket + Cream Crop Tank + 5-Petal Navy Flower Brooch
       darkGloves = true;
-      style = { kind: "long", fill: "url(#charcoalGrad)", foldColor: "#6B80A6", cuffColor: "#859CC4" };
-      torsoHtml = `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <!-- Thin dark choker -->
-          <path d="M190 223 Q200 228 210 223" fill="none" stroke="${INK_DEEP}" stroke-width="3.2"/>
-          <!-- Clean cream cropped tank -->
-          <path d="M179 233 L221 233 L222 286 Q200 289 178 286 Z" fill="#FFFDF9" stroke="${INK}" stroke-width="2"/>
-          <!-- Silver bead chain & 5-petal navy flower brooch (zero brand logos!) -->
-          <path d="M200 250 L200 284" stroke="#99AFCF" stroke-width="1.7" stroke-dasharray="2 3"/>
-          <g transform="translate(200 250)" fill="#2F3B4F" stroke="${INK}" stroke-width="1">
-            <circle cx="0" cy="-4.2" r="3"/><circle cx="4" cy="-1.2" r="3"/><circle cx="2.5" cy="3.5" r="3"/>
-            <circle cx="-2.5" cy="3.5" r="3"/><circle cx="-4" cy="-1.2" r="3"/>
-            <circle cx="0" cy="0" r="2" fill="#D3E3FD" stroke="none"/>
-          </g>
-          <!-- Open cropped moto jacket flaps with crisp lapels & zipper teeth -->
-          <path d="M168 232 L189 234 L183 289 L165 284 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M232 232 L211 234 L217 289 L235 284 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <path d="M174 236 L186 249 L175 262 M226 236 L214 249 L225 262" fill="none" stroke="#859CC4" stroke-width="1.6"/>
-          <!-- Subtle silver snap studs & waist tab -->
-          <circle cx="177" cy="242" r="1.4" fill="#B8CBE6"/><circle cx="223" cy="242" r="1.4" fill="#B8CBE6"/>
-          <path d="M166 283 L159 296" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>
-          <path d="M166 283 L159 296" stroke="#4F607D" stroke-width="1.6" stroke-linecap="round"/>
-        </g>`;
+      style = { kind: "long", fill: "url(#charcoalGrad)", cuffColor: "#859BC0" };
+      torso = `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M171 217 Q180 222 189 217" fill="none" stroke="${INK_DARK}" stroke-width="3"/>
+        <path d="M162 226 L198 226 L199 275 Q180 278 161 275 Z" fill="#FFFDF9" stroke="${INK}" stroke-width="1.9"/>
+        <path d="M180 241 L180 273" stroke="#99AFCF" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <g transform="translate(180 241)" fill="#323D52" stroke="${INK}" stroke-width="0.9">
+          <circle cx="0" cy="-3.6" r="2.6"/><circle cx="3.4" cy="-1.1" r="2.6"/><circle cx="2.1" cy="3" r="2.6"/>
+          <circle cx="-2.1" cy="3" r="2.6"/><circle cx="-3.4" cy="-1.1" r="2.6"/>
+          <circle cx="0" cy="0" r="1.7" fill="#D3E3FD" stroke="none"/>
+        </g>
+        <path d="M152 225 L171 227 L166 276 L149 272 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M208 225 L189 227 L194 276 L211 272 Z" fill="url(#charcoalGrad)" stroke="${INK}" stroke-width="2.1"/>
+        <path d="M157 229 L168 241 L158 252 M203 229 L192 241 L202 252" fill="none" stroke="#859BC0" stroke-width="1.4"/>
+      </g>`;
     }
 
     return {
-      backArms: `<g id="top-and-arms">${renderSculptedArm(rig.lArm, style, darkGloves)}${renderSculptedArm(rig.rArm, style, darkGloves)}${torsoHtml}</g>`,
-      fgHands: `
-        ${rig.lArm.fg ? renderHand(rig.lArm.hand, darkGloves ? "url(#charcoalGrad)" : "url(#skinGrad)") : ""}
-        ${rig.rArm.fg ? renderHand(rig.rArm.hand, darkGloves ? "url(#charcoalGrad)" : "url(#skinGrad)") : ""}
-      `
+      backArms: `<g>${renderArm(rig.lArm, style, darkGloves)}${renderArm(rig.rArm, style, darkGloves)}${torso}</g>`,
+      fgHands: `${rig.lArm.fg ? renderHand(rig.lArm.hand, darkGloves ? "url(#charcoalGrad)" : "url(#skinGrad)") : ""}${rig.rArm.fg ? renderHand(rig.rArm.hand, darkGloves ? "url(#charcoalGrad)" : "url(#skinGrad)") : ""}`
     };
   }
 
   /* ========================================================================
-     HEAD, FINE GEMSTONE EYES & MULTI-STRAND ICE-MINT FRONT HAIR
+     CALIBRATED ADORABLE CHIBI HEAD (Low-set glossy round eyes + short jaw!)
      ======================================================================== */
   function renderHead(look, rig) {
     const ew = look.eyewear;
-    const hideEyes = ew === "wearShades";
     const tilt = rig.headTilt || 0;
 
     return `
-      <g id="head-group" transform="rotate(${tilt} 200 206)">
-        <!-- Soft rounded ears with inner ear detail -->
-        <g stroke="${INK}" stroke-width="2.2" fill="url(#skinGrad)">
-          <circle cx="122" cy="167" r="10.5"/>
-          <path d="M120 164 Q124 167 121 171" fill="none" stroke="#E5B2AA" stroke-width="1.4"/>
-          <circle cx="278" cy="167" r="10.5"/>
-          <path d="M280 164 Q276 167 279 171" fill="none" stroke="#E5B2AA" stroke-width="1.4"/>
-        </g>
+      <g transform="rotate(${tilt} 180 202)">
+        <!-- Subtle tiny ears tucked softly near hair -->
+        <circle cx="111" cy="180" r="7.5" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2"/>
+        <circle cx="249" cy="180" r="7.5" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2"/>
 
-        <!-- Sculpted soft baby-cheek anime-chibi face -->
-        <path d="M122 150 C122 98 153 74 200 74 C247 74 278 98 278 150 C278 195 246 217 200 217 C154 217 122 195 122 150 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.3"/>
+        <!-- Compact baby-soft round chibi face (plump lower cheeks, short cute chin!) -->
+        <path d="M112 162 C112 108 139 82 180 82 C221 82 248 108 248 162 C248 198 220 216 180 216 C140 216 112 198 112 162 Z" fill="url(#skinGrad)" stroke="${INK}" stroke-width="2.1"/>
 
-        <!-- Subtle soft hair cast shadow on forehead & temples -->
-        <path d="M132 128 C144 106 168 96 200 94 C232 96 256 106 268 128 C254 114 230 105 200 103 C170 105 146 114 132 128 Z" fill="#F2C9C2" opacity="0.45"/>
+        <!-- Soft subtle forehead shadow beneath crown hair -->
+        <path d="M122 138 C134 118 156 108 180 106 C204 108 226 118 238 138 C224 124 204 115 180 113 C156 115 136 124 122 138 Z" fill="#F2CAC2" opacity="0.4"/>
 
-        <!-- Soft airbrushed radial blush cheeks -->
-        <ellipse cx="143" cy="187" rx="16" ry="8.5" fill="url(#blushGrad)"/>
-        <ellipse cx="257" cy="187" rx="16" ry="8.5" fill="url(#blushGrad)"/>
+        <!-- Soft airbrushed radial blush cheeks right below outer eyes -->
+        <ellipse cx="130" cy="193" rx="14" ry="7.2" fill="url(#blushGrad)"/>
+        <ellipse cx="230" cy="193" rx="14" ry="7.2" fill="url(#blushGrad)"/>
 
-        <!-- Delicate double-eyelid creases & expressive eyebrows -->
-        <path d="M148 133 Q164 127 178 133 M222 133 Q236 127 252 133" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M150 140 Q165 135 179 141 M221 141 Q235 135 250 140" fill="none" stroke="#C5989A" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+        <!-- Soft curved brows -->
+        <path d="M138 152 Q151 147 162 152 M198 152 Q209 147 222 152" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>
 
-        <!-- Signature HUGE Powerpuff Deep-Navy Gemstone Round Eyes -->
+        <!-- CALIBRATED ADORABLE POWERPUFF GLOSSY ROUND EYES (~80% dark-navy iris, low-set!) -->
         <g class="doll-eyes-blink">
           <!-- Left Eye -->
-          <ellipse cx="165" cy="166" rx="22.5" ry="25" fill="#FFFFFF" stroke="${INK}" stroke-width="2.1"/>
-          <!-- Soft upper sclera shadow -->
-          <path d="M144 157 C150 144 180 144 186 157 C176 151 154 151 144 157 Z" fill="#D8E5F8" opacity="0.72"/>
-          <ellipse cx="168" cy="167" rx="17" ry="19.2" fill="url(#irisGrad)"/>
-          <ellipse cx="168" cy="166" rx="9.5" ry="11.2" fill="#162038"/>
-          <!-- Luminous bottom inner-iris crescent reflection -->
-          <path d="M157 177 Q168 186 179 177" fill="none" stroke="#A6CEF9" stroke-width="3.2" stroke-linecap="round" opacity="0.82"/>
-          <!-- Crisp twin glossy catchlights -->
-          <ellipse cx="158" cy="157" rx="6.4" ry="5.6" transform="rotate(-16 158 157)" fill="#FFFFFF"/>
-          <circle cx="175" cy="175" r="2.7" fill="#FFFFFF"/>
-          <circle cx="166" cy="151" r="1.6" fill="#FFFFFF" opacity="0.85"/>
-          <!-- Sculpted tapered upper eyelash arch + outer double-lash wings -->
-          <path d="M140 155 C148 137 177 137 188 153 C178 143 151 143 140 155 Z" fill="${INK_DEEP}"/>
-          <path d="M140 155 C148 138 177 138 188 153" fill="none" stroke="${INK_DEEP}" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M142 153 L133 145 M144 157 L136 153" stroke="${INK_DEEP}" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="149" cy="177" rx="19" ry="18.2" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+          <ellipse cx="151.5" cy="177.5" rx="14.5" ry="14.4" fill="url(#irisGrad)"/>
+          <ellipse cx="151.5" cy="177" rx="8.6" ry="9" fill="#172036"/>
+          <path d="M143 185 Q151.5 191 160 185" fill="none" stroke="#A6CEF9" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
+          <circle cx="145" cy="171" r="5" fill="#FFFFFF"/>
+          <circle cx="157" cy="183" r="2.1" fill="#FFFFFF"/>
+          <path d="M128 170 C135 156 160 156 169 169" fill="none" stroke="${INK_DARK}" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M130 169 L123 163" stroke="${INK_DARK}" stroke-width="2.5" stroke-linecap="round"/>
 
           <!-- Right Eye -->
-          <ellipse cx="235" cy="166" rx="22.5" ry="25" fill="#FFFFFF" stroke="${INK}" stroke-width="2.1"/>
-          <path d="M214 157 C220 144 250 144 256 157 C246 151 224 151 214 157 Z" fill="#D8E5F8" opacity="0.72"/>
-          <ellipse cx="232" cy="167" rx="17" ry="19.2" fill="url(#irisGrad)"/>
-          <ellipse cx="232" cy="166" rx="9.5" ry="11.2" fill="#162038"/>
-          <path d="M221 177 Q232 186 243 177" fill="none" stroke="#A6CEF9" stroke-width="3.2" stroke-linecap="round" opacity="0.82"/>
-          <ellipse cx="222" cy="157" rx="6.4" ry="5.6" transform="rotate(-16 222 157)" fill="#FFFFFF"/>
-          <circle cx="239" cy="175" r="2.7" fill="#FFFFFF"/>
-          <circle cx="230" cy="151" r="1.6" fill="#FFFFFF" opacity="0.85"/>
-          <path d="M212 153 C223 137 252 137 260 155 C249 143 222 143 212 153 Z" fill="${INK_DEEP}"/>
-          <path d="M212 153 C223 138 252 138 260 155" fill="none" stroke="${INK_DEEP}" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M258 153 L267 145 M256 157 L264 153" stroke="${INK_DEEP}" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="211" cy="177" rx="19" ry="18.2" fill="#FFFFFF" stroke="${INK}" stroke-width="1.9"/>
+          <ellipse cx="208.5" cy="177.5" rx="14.5" ry="14.4" fill="url(#irisGrad)"/>
+          <ellipse cx="208.5" cy="177" rx="8.6" ry="9" fill="#172036"/>
+          <path d="M200 185 Q208.5 191 217 185" fill="none" stroke="#A6CEF9" stroke-width="2.6" stroke-linecap="round" opacity="0.82"/>
+          <circle cx="203" cy="171" r="5" fill="#FFFFFF"/>
+          <circle cx="215" cy="183" r="2.1" fill="#FFFFFF"/>
+          <path d="M191 169 C200 156 225 156 232 170" fill="none" stroke="${INK_DARK}" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M230 169 L237 163" stroke="${INK_DARK}" stroke-width="2.5" stroke-linecap="round"/>
         </g>
 
-        <!-- Dainty cute cat mouth & micro nose highlight -->
-        <circle cx="200" cy="183" r="1.3" fill="#E3B3AA" opacity="0.75"/>
-        <path d="${hideEyes ? 'M195 196 Q201 200 206 195' : 'M192 195 Q196 200 200 196 Q204 200 208 195'}" fill="none" stroke="${INK}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Microscopic cute dainty smile tucked right below eyes -->
+        <path d="${ew === 'wearShades' ? 'M176 198 Q180 201 184 198' : 'M174 197 Q177 201 180 198 Q183 201 186 197'}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-        <!-- Multi-Lock Feathered Ice-Mint Front Hair (with delicate cheek wisps & silky angel-ring sheen!) -->
-        <g id="hair-front" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M200 58 C150 58 114 92 111 152 C108 192 116 228 128 248 C134 238 136 220 135 196 C138 210 142 222 147 229 C143 204 139 178 138 152 C137 124 158 100 200 88 C242 100 263 124 262 152 C261 178 257 204 253 229 C258 222 262 210 265 196 C264 220 266 238 272 248 C284 228 292 192 289 152 C286 92 250 58 200 58 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.3"/>
-          <!-- Delicate center-part hairline & fine inner strand lines -->
-          <path d="M200 60 Q198.5 74 200 88" fill="none" stroke="${INK}" stroke-width="1.8"/>
-          <path d="M126 144 Q123 188 128 232 M274 144 Q277 188 272 232 M136 122 Q132 156 135 190 M264 122 Q268 156 265 190" fill="none" stroke="#8FBED0" stroke-width="1.25" opacity="0.82"/>
-          <!-- Broken silky white anime hair halo highlights -->
-          <path d="M140 90 Q162 74 184 78 M190 80 L195 81 M205 81 L210 80 M216 78 Q238 74 260 90" fill="none" stroke="#FFFFFF" stroke-width="4.2" opacity="0.9"/>
-          <!-- Cute tiny floating ahoge wisp at crown -->
-          <path d="M200 58 Q206 47 215 50" fill="none" stroke="${INK}" stroke-width="1.8"/>
+        <!-- Big Silky Center-Parted Ice-Mint Front Hair (generous crown volume!) -->
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <path d="M180 48 C130 48 94 84 91 148 C89 188 97 224 108 242 C115 232 117 214 116 192 C119 205 123 216 128 222 C124 198 120 174 120 150 C120 124 142 104 180 93 C218 104 240 124 240 150 C240 174 236 198 232 222 C237 216 241 205 244 192 C243 214 245 232 252 242 C263 224 271 188 269 148 C266 84 230 48 180 48 Z" fill="url(#hairIceGrad)" stroke="${INK}" stroke-width="2.1"/>
+          <path d="M180 50 Q179 70 180 93" fill="none" stroke="${INK}" stroke-width="1.6"/>
+          <path d="M107 142 Q104 184 109 226 M253 142 Q256 184 251 226" fill="none" stroke="#92C1D2" stroke-width="1.2" opacity="0.8"/>
+          <path d="M122 82 Q144 65 166 70 M194 70 Q216 65 238 82" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
         </g>
 
         ${renderEyewear(ew)}
@@ -749,157 +536,129 @@
   function renderEyewear(ew) {
     if (ew === "none") return "";
     if (ew === "headShades") {
-      return `
-        <g transform="translate(0 -54)" stroke="${INK_DEEP}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M190 158 Q200 153 210 158" fill="none" stroke-width="3.4"/>
-          <ellipse cx="164" cy="160" rx="26.5" ry="13.5" transform="rotate(-7 164 160)" fill="url(#shadesGrad)"/>
-          <ellipse cx="236" cy="160" rx="26.5" ry="13.5" transform="rotate(7 236 160)" fill="url(#shadesGrad)"/>
-          <path d="M150 154 L163 166 M160 152 L169 161 M222 154 L235 166 M232 152 L241 161" stroke="#FFFFFF" stroke-width="2.5" opacity="0.88"/>
-        </g>`;
+      return `<g transform="translate(0 -66)" stroke="${INK_DARK}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M170 166 Q180 161 190 166" fill="none" stroke-width="3.2"/>
+        <ellipse cx="146" cy="168" rx="25" ry="12.5" transform="rotate(-7 146 168)" fill="url(#shadesGrad)"/>
+        <ellipse cx="214" cy="168" rx="25" ry="12.5" transform="rotate(7 214 168)" fill="url(#shadesGrad)"/>
+        <path d="M133 163 L145 174 M142 161 L150 169 M201 163 L213 174 M210 161 L218 169" stroke="#FFFFFF" stroke-width="2.3" opacity="0.88"/>
+      </g>`;
     }
     if (ew === "wearShades") {
-      return `
-        <g stroke="${INK_DEEP}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M126 158 L137 161 M263 161 L274 158 M190 163 Q200 159 210 163" fill="none"/>
-          <ellipse cx="164" cy="164" rx="26.5" ry="13.5" fill="url(#shadesGrad)"/>
-          <ellipse cx="236" cy="164" rx="26.5" ry="13.5" fill="url(#shadesGrad)"/>
-          <path d="M150 158 L163 170 M160 156 L169 165 M222 158 L235 170 M232 156 L241 165" stroke="#FFFFFF" stroke-width="2.5" opacity="0.88"/>
-        </g>`;
+      return `<g stroke="${INK_DARK}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M114 172 L123 175 M237 175 L246 172 M170 176 Q180 172 190 176" fill="none"/>
+        <ellipse cx="146" cy="177" rx="25" ry="12.5" fill="url(#shadesGrad)"/>
+        <ellipse cx="214" cy="177" rx="25" ry="12.5" fill="url(#shadesGrad)"/>
+        <path d="M133 172 L145 183 M142 170 L150 178 M201 172 L213 183 M210 170 L218 178" stroke="#FFFFFF" stroke-width="2.3" opacity="0.88"/>
+      </g>`;
     }
-    if (ew === "heartShades") {
-      return `
-        <g stroke="#D94592" stroke-width="2.6" stroke-linejoin="round">
-          <path d="M190 162 Q200 158 210 162" fill="none"/>
-          <path d="M165 182 C148 171 141 163 141 156 a12 12 0 0 1 24 -4 a12 12 0 0 1 24 4 c0 7-7 15-24 26z" fill="#FF8AC6" fill-opacity="0.58"/>
-          <path d="M235 182 C218 171 211 163 211 156 a12 12 0 0 1 24 -4 a12 12 0 0 1 24 4 c0 7-7 15-24 26z" fill="#FF8AC6" fill-opacity="0.58"/>
-          <path d="M150 155 L157 162 M220 155 L227 162" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-        </g>`;
-    }
-    return "";
+    // Rose sheer round Y2K glasses
+    return `<g stroke="#CF7FA3" stroke-width="2.2" fill="rgba(246, 198, 220, 0.36)">
+      <path d="M169 176 Q180 172 191 176" fill="none"/>
+      <ellipse cx="148" cy="177" rx="22" ry="16"/>
+      <ellipse cx="212" cy="177" rx="22" ry="16"/>
+      <path d="M134 171 L141 178 M198 171 L205 178" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    </g>`;
   }
 
   function renderHeadAcc(toggles) {
     let html = "";
     if (toggles.headphones) {
-      html += `
-        <g stroke-linejoin="round" stroke-linecap="round">
-          <path d="M117 158 C115 84 150 50 200 50 C250 50 285 84 283 158" fill="none" stroke="${INK}" stroke-width="11"/>
-          <path d="M117 158 C115 84 150 50 200 50 C250 50 285 84 283 158" fill="none" stroke="#FFB6DC" stroke-width="6.6"/>
-          <path d="M126 110 C144 66 170 53 200 53" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.86"/>
-          <ellipse cx="116" cy="166" rx="11.5" ry="18.5" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <ellipse cx="284" cy="166" rx="11.5" ry="18.5" fill="url(#pinkClothGrad)" stroke="${INK}" stroke-width="2.2"/>
-          <ellipse cx="114" cy="161" rx="3.4" ry="6.2" fill="#FFFFFF" opacity="0.72"/>
-          <ellipse cx="286" cy="161" rx="3.4" ry="6.2" fill="#FFFFFF" opacity="0.72"/>
-        </g>`;
+      html += `<g stroke-linejoin="round" stroke-linecap="round">
+        <path d="M97 166 C95 82 130 42 180 42 C230 42 265 82 263 166" fill="none" stroke="${INK}" stroke-width="10"/>
+        <path d="M97 166 C95 82 130 42 180 42 C230 42 265 82 263 166" fill="none" stroke="#F4C4D8" stroke-width="6"/>
+        <ellipse cx="96" cy="174" rx="10.5" ry="17" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+        <ellipse cx="264" cy="174" rx="10.5" ry="17" fill="url(#roseClothGrad)" stroke="${INK}" stroke-width="2"/>
+      </g>`;
     }
     if (toggles.bows) {
-      html += `
-        <g stroke="${INK}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
-          <g transform="translate(131 124) rotate(-24)">
-            <path d="M-2 2 L-8 19 M2 2 L8 19" stroke="#FF74BA" stroke-width="2.8"/>
-            <path d="M0 0 L-15 -10 Q-19 0 -13 10 Z M0 0 L15 -10 Q19 0 13 10 Z" fill="url(#pinkClothGrad)"/>
-            <circle cx="0" cy="0" r="4" fill="#FF5CAB"/>
-          </g>
-          <g transform="translate(269 124) rotate(24)">
-            <path d="M-2 2 L-8 19 M2 2 L8 19" stroke="#FF74BA" stroke-width="2.8"/>
-            <path d="M0 0 L-15 -10 Q-19 0 -13 10 Z M0 0 L15 -10 Q19 0 13 10 Z" fill="url(#pinkClothGrad)"/>
-            <circle cx="0" cy="0" r="4" fill="#FF5CAB"/>
-          </g>
-        </g>`;
+      html += `<g stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(110 120) rotate(-24)">
+          <path d="M-2 2 L-7 16 M2 2 L7 16" stroke="#E094B5" stroke-width="2.4"/>
+          <path d="M0 0 L-13 -9 Q-16 0 -11 9 Z M0 0 L13 -9 Q16 0 11 9 Z" fill="url(#roseClothGrad)"/>
+          <circle cx="0" cy="0" r="3.5" fill="#DD89AE"/>
+        </g>
+        <g transform="translate(250 120) rotate(24)">
+          <path d="M-2 2 L-7 16 M2 2 L7 16" stroke="#E094B5" stroke-width="2.4"/>
+          <path d="M0 0 L-13 -9 Q-16 0 -11 9 Z M0 0 L13 -9 Q16 0 11 9 Z" fill="url(#roseClothGrad)"/>
+          <circle cx="0" cy="0" r="3.5" fill="#DD89AE"/>
+        </g>
+      </g>`;
     }
     if (toggles.stars) {
-      html += `
-        <g stroke="${INK}" stroke-width="1.7" stroke-linejoin="round">
-          <path d="M138 110 l3.2 6.5 7 1 -5 5 1.2 7 -6.4 -3.4 -6.4 3.4 1.2 -7 -5 -5 7 -1z" fill="#EEF6FF"/>
-          <path d="M262 116 l2.8 5.6 6 .8 -4.4 4.3 1 6 -5.4 -2.9 -5.4 2.9 1 -6 -4.4 -4.3 6 -.8z" fill="#FFD1E8"/>
-          <circle cx="152" cy="102" r="3" fill="#FFFFFF"/>
-        </g>`;
+      html += `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M119 106 l3 6 6.5 1 -4.7 4.6 1.1 6.4 -5.9 -3.1 -5.9 3.1 1.1 -6.4 -4.7 -4.6 6.5 -1z" fill="#EEF6FF"/>
+        <path d="M241 112 l2.6 5.2 5.6 .8 -4 4 1 5.6 -5.2 -2.7 -5.2 2.7 1 -5.6 -4 -4 5.6 -.8z" fill="#F8D8E6"/>
+      </g>`;
     }
     return html;
-  }
-
-  function renderProps(toggles) {
-    if (!toggles.latte) return "";
-    return `
-      <g transform="translate(64 282) rotate(-10)" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
-        <line x1="20" y1="-15" x2="17" y2="10" stroke="#FF82C2" stroke-width="3.4"/>
-        <path d="M5 10 Q18 -3 31 10 Z" fill="#FFFFFF" opacity="0.92"/>
-        <path d="M6 10 L30 10 L26 48 L10 48 Z" fill="#EED0B0"/>
-        <path d="M8 24 Q18 29 28 24 L26 48 L10 48 Z" fill="#FFF9F0" stroke="none" opacity="0.76"/>
-        <rect x="7" y="25" width="22" height="11" rx="2" fill="#FFB8DC"/>
-        <path d="M6 10 L30 10 L26 48 L10 48 Z" fill="none"/>
-      </g>`;
   }
 
   function buildDollSVG(look, includeBackdrop = false) {
     const rig = POSE_RIGS[look.pose] || POSE_RIGS.peace;
     const bd = BACKDROPS.find((b) => b.id === look.backdrop) || BACKDROPS[0];
-    const armsAndTop = renderTopAndArms(look.top, rig);
+    const topParts = renderTop(look.top, rig);
 
     const bgRect = includeBackdrop
-      ? `<rect x="24" y="22" width="352" height="464" fill="url(#exportBgGrad)"/>
-         <circle cx="200" cy="245" r="165" fill="#ffffff" opacity="0.48"/>`
+      ? `<rect width="360" height="430" fill="url(#exportBgGrad)"/>`
       : "";
 
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 22 352 464" class="dressup-doll-svg" role="img" aria-label="Dress up Sheyla paper doll">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" class="dressup-doll-svg" role="img" aria-label="Sheyla chibi dress-up">
       <defs>
         <linearGradient id="exportBgGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="${bd.cA}"/><stop offset="100%" stop-color="${bd.cB}"/>
         </linearGradient>
         <linearGradient id="hairIceGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#F1FBFE"/><stop offset="48%" stop-color="#DFF5F9"/><stop offset="100%" stop-color="#C5E6EF"/>
+          <stop offset="0%" stop-color="#F2FBFE"/><stop offset="48%" stop-color="#E0F4F8"/><stop offset="100%" stop-color="#C6E7F0"/>
         </linearGradient>
         <linearGradient id="hairShadeGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#A8D3E1"/><stop offset="100%" stop-color="#C5E6EF" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#A8D3E1"/><stop offset="100%" stop-color="#C6E7F0" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFF7F3"/><stop offset="100%" stop-color="#FDE9E0"/>
+          <stop offset="0%" stop-color="#FFF8F4"/><stop offset="100%" stop-color="#FDEBE3"/>
         </linearGradient>
         <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFAEC9" stop-opacity="0.78"/>
-          <stop offset="65%" stop-color="#FFC4D8" stop-opacity="0.38"/>
-          <stop offset="100%" stop-color="#FFC4D8" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#F9B4CB" stop-opacity="0.72"/>
+          <stop offset="65%" stop-color="#FBC7D9" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#FBC7D9" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1C2944"/><stop offset="56%" stop-color="#354F7E"/><stop offset="100%" stop-color="#7BA4DC"/>
+          <stop offset="0%" stop-color="#1C2740"/><stop offset="56%" stop-color="#354E7A"/><stop offset="100%" stop-color="#7CA3D9"/>
         </linearGradient>
         <linearGradient id="shadesGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#B6D3FA"/><stop offset="52%" stop-color="#6A8CC4"/><stop offset="100%" stop-color="#3B5382"/>
+          <stop offset="0%" stop-color="#B8D4FA"/><stop offset="52%" stop-color="#6B8CC2"/><stop offset="100%" stop-color="#3C5380"/>
         </linearGradient>
         <linearGradient id="charcoalGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#44526D"/><stop offset="55%" stop-color="#313C52"/><stop offset="100%" stop-color="#252E40"/>
+          <stop offset="0%" stop-color="#47536D"/><stop offset="55%" stop-color="#343F54"/><stop offset="100%" stop-color="#283042"/>
         </linearGradient>
         <linearGradient id="denimGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#D6E5F9"/><stop offset="58%" stop-color="#B9D0EF"/><stop offset="100%" stop-color="#A1BCE2"/>
+          <stop offset="0%" stop-color="#D7E6FA"/><stop offset="58%" stop-color="#BDD3F0"/><stop offset="100%" stop-color="#A5BFE3"/>
         </linearGradient>
-        <linearGradient id="pinkClothGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFCCE6"/><stop offset="58%" stop-color="#FFA6D3"/><stop offset="100%" stop-color="#F689C0"/>
+        <linearGradient id="roseClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F9D5E4"/><stop offset="58%" stop-color="#F2BDD2"/><stop offset="100%" stop-color="#E5A2BE"/>
         </linearGradient>
         <linearGradient id="whiteKnitGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#EEF3FB"/>
+          <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F0F4FA"/>
         </linearGradient>
-        <linearGradient id="creamCargoGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFFDF9"/><stop offset="100%" stop-color="#EDE1D3"/>
+        <linearGradient id="oatGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FDF9F3"/><stop offset="100%" stop-color="#ECE0D2"/>
         </linearGradient>
       </defs>
       ${bgRect}
-      <!-- Soft pastel floor shadow -->
-      <ellipse cx="202" cy="469" rx="90" ry="10.5" fill="rgba(186, 74, 132, 0.2)"/>
+      <ellipse cx="180" cy="410" rx="74" ry="8.5" fill="rgba(160, 92, 128, 0.14)"/>
       <g class="doll-breathe">
-        <g transform="rotate(${rig.headTilt || 0} 200 206)">${renderHairBack(look.hair)}</g>
-        ${renderLegsAndTorsoBase(rig)}
+        <g transform="rotate(${rig.headTilt || 0} 180 202)">${renderHairBack(look.hair)}</g>
+        ${renderBody(rig)}
         ${renderShoes(look.shoes, rig)}
         ${renderBottom(look.bottom, rig)}
-        ${armsAndTop.backArms}
+        ${topParts.backArms}
         ${renderHead(look, rig)}
-        ${renderProps(look.toggles)}
-        ${armsAndTop.fgHands}
+        ${topParts.fgHands}
       </g>
     </svg>`;
   }
 
   /* ========================================================================
-     PUBLIC CONTROLLER — Mounted by app.js
+     MINIMALIST STUDIO CONTROLLER
      ======================================================================== */
   window.initSheylaDressUp = function initSheylaDressUp(hooks) {
     const catListEl = document.getElementById("dressupCatList");
@@ -948,7 +707,7 @@
           dot.className = `bg-dot${b.id === look.backdrop ? " active" : ""}`;
           dot.style.background = b.dot;
           dot.title = b.label;
-          dot.setAttribute("aria-label", `Backdrop: ${b.label}`);
+          dot.setAttribute("aria-label", b.label);
           dot.addEventListener("click", () => {
             look.backdrop = b.id;
             saveState();
@@ -962,10 +721,10 @@
 
     function renderDoll(pop = false) {
       const catImg = look.toggles.cat
-        ? `<img class="stage-real-cat" src="assets/cat-glider.png" alt="Cool white sunglasses cat" />`
+        ? `<img class="stage-real-cat" src="assets/cat-glider.png" alt="Cool white cat" />`
         : "";
       const phoneImg = look.toggles.phone
-        ? `<img class="stage-real-phone" src="assets/phone-pink.png" alt="Pink Y2K flip phone" />`
+        ? `<img class="stage-real-phone" src="assets/phone-pink.png" alt="Pink flip phone" />`
         : "";
 
       dollMount.innerHTML = `<div class="doll-stage-inner">${phoneImg}${buildDollSVG(look, false)}${catImg}</div>`;
@@ -977,7 +736,7 @@
       }
 
       if (badgeEl) {
-        badgeEl.textContent = `${getLabel("top", look.top)} × ${getLabel("bottom", look.bottom)}`;
+        badgeEl.textContent = `${getLabel("top", look.top)} · ${getLabel("bottom", look.bottom)}`;
       }
     }
 
@@ -987,20 +746,9 @@
       CATEGORIES.forEach((c) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `char-thumb dressup-cat-btn${c.id === activeCat ? " selected" : ""}`;
+        btn.className = `dressup-nav-btn${c.id === activeCat ? " selected" : ""}`;
         btn.dataset.cat = c.id;
-        let sub = "";
-        if (c.id === "acc") {
-          const onCount = Object.values(look.toggles).filter(Boolean).length + (look.eyewear !== "none" ? 1 : 0);
-          sub = lang === "zh" ? `已选 ${onCount}` : `${onCount} on`;
-        } else {
-          sub = getLabel(c.id, look[c.id]);
-        }
-        btn.innerHTML = `
-          <span class="dcat-ico">${c.icon}</span>
-          <span class="dcat-name">${lang === "zh" ? c.zh : c.en}</span>
-          <span class="dcat-worn">${sub}</span>
-        `;
+        btn.textContent = lang === "zh" ? c.zh : c.en;
         btn.addEventListener("click", () => {
           activeCat = c.id;
           hooks.playTone("click");
@@ -1015,7 +763,6 @@
       const lang = hooks.getLang ? hooks.getLang() : "en";
       const list = ITEMS[activeCat] || [];
       itemsBar.innerHTML = "";
-      itemsBar.classList.toggle("acc-grid", activeCat === "acc");
 
       list.forEach((item) => {
         let isActive = false;
@@ -1031,7 +778,7 @@
         btn.className = `wardrobe-pill${isActive ? " active" : ""}`;
         btn.dataset.itemId = item.id;
         btn.innerHTML = `<i class="wp-swatch" style="background:${item.swatch}"></i><span>${lang === "zh" ? item.zh : item.en}</span>`;
-        btn.addEventListener("click", (e) => {
+        btn.addEventListener("click", () => {
           if (activeCat === "acc") {
             if (item.group === "ew") look.eyewear = item.id.slice(3);
             else {
@@ -1043,16 +790,14 @@
           }
           saveState();
           hooks.playTone("click");
-          hooks.spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 5);
           renderDoll(true);
-          renderCategories();
           renderItems();
         });
         itemsBar.appendChild(btn);
       });
     }
 
-    function randomizeLook(e) {
+    function randomizeLook() {
       ["pose", "hair", "top", "bottom", "shoes"].forEach((k) => {
         const arr = ITEMS[k];
         look[k] = arr[Math.floor(Math.random() * arr.length)].id;
@@ -1060,22 +805,18 @@
       const ews = ["headShades", "wearShades", "heartShades", "none"];
       look.eyewear = ews[Math.floor(Math.random() * ews.length)];
       look.toggles = {
-        bows: Math.random() > 0.5,
+        bows: Math.random() > 0.55,
         headphones: Math.random() > 0.65,
-        stars: Math.random() > 0.55,
+        stars: Math.random() > 0.6,
         cat: Math.random() > 0.25,
-        phone: Math.random() > 0.65,
-        latte: Math.random() > 0.65
+        phone: Math.random() > 0.7
       };
       look.backdrop = BACKDROPS[Math.floor(Math.random() * BACKDROPS.length)].id;
       saveState();
       hooks.playTone("sparkle");
-      hooks.spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 12);
       renderBackdrop();
       renderDoll(true);
-      renderCategories();
       renderItems();
-      hooks.showToast("🎲 随机搭配完成！♡");
     }
 
     function resetLook() {
@@ -1084,9 +825,7 @@
       hooks.playTone("click");
       renderBackdrop();
       renderDoll(true);
-      renderCategories();
       renderItems();
-      hooks.showToast("↺ 已恢复 4C 默认穿搭 ♡");
     }
 
     function loadImg(src) {
@@ -1098,9 +837,8 @@
       });
     }
 
-    async function saveLookPolaroid(e) {
+    async function saveLookPolaroid() {
       hooks.playTone("sparkle");
-      hooks.spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 14);
       const svgStr = buildDollSVG(look, true);
       const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -1110,31 +848,28 @@
         look.toggles.phone ? loadImg("assets/phone-pink.png") : Promise.resolve(null)
       ]);
       URL.revokeObjectURL(url);
-      if (!dollImg) {
-        hooks.showToast("✨ 当前穿搭已自动保存 ♡");
-        return;
-      }
+      if (!dollImg) return;
       const c = document.createElement("canvas");
-      c.width = 704;
-      c.height = 928;
+      c.width = 720;
+      c.height = 860;
       const ctx = c.getContext("2d");
-      ctx.drawImage(dollImg, 0, 0, 704, 928);
+      ctx.drawImage(dollImg, 0, 0, 720, 860);
       if (phoneImg) {
         ctx.save();
-        ctx.translate(130, 610);
-        ctx.rotate(-0.15);
-        ctx.drawImage(phoneImg, -65, -65, 130, 130);
+        ctx.translate(128, 560);
+        ctx.rotate(-0.14);
+        ctx.drawImage(phoneImg, -60, -60, 120, 120);
         ctx.restore();
       }
       if (catImg) {
-        ctx.drawImage(catImg, 505, 725, 155, 155 * (catImg.naturalHeight / catImg.naturalWidth));
+        ctx.drawImage(catImg, 520, 675, 155, 155 * (catImg.naturalHeight / catImg.naturalWidth));
       }
       const dataUrl = c.toDataURL("image/png");
-      const caption = `${getLabel("top", look.top)} × ${getLabel("bottom", look.bottom)} ♡`;
+      const caption = `${getLabel("top", look.top)} · ${getLabel("bottom", look.bottom)}`;
       if (typeof hooks.onSavePolaroid === "function") {
         hooks.onSavePolaroid(dataUrl, caption);
       }
-      hooks.showToast("📸 穿搭拍立得已存进 Photo Booth！可下载 PNG ♡");
+      hooks.showToast("已存入相册");
     }
 
     document.getElementById("btnDressRandom")?.addEventListener("click", randomizeLook);
