@@ -1540,7 +1540,7 @@
   }
 
   /* ========================================================================
-     REAL LIVE WEBCAM LIFE4CUTS 人生四宫格大头贴 CAMERA (Dock #6 Pink Digicam)
+     MINIMALIST KOREAN 4-CUT CAMERA (Haru Film / Photoism Clean Aesthetic)
      ======================================================================== */
   function initLife4CutsCamera() {
     const video = $("#camVideo");
@@ -1555,83 +1555,43 @@
     let mediaStream = null;
     let shots = [null, null, null, null];
     let activeFilter = "none";
-    let activeFrame = "pink";
+    let activeFrame = "white";
     let isAutoShooting = false;
 
+    // Subtle, skin-flattering studio color grading (zero muddy sepia/hue-rotate!)
     const FILTERS = {
       none: "none",
-      peach: "brightness(1.06) contrast(1.03) saturate(1.15) sepia(0.09) hue-rotate(-8deg)",
-      dreamy: "brightness(1.12) contrast(0.95) saturate(1.08)",
-      ccd: "contrast(1.1) saturate(0.92) hue-rotate(10deg) brightness(1.04)",
-      bw: "grayscale(1) contrast(1.14) brightness(1.04)"
+      clean: "brightness(1.06) contrast(0.96) saturate(0.94)",
+      film: "contrast(1.06) brightness(1.02) saturate(0.84)",
+      bw: "grayscale(1) contrast(1.08) brightness(1.04)"
     };
 
+    // Clean matte solid Haru Film / Photoism paper frames
     const FRAMES = {
-      pink: { bg: "#ffd0e8", border: "#ff8ac6", text: "#9e2e68", sticker: "♡ ✦ 🎀 ✦ ♡", pattern: "hearts" },
-      blue: { bg: "#d3e3fd", border: "#7ca5e8", text: "#3c557d", sticker: "✦ 🧊 ✧ 🧊 ✦", pattern: "stars" },
-      checker: { bg: "#fff0f7", border: "#ff99cc", text: "#8f2a5e", sticker: "★ Y2K 4-CUTS ★", pattern: "checker" },
-      dots: { bg: "#ffe4f2", border: "#ff79be", text: "#a83270", sticker: "🍓 STRAWBERRY 🍓", pattern: "dots" },
-      cream: { bg: "#fffaf2", border: "#e2cbb2", text: "#6e523a", sticker: "FILM · 2026", pattern: "film" }
+      white: { bg: "#ffffff", slot: "#f5f2f4", text: "#968c92" },
+      blush: { bg: "#fdeaf2", slot: "#f5dce7", text: "#b07c94" },
+      blue:  { bg: "#e0ecfd", slot: "#d1e1f8", text: "#6982a8" },
+      black: { bg: "#1f2128", slot: "#2b2e38", text: "#8c91a1" }
     };
 
     function renderStrip() {
-      const W = stripCanvas.width;   // 480
-      const H = stripCanvas.height;  // 1380
-      const f = FRAMES[activeFrame] || FRAMES.pink;
+      const W = stripCanvas.width;   // 460
+      const H = stripCanvas.height;  // 1340
+      const f = FRAMES[activeFrame] || FRAMES.white;
 
       sctx.clearRect(0, 0, W, H);
       sctx.fillStyle = f.bg;
       sctx.fillRect(0, 0, W, H);
 
-      // Cute subtle frame pattern
-      if (f.pattern === "checker") {
-        sctx.fillStyle = "rgba(255, 168, 212, 0.34)";
-        const sz = 24;
-        for (let y = 0; y < H; y += sz) {
-          for (let x = 0; x < W; x += sz) {
-            if (((x / sz) + (y / sz)) % 2 === 0) sctx.fillRect(x, y, sz, sz);
-          }
-        }
-      } else if (f.pattern === "dots") {
-        sctx.fillStyle = "rgba(255, 128, 192, 0.28)";
-        for (let y = 16; y < H; y += 34) {
-          for (let x = 18; x < W; x += 34) {
-            sctx.beginPath(); sctx.arc(x, y, 5, 0, Math.PI * 2); sctx.fill();
-          }
-        }
-      } else if (f.pattern === "film") {
-        sctx.fillStyle = "rgba(110, 82, 58, 0.22)";
-        for (let y = 26; y < H - 30; y += 44) {
-          sctx.fillRect(8, y, 10, 18);
-          sctx.fillRect(W - 18, y, 10, 18);
-        }
-      }
-
-      // Outer border
-      sctx.strokeStyle = f.border;
-      sctx.lineWidth = 8;
-      sctx.strokeRect(4, 4, W - 8, H - 8);
-
-      // Top title header
-      sctx.fillStyle = f.text;
-      sctx.font = "bold 24px -apple-system, 'PingFang SC', sans-serif";
-      sctx.textAlign = "center";
-      sctx.fillText("SHEYLA 4-CUTS ♡", W / 2, 46);
-
-      // 4 Photo Slots (416 × 280 each)
-      const slotW = 416;
-      const slotH = 280;
-      const startX = (W - slotW) / 2;
-      const startY = 66;
-      const gap = 22;
+      const pad = 26;
+      const gap = 18;
+      const slotW = W - pad * 2;     // 408
+      const slotH = 282;
+      const startY = 30;
 
       for (let i = 0; i < 4; i++) {
         const y = startY + i * (slotH + gap);
-        sctx.fillStyle = "#ffffff";
-        sctx.fillRect(startX - 5, y - 5, slotW + 10, slotH + 10);
-
         if (shots[i]) {
-          // Cover-crop shot cleanly into slot
           const im = shots[i];
           const srcRatio = im.width / im.height;
           const dstRatio = slotW / slotH;
@@ -1643,34 +1603,38 @@
             sh = im.width / dstRatio;
             sy = (im.height - sh) / 2;
           }
-          sctx.drawImage(im, sx, sy, sw, sh, startX, y, slotW, slotH);
+          sctx.drawImage(im, sx, sy, sw, sh, pad, y, slotW, slotH);
         } else {
-          sctx.fillStyle = "rgba(255, 240, 248, 0.9)";
-          sctx.fillRect(startX, y, slotW, slotH);
+          sctx.fillStyle = f.slot;
+          sctx.fillRect(pad, y, slotW, slotH);
           sctx.fillStyle = f.text;
-          sctx.globalAlpha = 0.45;
-          sctx.font = "bold 26px -apple-system, sans-serif";
-          sctx.fillText(`CUT 0${i + 1} ♡`, W / 2, y + slotH / 2 + 8);
+          sctx.globalAlpha = 0.55;
+          sctx.font = "500 20px 'SF Mono', Menlo, monospace";
+          sctx.textAlign = "center";
+          sctx.fillText(`0${i + 1}`, W / 2, y + slotH / 2 + 7);
           sctx.globalAlpha = 1;
         }
       }
 
-      // Footer stamp
+      // Understated minimalist footer stamp
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
       sctx.fillStyle = f.text;
-      sctx.font = "bold 20px 'SF Mono', monospace";
-      sctx.fillText(f.sticker, W / 2, H - 64);
-      sctx.font = "600 18px 'SF Mono', monospace";
-      sctx.fillText(`${today} · PINK MAC OS`, W / 2, H - 30);
+      sctx.textAlign = "center";
+      sctx.font = "600 18px -apple-system, BlinkMacSystemFont, sans-serif";
+      sctx.fillText("sheyla.", W / 2, H - 56);
+      sctx.font = "400 13px 'SF Mono', Menlo, monospace";
+      sctx.globalAlpha = 0.8;
+      sctx.fillText(today, W / 2, H - 30);
+      sctx.globalAlpha = 1;
 
       const filled = shots.filter(Boolean).length;
-      shotBadge.textContent = `${filled} / 4 张`;
+      shotBadge.textContent = `${filled} / 4`;
     }
 
     async function startCamera() {
       if (mediaStream) return true;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast("当前浏览器不支持摄像头，可点「📁 传照片」制作人生四宫格！");
+        showToast("当前环境不支持摄像头，可点「上传」选 4 张照片");
         return false;
       }
       try {
@@ -1681,12 +1645,10 @@
         video.srcObject = mediaStream;
         await video.play();
         viewfinder.classList.add("live");
-        $("#camStartBtn").textContent = "🟢 摄像头已开启";
-        playUiTone("sparkle");
-        showToast("📷 摄像头已就绪！点击「自动 4 连拍」或「拍一张」");
+        playUiTone("click");
         return true;
-      } catch (err) {
-        showToast("未获取到摄像头权限，也可点「📁 传照片」拼人生四宫格哦！");
+      } catch (_) {
+        showToast("未获取到摄像头权限，也可点「上传」选照片拼四宫格");
         return false;
       }
     }
@@ -1700,16 +1662,11 @@
       }
       video.srcObject = null;
       viewfinder.classList.remove("live");
-      const startBtn = $("#camStartBtn");
-      if (startBtn) startBtn.textContent = "📷 开启摄像头";
     }
     window.__stopLife4CutsCamera = stopCamera;
 
     function captureOneFrame() {
-      if (!mediaStream || !video.videoWidth) {
-        showToast("请先点「📷 开启摄像头」或「📁 传照片」");
-        return false;
-      }
+      if (!mediaStream || !video.videoWidth) return false;
       const nextSlot = shots.findIndex((s) => s === null);
       const targetSlot = nextSlot === -1 ? 3 : nextSlot;
 
@@ -1718,7 +1675,6 @@
       snap.height = video.videoHeight;
       const c = snap.getContext("2d");
       c.filter = FILTERS[activeFilter] || "none";
-      // Mirror horizontally to match natural selfie preview!
       c.translate(snap.width, 0);
       c.scale(-1, 1);
       c.drawImage(video, 0, 0, snap.width, snap.height);
@@ -1752,10 +1708,10 @@
         countdownEl.classList.add("hidden");
         if (!isAutoShooting) return;
         captureOneFrame();
-        await new Promise((r) => setTimeout(r, 550));
+        await new Promise((r) => setTimeout(r, 500));
       }
       isAutoShooting = false;
-      showToast("✨ 人生四宫格 4 连拍完成！快下载或存入相册 ♡");
+      showToast("4 张拍摄完成");
     }
 
     $("#camStartBtn")?.addEventListener("click", () => void startCamera());
@@ -1774,10 +1730,8 @@
       shots = [null, null, null, null];
       playUiTone("click");
       renderStrip();
-      showToast("↺ 已清空四格，准备重拍！");
     });
 
-    // Local image upload fallback to fill 4-cut strip even without webcam
     $("#camUploadInput")?.addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []).slice(0, 4);
       if (!files.length) return;
@@ -1801,12 +1755,11 @@
       });
       e.target.value = "";
       playUiTone("sparkle");
-      showToast(`📁 已导入 ${files.length} 张照片到人生四宫格 ♡`);
     });
 
-    $$("#camFilterPills .filter-pill").forEach((pill) => {
+    $$("#camFilterPills .cam-seg").forEach((pill) => {
       pill.addEventListener("click", () => {
-        $$("#camFilterPills .filter-pill").forEach((p) => p.classList.remove("active"));
+        $$("#camFilterPills .cam-seg").forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
         activeFilter = pill.dataset.camFilter;
         video.style.filter = FILTERS[activeFilter] || "none";
@@ -1814,11 +1767,11 @@
       });
     });
 
-    $$("#camFramePills .filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        $$("#camFramePills .filter-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        activeFrame = pill.dataset.camFrame;
+    $$("#camFramePills .cam-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        $$("#camFramePills .cam-dot").forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        activeFrame = dot.dataset.camFrame;
         playUiTone("click");
         renderStrip();
       });
@@ -1827,18 +1780,18 @@
     $("#camDownloadBtn")?.addEventListener("click", () => {
       const a = document.createElement("a");
       a.href = stripCanvas.toDataURL("image/png");
-      a.download = `sheyla-life4cuts-${Date.now()}.png`;
+      a.download = `4cut-${Date.now()}.png`;
       a.click();
       playUiTone("sparkle");
-      showToast("⬇ 人生四宫格 PNG 已下载 ♡");
+      showToast("已下载四宫格 PNG");
     });
 
     $("#camSaveAlbumBtn")?.addEventListener("click", () => {
       const dataUrl = stripCanvas.toDataURL("image/png");
       const today = new Date().toISOString().slice(0, 10).replace(/-/g, ".");
-      POLAROIDS.unshift({ src: dataUrl, caption: "人生四宫格大头贴 📸", date: today });
+      POLAROIDS.unshift({ src: dataUrl, caption: "4-cut strip", date: today });
       playUiTone("sparkle");
-      showToast("💾 已存入「旅游相册 → 穿搭 & 人生四宫格」♡");
+      showToast("已存入相册");
       if (typeof window.__showPolaroidIndex === "function") {
         window.__showPolaroidIndex(0, true);
       }

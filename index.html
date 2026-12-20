@@ -1101,69 +1101,61 @@ tips:
       </div>
     </section>
 
-    <!-- Real Live Webcam Life4Cuts 人生四宫格 Camera (Dock #6 Pink Digicam) -->
-    <section class="aqua-window window-app window-wide hidden" id="win-camera" data-win="camera" data-app="Life4Cuts Camera" aria-label="人生四宫格照相馆">
+    <!-- Minimalist Korean Life4Cuts Camera (Dock #6 Pink Digicam) -->
+    <section class="aqua-window window-app window-wide hidden" id="win-camera" data-win="camera" data-app="4-Cut Camera" aria-label="人生四宫格相机">
       <div class="window-titlebar" data-drag="camera">
         <div class="traffic-lights">
           <button class="tl tl-close" data-win-close="camera" aria-label="Close"></button>
           <button class="tl tl-min" data-win-min="camera" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="camera" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">Pink Purikura — 人生四宫格大头贴相机 ♡</span>
+        <span class="window-title">4-Cut Camera</span>
         <div class="titlebar-spacer"></div>
       </div>
       <div class="window-body camera-layout">
         <div class="camera-left">
           <div class="cam-viewfinder" id="camViewfinder">
             <video id="camVideo" autoplay playsinline muted></video>
-            <div class="cam-placeholder" id="camPlaceholder">
-              <span style="font-size:38px">📷</span>
-              <strong>点击下方「开启摄像头」即可实时拍人生四宫格</strong>
-              <small>支持 3 秒倒计时自动 4 连拍，也可上传本地 4 张照片拼图（100% 本地处理不上传）</small>
-            </div>
+            <button type="button" class="cam-placeholder" id="camStartBtn">
+              <span class="cam-lens-ring"></span>
+              <span>点击开启摄像头</span>
+            </button>
             <div class="cam-countdown hidden" id="camCountdown">3</div>
             <div class="cam-flash" id="camFlash"></div>
-            <span class="cam-shot-badge" id="camShotBadge">0 / 4 张</span>
+            <span class="cam-shot-badge" id="camShotBadge">0 / 4</span>
           </div>
 
-          <div class="cam-controls">
-            <button type="button" class="aqua-btn aqua-btn-primary" id="camStartBtn">📷 开启摄像头</button>
-            <button type="button" class="aqua-btn" id="camAutoBtn">✨ 自动 4 连拍</button>
-            <button type="button" class="aqua-btn" id="camSnapOneBtn">📸 拍一张</button>
-            <label class="aqua-btn cam-upload-lbl">📁 传照片<input type="file" id="camUploadInput" accept="image/*" multiple hidden /></label>
-            <button type="button" class="aqua-btn" id="camResetBtn">↺ 重拍</button>
-          </div>
-
-          <div class="cam-options-row">
-            <span class="cam-opt-label">滤镜：</span>
-            <div class="filter-pills" id="camFilterPills">
-              <button type="button" class="filter-pill active" data-cam-filter="none">自然</button>
-              <button type="button" class="filter-pill" data-cam-filter="peach">蜜桃粉</button>
-              <button type="button" class="filter-pill" data-cam-filter="dreamy">梦幻柔光</button>
-              <button type="button" class="filter-pill" data-cam-filter="ccd">千禧 CCD</button>
-              <button type="button" class="filter-pill" data-cam-filter="bw">黑白胶片</button>
+          <div class="cam-dockbar">
+            <div class="cam-mini-group" id="camFilterPills" aria-label="Filters">
+              <button type="button" class="cam-seg active" data-cam-filter="none">原片</button>
+              <button type="button" class="cam-seg" data-cam-filter="clean">清透</button>
+              <button type="button" class="cam-seg" data-cam-filter="film">胶片</button>
+              <button type="button" class="cam-seg" data-cam-filter="bw">黑白</button>
             </div>
-          </div>
 
-          <div class="cam-options-row">
-            <span class="cam-opt-label">相框：</span>
-            <div class="filter-pills" id="camFramePills">
-              <button type="button" class="filter-pill active" data-cam-frame="pink">🎀 粉红爱心</button>
-              <button type="button" class="filter-pill" data-cam-frame="blue">🧊 雾霾冰蓝</button>
-              <button type="button" class="filter-pill" data-cam-frame="checker">🏁 千禧棋盘</button>
-              <button type="button" class="filter-pill" data-cam-frame="dots">🍓 草莓波点</button>
-              <button type="button" class="filter-pill" data-cam-frame="cream">🎞️ 奶油胶片</button>
+            <div class="cam-shutter-group">
+              <button type="button" class="cam-text-btn" id="camAutoBtn" title="3 秒倒计时自动连拍 4 张">4连拍</button>
+              <button type="button" class="cam-shutter-btn" id="camSnapOneBtn" title="拍一张" aria-label="拍照"></button>
+              <label class="cam-text-btn" title="从本地选照片">上传<input type="file" id="camUploadInput" accept="image/*" multiple hidden /></label>
+              <button type="button" class="cam-text-btn" id="camResetBtn" title="清空重拍">重拍</button>
+            </div>
+
+            <div class="cam-frame-dots" id="camFramePills" aria-label="Frame color">
+              <button type="button" class="cam-dot active" data-cam-frame="white" style="--c:#ffffff" title="纯白相纸"></button>
+              <button type="button" class="cam-dot" data-cam-frame="blush" style="--c:#fde8f1" title="柔雾浅粉"></button>
+              <button type="button" class="cam-dot" data-cam-frame="blue" style="--c:#dce9fc" title="空气冰蓝"></button>
+              <button type="button" class="cam-dot" data-cam-frame="black" style="--c:#1f2128" title="影棚黑框"></button>
             </div>
           </div>
         </div>
 
         <aside class="camera-right">
           <div class="strip-preview-wrap">
-            <canvas id="fourCutCanvas" width="480" height="1380" class="fourcut-canvas" aria-label="人生四宫格预览"></canvas>
+            <canvas id="fourCutCanvas" width="460" height="1340" class="fourcut-canvas" aria-label="人生四宫格预览"></canvas>
           </div>
           <div class="strip-actions">
-            <button type="button" class="aqua-btn aqua-btn-primary aqua-btn-sm" id="camDownloadBtn">⬇ 下载四宫格 PNG</button>
-            <button type="button" class="aqua-btn aqua-btn-sm" id="camSaveAlbumBtn">💾 存入相册</button>
+            <button type="button" class="aqua-btn aqua-btn-primary aqua-btn-sm" id="camDownloadBtn">下载</button>
+            <button type="button" class="aqua-btn aqua-btn-sm" id="camSaveAlbumBtn">存相册</button>
           </div>
         </aside>
       </div>

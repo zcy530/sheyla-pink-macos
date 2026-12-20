@@ -3125,12 +3125,12 @@ body.theme-y2k-pearl .wallpaper {
   flex-shrink: 0;
 }
 
-/* Real Life4Cuts 人生四宫格 Camera Window */
+/* Minimalist Korean 4-Cut Camera Window */
 .camera-layout {
   flex-direction: row;
-  padding: 12px 14px;
-  gap: 14px;
-  background: linear-gradient(180deg, #fff8fc 0%, #fdecf5 100%);
+  padding: 16px 18px;
+  gap: 18px;
+  background: #fffafc;
 }
 
 .camera-left {
@@ -3138,18 +3138,17 @@ body.theme-y2k-pearl .wallpaper {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 12px;
 }
 
 .cam-viewfinder {
   position: relative;
   flex: 1;
-  min-height: 220px;
-  border-radius: 12px;
+  min-height: 240px;
+  border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(circle, #fff3f9 0%, #ffd8ec 100%);
-  border: 2px solid rgba(232, 146, 190, 0.72);
-  box-shadow: inset 0 2px 10px rgba(188, 78, 138, 0.16);
+  background: #f9eef3;
+  border: 1px solid rgba(226, 168, 198, 0.52);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3172,21 +3171,30 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 .cam-placeholder {
+  border: none;
+  background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 6px;
+  gap: 10px;
+  color: #8c5a74;
+  font-size: 12.5px;
+  font-weight: 600;
   padding: 20px;
-  color: #7c3861;
-  font-size: 13px;
 }
 
-.cam-placeholder small {
-  font-size: 11px;
-  color: var(--ink-soft);
-  max-width: 300px;
-  line-height: 1.45;
+.cam-lens-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 132, 174, 0.65);
+  background: radial-gradient(circle at 38% 34%, #ffffff 0%, #f5d8e8 100%);
+  box-shadow: inset 0 0 0 6px #ffffff, 0 4px 12px rgba(188, 92, 142, 0.14);
+  transition: transform 0.16s ease;
+}
+
+.cam-placeholder:hover .cam-lens-ring {
+  transform: scale(1.06);
 }
 
 .cam-countdown {
@@ -3195,10 +3203,10 @@ body.theme-y2k-pearl .wallpaper {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 74px;
-  font-weight: 900;
+  font-size: 68px;
+  font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 4px 20px rgba(235, 62, 148, 0.85), 0 0 8px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
   pointer-events: none;
 }
 
@@ -3215,54 +3223,135 @@ body.theme-y2k-pearl .wallpaper {
 }
 
 .cam-flash.flashing {
-  animation: flashPop 0.36s ease-out;
+  animation: flashPop 0.32s ease-out;
 }
 
 .cam-shot-badge {
   position: absolute;
   top: 10px;
-  right: 10px;
-  padding: 3px 10px;
+  right: 12px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(232, 142, 188, 0.65);
+  background: rgba(255, 255, 255, 0.86);
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  color: #b8377a;
+  font-weight: 600;
+  color: #7c4764;
 }
 
-.cam-controls {
+.cam-dockbar {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(232, 178, 206, 0.45);
+}
+
+.cam-mini-group {
+  display: flex;
+  gap: 2px;
+}
+
+.cam-seg {
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8c5a74;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.cam-seg:hover {
+  background: #fff0f7;
+}
+
+.cam-seg.active {
+  background: #ffe3f1;
+  color: #c2357e;
+}
+
+.cam-shutter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cam-shutter-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid #ff74ba;
+  background: #ffffff;
+  padding: 3px;
+  position: relative;
+  transition: transform 0.12s ease;
+}
+
+.cam-shutter-btn::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffa0cf 0%, #ff63b0 100%);
+}
+
+.cam-shutter-btn:hover {
+  transform: scale(1.06);
+}
+
+.cam-shutter-btn:active {
+  transform: scale(0.94);
+}
+
+.cam-text-btn {
+  border: none;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7c4764;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.cam-text-btn:hover {
+  background: #fff0f7;
+  color: #c2357e;
+}
+
+.cam-frame-dots {
+  display: flex;
+  align-items: center;
   gap: 7px;
 }
 
-.cam-upload-lbl {
-  display: inline-flex;
-  align-items: center;
+.cam-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 1.5px solid rgba(180, 128, 156, 0.45);
+  padding: 0;
+  transition: transform 0.13s ease, box-shadow 0.13s ease;
 }
 
-.cam-options-row {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.cam-opt-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: #8c456d;
-  flex-shrink: 0;
+.cam-dot.active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #ff6eb4;
+  transform: scale(1.08);
 }
 
 .camera-right {
-  width: 176px;
+  width: 158px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .strip-preview-wrap {
@@ -3272,10 +3361,6 @@ body.theme-y2k-pearl .wallpaper {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(232, 160, 198, 0.55);
 }
 
 .fourcut-canvas {
@@ -3283,15 +3368,20 @@ body.theme-y2k-pearl .wallpaper {
   max-width: 100%;
   width: auto;
   height: auto;
-  border-radius: 5px;
-  box-shadow: 0 8px 20px rgba(173, 78, 128, 0.24);
+  border-radius: 3px;
+  box-shadow: 0 10px 26px rgba(140, 72, 108, 0.18), 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .strip-actions {
   width: 100%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
+}
+
+.strip-actions .aqua-btn {
+  padding: 4px 6px;
+  font-size: 11px;
 }
 
 /* Microsoft Edge Connected Browser */
