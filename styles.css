@@ -2466,6 +2466,105 @@ body.theme-y2k-pearl .wallpaper {
 .mood-cap strong { font-size: 12px; }
 .mood-cap span { font-size: 11px; color: var(--ink-soft); }
 
+/* Pinterest Collections Masonry inside Visual Inspo */
+#inspoStudioView.hidden,
+.pin-board-wrap.hidden,
+.pin-lightbox.hidden {
+  display: none;
+}
+
+#inspoStudioView {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pin-board-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pin-board-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.pin-board-meta strong {
+  color: #6b2951;
+}
+
+.pin-masonry {
+  column-count: 4;
+  column-gap: 10px;
+}
+
+.pin-card {
+  break-inside: avoid;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  background: var(--pin-bg, #ffe6f2);
+  box-shadow: 0 5px 14px rgba(173, 78, 128, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(173, 78, 128, 0.25);
+}
+
+.pin-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.pin-lightbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.pin-lb-stage {
+  flex: 1;
+  min-height: 240px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 12px;
+  border: 1px solid rgba(232, 160, 198, 0.5);
+  padding: 10px;
+}
+
+.pin-lb-stage img {
+  max-width: 100%;
+  max-height: 315px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(162, 65, 118, 0.2);
+}
+
+.pin-lb-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 /* Pink Safari / Internet */
 .safari-bar {
   display: flex;
@@ -3979,6 +4078,10 @@ body.theme-y2k-pearl .wallpaper {
   .specs-grid,
   .secret-notes-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pin-masonry {
+    column-count: 2;
   }
 
   .dock {

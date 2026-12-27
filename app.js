@@ -1850,6 +1850,7 @@
       window.open(targetUrl, "_blank", "noopener,noreferrer");
       showToast(`🌐 已在新标签页打开：${targetUrl}`);
     }
+    window.__openInEdgeOrTab = launchInEdge;
 
     function renderRepoCards(repos) {
       if (!repoGrid) return;
@@ -1956,6 +1957,114 @@
       playUiTone("click");
       switchBrowserTab(activeBTab);
     });
+  }
+
+  /* ========================================================================
+     VISUAL INSPO — PINTEREST COLLECTIONS MASONRY (pinterest.com/zhangcaiyii)
+     ======================================================================== */
+  function initPinterestInspo() {
+    const data = window.SHEYLA_PINTEREST_DATA;
+    const masonryEl = $("#inspoPinMasonry");
+    const metaEl = $("#inspoBoardMeta");
+    const pinView = $("#inspoPinterestView");
+    const studioView = $("#inspoStudioView");
+    const lbView = $("#inspoPinLightbox");
+    const openBoardBtn = $("#inspoOpenPinterestBtn");
+    if (!data || !masonryEl || !pinView || !studioView || !lbView) return;
+
+    let activeTab = "my-style";
+    let lbIdx = 0;
+
+    function getActiveBoard() {
+      return (data.boards || []).find((b) => b.id === activeTab) || data.boards[0];
+    }
+
+    function openExternal(url) {
+      if (typeof window.__openInEdgeOrTab === "function") {
+        void window.__openInEdgeOrTab(url);
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function renderBoard() {
+      lbView.classList.add("hidden");
+      if (activeTab === "studio") {
+        pinView.classList.add("hidden");
+        studioView.classList.remove("hidden");
+        if (openBoardBtn) openBoardBtn.dataset.url = data.profileUrl;
+        return;
+      }
+
+      studioView.classList.add("hidden");
+      pinView.classList.remove("hidden");
+      const board = getActiveBoard();
+      if (!board) return;
+
+      if (openBoardBtn) openBoardBtn.dataset.url = board.boardUrl;
+      metaEl.innerHTML = `<span><strong>📌 ${escapeHtml(board.name)}</strong> · pinterest.com/${escapeHtml(data.username)}/${escapeHtml(board.id)}</span><span>精选展示 ${board.pins.length} / 共 ${board.totalCount} 张</span>`;
+
+      masonryEl.innerHTML = "";
+      board.pins.forEach((pin, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pin-card";
+        btn.style.setProperty("--pin-bg", pin.color || "#ffe6f2");
+        btn.title = "点击查看大图";
+        btn.innerHTML = `<img src="${escapeHtml(pin.thumb)}" alt="Pinterest pin ${idx + 1}" loading="${idx < 12 ? "eager" : "lazy"}" referrerpolicy="no-referrer" />`;
+        btn.addEventListener("click", () => {
+          lbIdx = idx;
+          playUiTone("click");
+          showLightbox();
+        });
+        masonryEl.appendChild(btn);
+      });
+    }
+
+    function showLightbox() {
+      const board = getActiveBoard();
+      if (!board || !board.pins.length) return;
+      lbIdx = ((lbIdx % board.pins.length) + board.pins.length) % board.pins.length;
+      const pin = board.pins[lbIdx];
+      pinView.classList.add("hidden");
+      studioView.classList.add("hidden");
+      lbView.classList.remove("hidden");
+      $("#inspoLbImg").src = pin.full || pin.thumb;
+      $("#inspoLbOpenPin").dataset.url = pin.pinUrl || board.boardUrl;
+    }
+
+    $$("#inspoBoardTabs .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.inspoTab;
+        $$("#inspoBoardTabs .filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        playUiTone("click");
+        renderBoard();
+      });
+    });
+
+    openBoardBtn?.addEventListener("click", () => {
+      openExternal(openBoardBtn.dataset.url || data.profileUrl);
+    });
+
+    $("#inspoLbBack")?.addEventListener("click", () => {
+      playUiTone("click");
+      renderBoard();
+    });
+    $("#inspoLbPrev")?.addEventListener("click", () => {
+      lbIdx -= 1;
+      playUiTone("click");
+      showLightbox();
+    });
+    $("#inspoLbNext")?.addEventListener("click", () => {
+      lbIdx += 1;
+      playUiTone("click");
+      showLightbox();
+    });
+    $("#inspoLbOpenPin")?.addEventListener("click", (e) => {
+      openExternal(e.currentTarget.dataset.url || data.profileUrl);
+    });
+
+    renderBoard();
   }
 
   function initMailAndMisc() {
@@ -2433,6 +2542,7 @@
   initPhotoBooth();
   initLife4CutsCamera();
   initEdgeBrowser();
+  initPinterestInspo();
   initMailAndMisc();
   initMenuAndDesktop();
   syncDockDots();

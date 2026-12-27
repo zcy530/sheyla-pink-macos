@@ -599,7 +599,7 @@ tips:
       </div>
     </section>
 
-    <!-- Visual Inspo (Aesthetics Moodboard) -->
+    <!-- Visual Inspo (Pinterest Collections & Y2K Moodboard) -->
     <section class="aqua-window window-app window-wide hidden" id="win-inspo" data-win="inspo" data-app="Visual Inspo" aria-label="Visual Inspo">
       <div class="window-titlebar" data-drag="inspo">
         <div class="traffic-lights">
@@ -607,35 +607,65 @@ tips:
           <button class="tl tl-min" data-win-min="inspo" aria-label="Minimize"></button>
           <button class="tl tl-zoom" data-win-zoom="inspo" aria-label="Zoom"></button>
         </div>
-        <span class="window-title">Visual Inspo — Y2K Moodboard</span>
+        <span class="window-title">Visual Inspo — Pinterest 收藏夹 &amp; 灵感板</span>
         <div class="titlebar-spacer"></div>
       </div>
+      <div class="finder-toolbar">
+        <div class="filter-pills" id="inspoBoardTabs">
+          <button type="button" class="filter-pill active" data-inspo-tab="my-style">📌 My style (131)</button>
+          <button type="button" class="filter-pill" data-inspo-tab="graphic">🎨 Graphic (1)</button>
+          <button type="button" class="filter-pill" data-inspo-tab="studio">🎀 色卡 &amp; 素材</button>
+        </div>
+        <button type="button" class="aqua-btn aqua-btn-sm" id="inspoOpenPinterestBtn">↗ 打开 Pinterest</button>
+      </div>
       <div class="window-body app-scroll-body">
-        <div class="inspo-top">
-          <div>
-            <h3>✦ My Pink &amp; Pastel Swatches (点击色卡复制色号)</h3>
-            <div class="swatch-row">
-              <button class="swatch-btn" data-hex="#FFC5DF" style="--sw:#FFC5DF"><span>#FFC5DF</span><small>Bubblegum</small></button>
-              <button class="swatch-btn" data-hex="#FFE4F1" style="--sw:#FFE4F1"><span>#FFE4F1</span><small>Milk Blush</small></button>
-              <button class="swatch-btn" data-hex="#CBEBE3" style="--sw:#CBEBE3"><span>#CBEBE3</span><small>Aqua Mint</small></button>
-              <button class="swatch-btn" data-hex="#D3E3FD" style="--sw:#D3E3FD"><span>#D3E3FD</span><small>Haze Blue</small></button>
-              <button class="swatch-btn" data-hex="#FF6EB4" style="--sw:#FF6EB4"><span>#FF6EB4</span><small>Aqua Gel</small></button>
-              <button class="swatch-btn" data-hex="#3C557D" style="--sw:#3C557D"><span>#3C557D</span><small>Slate Ink</small></button>
-            </div>
+        <!-- Pinterest Masonry Board View -->
+        <div id="inspoPinterestView" class="pin-board-wrap">
+          <div class="pin-board-meta" id="inspoBoardMeta"></div>
+          <div class="pin-masonry" id="inspoPinMasonry"></div>
+        </div>
+
+        <!-- Pin Lightbox Preview -->
+        <div id="inspoPinLightbox" class="pin-lightbox hidden">
+          <div class="pin-lb-stage">
+            <img id="inspoLbImg" src="" alt="Pinterest pin preview" referrerpolicy="no-referrer" />
+          </div>
+          <div class="pin-lb-actions">
+            <button type="button" class="aqua-btn aqua-btn-sm" id="inspoLbBack">← 返回收藏夹</button>
+            <button type="button" class="aqua-btn aqua-btn-sm" id="inspoLbPrev">◀ 上一张</button>
+            <button type="button" class="aqua-btn aqua-btn-primary aqua-btn-sm" id="inspoLbOpenPin">↗ 在 Pinterest 查看</button>
+            <button type="button" class="aqua-btn aqua-btn-sm" id="inspoLbNext">下一张 ▶</button>
           </div>
         </div>
-        <div class="mood-grid">
-          <div class="mood-card">
-            <img src="assets/phone-pink.png" alt="Y2K pink flip phone with ribbon charm" />
-            <div class="mood-cap"><strong>Y2K Flip Phone</strong><span>千禧复古数码容器</span></div>
+
+        <!-- Original Palette Swatches & Studio Assets View -->
+        <div id="inspoStudioView" class="hidden">
+          <div class="inspo-top">
+            <div>
+              <h3>✦ My Pink &amp; Pastel Swatches (点击色卡复制色号)</h3>
+              <div class="swatch-row">
+                <button class="swatch-btn" data-hex="#FFC5DF" style="--sw:#FFC5DF"><span>#FFC5DF</span><small>Bubblegum</small></button>
+                <button class="swatch-btn" data-hex="#FFE4F1" style="--sw:#FFE4F1"><span>#FFE4F1</span><small>Milk Blush</small></button>
+                <button class="swatch-btn" data-hex="#CBEBE3" style="--sw:#CBEBE3"><span>#CBEBE3</span><small>Aqua Mint</small></button>
+                <button class="swatch-btn" data-hex="#D3E3FD" style="--sw:#D3E3FD"><span>#D3E3FD</span><small>Haze Blue</small></button>
+                <button class="swatch-btn" data-hex="#FF6EB4" style="--sw:#FF6EB4"><span>#FF6EB4</span><small>Aqua Gel</small></button>
+                <button class="swatch-btn" data-hex="#3C557D" style="--sw:#3C557D"><span>#3C557D</span><small>Slate Ink</small></button>
+              </div>
+            </div>
           </div>
-          <div class="mood-card">
-            <img src="assets/stickers-pack.png" alt="3D handmade pastel stickers pack" />
-            <div class="mood-cap"><strong>Handmade Charms</strong><span>像素星星 · 丝带 · 软盘贴纸</span></div>
-          </div>
-          <div class="mood-card">
-            <img src="assets/character-sheet.jpg" alt="Sheyla IP character sheet" />
-            <div class="mood-cap"><strong>Sheyla IP Sheet</strong><span>冰雾绿发大圆眼女孩与墨镜白猫</span></div>
+          <div class="mood-grid">
+            <div class="mood-card">
+              <img src="assets/phone-pink.png" alt="Y2K pink flip phone with ribbon charm" />
+              <div class="mood-cap"><strong>Y2K Flip Phone</strong><span>千禧复古数码容器</span></div>
+            </div>
+            <div class="mood-card">
+              <img src="assets/stickers-pack.png" alt="3D handmade pastel stickers pack" />
+              <div class="mood-cap"><strong>Handmade Charms</strong><span>像素星星 · 丝带 · 软盘贴纸</span></div>
+            </div>
+            <div class="mood-card">
+              <img src="assets/character-sheet.jpg" alt="Sheyla IP character sheet" />
+              <div class="mood-cap"><strong>Sheyla IP Sheet</strong><span>冰雾绿发大圆眼女孩与墨镜白猫</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1209,6 +1239,7 @@ tips:
   </footer>
 
   <script src="blog/manifest.js"></script>
+  <script src="pinterest-boards.js"></script>
   <script src="dressup.js"></script>
   <script src="app.js"></script>
 </body>
